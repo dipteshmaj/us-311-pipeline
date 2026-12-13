@@ -1,0 +1,31 @@
+idx,place_geoid,name,state,population,portal_vendor,portal_name,portal_url,verdict_intake,verdict_strict_portal,notes
+1,1315172,Chamblee,GA,30895,Municipal subpage,"Report A Concern en español",https://www.govpilot.com/forms/main/4fb33d89-6e5/Report-a-Concern/CHAMBLEE-CITY/GA/48266/0,true,true,GovPilot Report-a-Concern form
+2,0553390,Paragould,AR,30215,Municipal subpage,"Submit a Concern",https://paragouldcityar.gov/308/A-Concern,true,true,Dedicated CivicPlus concern page
+3,2713978,Crosslake,MN,2521,Municipal subpage,"Report A Problem",https://www.cityofcrosslake.gov/administration/webform/report-problem,true,true,Dedicated report-problem webform
+4,2573405,Watertown,MA,35543,Municipal subpage,"311/Report an Issue",https://watertown-ma.gov/1304/Report-It,true,true,Municipal 311/Report-It portal
+5,2308780,Bucksport,ME,3105,Municipal subpage,"Report A Concern",https://bucksportmaine.gov/how_do_i/report_a_concern.php,true,true,Dedicated report-a-concern page
+6,1723620,Elmhurst,IL,45671,MyCivic,"Service Request",https://webrai.mycivicapps.com/5b9b383718a1be9ca40d156c6eb3a443,true,true,MyCivic service request portal
+7,1258575,Port Orange,FL,64767,Municipal subpage,"Report a Concern",https://www.port-orange.org/citizenconnect,true,true,CitizenConnect request portal
+8,4945860,Logan,UT,54907,Municipal subpage,"Report a Problem",https://www.loganutah.gov/residents/report_a_problem/index.php,true,true,Dedicated report-a-problem page
+9,1215968,Cutler Bay,FL,45070,Municipal subpage,"Service Request",https://www.cutlerbay-fl.gov/com-dev/page/service-request,true,true,Dedicated service-request page
+10,5540550,Kronenwetter,WI,8395,Municipal subpage,"Report A Concern",https://www.kronenwetter.org/contact_us_/index.php,true,false,Report-a-Concern link routes to municipal contact form
+11,3966894,Richmond Heights,OH,10626,Municipal subpage,"Report a Concern",https://richmondhtsoh.gov/354/Report-a-Concern,true,true,Dedicated report-a-concern page
+12,0604982,Bellflower,CA,76819,Municipal subpage,"Service Request",https://bellflower.ca.gov/citizen_request_center/index.php,true,true,Citizen Request Center portal
+13,0603092,Atherton,CA,6993,SeeClickFix,"Download for Apple",https://apps.apple.com/us/app/seeclickfix/id322000552,true,false,Official SeeClickFix mobile app download link
+14,1236550,Key West,FL,25720,SeeClickFix,"Key West Connect Powered by SeeClickFix",https://fl-keywest.civicplus.com/760/Key-West-Connect,true,true,Key West Connect / SeeClickFix portal
+15,2225160,Farmerville,LA,3407,Municipal subpage,"REPORT A PROBLEM",https://farmerville.org/report,true,true,Dedicated /report issue page
+16,2446475,Leonardtown,MD,4808,Municipal subpage,"Report a Street Light Outage",https://www.leonardtownmd.gov/reportastreetlightoutage,true,true,Dedicated streetlight outage form
+17,4831328,Groves,TX,16976,Municipal subpage,"Public Portal - Code Enforcement, Service Requests, or Report an Issue",https://app.govwell.com/groves,true,true,GovWell service request portal
+18,5641353,Kaycee,WY,280,Municipal subpage,"Report a Concern",https://www.kayceewyo.com/residents/report-a-concern,true,true,Dedicated report-a-concern page
+19,0564730,Smackover,AR,2419,Municipal subpage,"Report a Problem",https://cityofsmackoverar.gov/contact-us,true,false,Report-a-Problem link routes to municipal contact form
+20,5164384,Powhatan,VA,667,Municipal subpage,"SUBMIT A REQUEST Do you have requests or concerns?",https://powhatanva.gov/182/Contact-Us,true,false,Submit-a-Request link routes to contact form
+21,2022700,Fairway,KS,4159,Municipal subpage,"Report a Code Violation",https://fairwaykansas.org/index.asp?SEC=77FF93B5-6CC2-4175-8D64-B43DD02978A4,true,true,Dedicated code-violation reporting page
+22,4945530,Loa,UT,467,Municipal subpage,"Report a Problem",https://loautah.gov/contact-us,true,false,Report-a-Problem link routes to municipal contact form
+23,3959220,Owensville,OH,620,Municipal subpage,"Service Requests & Feedback",https://www.owensvilleoh.gov/service-request-and-feedback/,true,true,Dedicated service-request page
+24,2260530,Pineville,LA,14160,Municipal subpage,"Report a Concern",https://www.pineville.net/egov/apps/action/center.egov,true,true,eGov Action Center portal
+25,4172950,The Dalles,OR,15917,Municipal subpage,"Report an Concern",https://cms.revize.com/revize/apps/revize_psr/public/index.php?client_department_id=380,true,true,Revize Public Service Request portal
+26,5527000,Fox Lake,WI,1780,CivicPlus RequestTracker,"Report a Concern",https://www.cityoffoxlake.org/requesttracker.aspx,true,true,CivicPlus RequestTracker portal
+27,2720618,Farmington,MN,23902,Municipal subpage,"Report An Issue / Service Request",https://farmingtonmn.gov/369/Report-An-Issue-Service-Request,true,true,Dedicated issue/service-request page
+28,0153016,Muscle Shoals,AL,16951,Municipal subpage,"Report an Issue",https://www.cityofmuscleshoals.com/FormCenter/Public-Works-5/Action-Center-46,true,true,Public Works Action Center form
+29,1770122,Skokie,IL,66219,Municipal subpage,"Report a Concern",https://skokie.gov/637/Access-Skokie,true,true,Access Skokie municipal 311 portal
+30,3969470,St. Bernard,OH,3983,Municipal subpage,"Report a Concern",https://www.stbernard-oh.gov/FormCenter/General-Forms-4/Report-a-Concern-46,true,true,Dedicated Report-a-Concern FormCenter

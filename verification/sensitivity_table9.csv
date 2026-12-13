@@ -1,0 +1,14 @@
+city,platform,total_2025_rows,metric,full_year_value,prefix_200k_value,strat12m_value,delta_pp,notes
+New York,socrata,3655759,Illegal Parking share (%),15.79,10.22,16.23,0.44,DESC prefix flips #1 to HEAT/HOT WATER (19.15%)
+New York,socrata,3655759,HEAT/HOT WATER share (%),8.48,19.15,7.82,-0.66,Strat-12m restores annual ranking
+New York,socrata,3655759,ONLINE channel share (%),42.80,48.79,42.15,-0.65,
+New York,socrata,3655759,pct_closed (%),98.58,98.50,98.63,0.05,
+Chicago,socrata,1960595,311 INFO ONLY CALL share (%),35.26,,35.29,0.03,Top #1 category exact match
+Chicago,socrata,1960595,Aircraft Noise share (%),18.61,,18.46,-0.15,Top #2 category exact match
+Chicago,socrata,1960595,pct_closed (%),98.54,,98.41,-0.13,
+Chicago,socrata,1960595,pct_geocoded (%),99.94,,99.96,0.02,
+Austin,socrata,298932,ARR - Garbage share (%),8.40,,8.45,0.05,Top #1 category exact match
+Austin,socrata,298932,DSD Code Officer share (%),7.77,,7.86,0.09,Top #2 category exact match
+Austin,socrata,298932,pct_geocoded (%),99.78,,99.80,0.02,
+Baltimore,arcgis,931325,pct_closed (%),97.53,97.66,,0.13,ESRI_OID prefix clusters 99.8% in May-Aug 2025
+Baltimore,arcgis,931325,SW-Rat Rubout share (%),12.64,16.68,,4.04,Summer sanitation spike in May-Aug OID cluster

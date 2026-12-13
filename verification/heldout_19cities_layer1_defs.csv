@@ -1,0 +1,591 @@
+source_id,jurisdiction,raw_name,tau_token,open311_crm_baseline,frozen_canonical,post_expansion_canonical
+city_2582000,Worcester,Service_Request_ID,service_request_id,request_id,request_id,request_id
+city_2582000,Worcester,Date_Logged,date_logged,,,created_at
+city_2582000,Worcester,Time_Logged,time_logged,,,
+city_2582000,Worcester,Street,street,,street,street
+city_2582000,Worcester,Intersecting_at,intersecting_at,,,
+city_2582000,Worcester,Request_Type,request_type,category,category,category
+city_2582000,Worcester,Priority,priority,priority,priority,priority
+city_2582000,Worcester,Status,status,status,status,status
+city_2582000,Worcester,Source_of_Request,source_of_request,,,channel
+city_2582000,Worcester,Division,division,,agency,agency
+city_2582000,Worcester,X_Coordinate,x_coordinate,,longitude,longitude
+city_2582000,Worcester,Y_coordinate,y_coordinate,,latitude,latitude
+city_2582000,Worcester,Closed,closed,,closed_at,closed_at
+city_2582000,Worcester,Closed_Date,closed_date,closed_at,closed_at,closed_at
+city_3710740,Cary,Reason,reason,,category,category
+city_3710740,Cary,Priority,priority,priority,priority,priority
+city_3710740,Cary,Status,status,status,status,status
+city_3710740,Cary,Scenario__c,scenario,,,
+city_3710740,Cary,Category__c,category,category,category,category
+city_3710740,Cary,Subcategory__c,subcategory,,subcategory,subcategory
+city_3710740,Cary,CreatedDate,created_date,created_at,created_at,created_at
+city_3710740,Cary,ClosedDate,closed_date,closed_at,closed_at,closed_at
+city_3710740,Cary,LastModifiedDate,last_modified_date,,updated_at,updated_at
+city_pii_redacted_2,Redacted City 2,Match_addr,match_addr,,address,address
+city_pii_redacted_2,Redacted City 2,Service_Re,service_re,,,
+city_pii_redacted_2,Redacted City 2,Created_On,created_on,,created_at,created_at
+city_pii_redacted_2,Redacted City 2,Name,name,,,
+city_pii_redacted_2,Redacted City 2,Subject_Ma,subject_ma,,,
+city_pii_redacted_2,Redacted City 2,Date_of_Re,date_of_re,,,
+city_pii_redacted_2,Redacted City 2,Zip_Code,zip_code,zip_code,zip_code,zip_code
+city_3673000,Syracuse,Id,id,request_id,request_id,request_id
+city_3673000,Syracuse,Summary,summary,,category,category
+city_3673000,Syracuse,Rating,rating,,comments_count,comments_count
+city_3673000,Syracuse,Address,address,address,address,address
+city_3673000,Syracuse,Description,description,description,description,description
+city_3673000,Syracuse,Agency_Name,agency_name,,agency,agency
+city_3673000,Syracuse,Request_type,request_type,category,category,category
+city_3673000,Syracuse,Lat,lat,latitude,latitude,latitude
+city_3673000,Syracuse,Lng,lng,longitude,longitude,longitude
+city_3673000,Syracuse,Created_at_local,created_at_local,,created_at,created_at
+city_3673000,Syracuse,Acknowledged_at_local,acknowledged_at_local,,updated_at,updated_at
+city_3673000,Syracuse,Closed_at_local,closed_at_local,,closed_at,closed_at
+city_3673000,Syracuse,Minutes_to_Acknowledge,minutes_to_acknowledge,,,
+city_3673000,Syracuse,Minutes_to_Close,minutes_to_close,,,
+city_3673000,Syracuse,Assignee_name,assignee_name,,agency,agency
+city_3673000,Syracuse,Category,category,category,category,category
+city_3673000,Syracuse,Sla_in_hours,sla_in_hours,,,
+city_3673000,Syracuse,Report_Source,report_source,,channel,channel
+city_pii_redacted_4,Redacted City 4,Join_Count,join_count,,,
+city_pii_redacted_4,Redacted City 4,TARGET_FID,target_fid,,,
+city_pii_redacted_4,Redacted City 4,id,id,request_id,request_id,request_id
+city_pii_redacted_4,Redacted City 4,status,status,status,status,status
+city_pii_redacted_4,Redacted City 4,summary,summary,,category,category
+city_pii_redacted_4,Redacted City 4,description,description,description,description,description
+city_pii_redacted_4,Redacted City 4,rating,rating,,comments_count,comments_count
+city_pii_redacted_4,Redacted City 4,lat,lat,latitude,latitude,latitude
+city_pii_redacted_4,Redacted City 4,lng,lng,longitude,longitude,longitude
+city_pii_redacted_4,Redacted City 4,address,address,address,address,address
+city_pii_redacted_4,Redacted City 4,source,source,channel,channel,channel
+city_pii_redacted_4,Redacted City 4,created_at,created_at,created_at,created_at,created_at
+city_pii_redacted_4,Redacted City 4,acknowledged_at,acknowledged_at,,updated_at,updated_at
+city_pii_redacted_4,Redacted City 4,closed_at,closed_at,closed_at,closed_at,closed_at
+city_pii_redacted_4,Redacted City 4,reopened_at,reopened_at,,reopened_at,reopened_at
+city_pii_redacted_4,Redacted City 4,updated_at,updated_at,updated_at,updated_at,updated_at
+city_pii_redacted_4,Redacted City 4,is_private,is_private,,,
+city_pii_redacted_4,Redacted City 4,shortened_url,shortened_url,,,
+city_pii_redacted_4,Redacted City 4,visibility,visibility,,,
+city_pii_redacted_4,Redacted City 4,has_location,has_location,,,
+city_pii_redacted_4,Redacted City 4,comments_count,comments_count,,comments_count,comments_count
+city_pii_redacted_4,Redacted City 4,public_comment_url,public_comment_url,,,
+city_pii_redacted_4,Redacted City 4,vote_url,vote_url,,,
+city_pii_redacted_4,Redacted City 4,follow_url,follow_url,,,
+city_pii_redacted_4,Redacted City 4,url,url,,request_url,request_url
+city_pii_redacted_4,Redacted City 4,report_method,report_method,,,
+city_pii_redacted_4,Redacted City 4,html_url,html_url,,request_url,request_url
+city_pii_redacted_4,Redacted City 4,comment_url,comment_url,,,
+city_pii_redacted_4,Redacted City 4,flag_url,flag_url,,,
+city_pii_redacted_4,Redacted City 4,close_url,close_url,,,
+city_pii_redacted_4,Redacted City 4,sla_expires_at,sla_expires_at,,due_at,due_at
+city_pii_redacted_4,Redacted City 4,priority_code,priority_code,,,
+city_pii_redacted_4,Redacted City 4,priority_label,priority_label,,,
+city_pii_redacted_4,Redacted City 4,active_service_request_id,active_service_request_id,,request_id,request_id
+city_pii_redacted_4,Redacted City 4,reporter_id,reporter_id,,,
+city_pii_redacted_4,Redacted City 4,reporter_name,reporter_name,,,
+city_pii_redacted_4,Redacted City 4,reporter_email,reporter_email,,,
+city_pii_redacted_4,Redacted City 4,request_type_id,request_type_id,,,
+city_pii_redacted_4,Redacted City 4,moderated,moderated,,,
+city_pii_redacted_4,Redacted City 4,media_video_url,media_video_url,,,
+city_pii_redacted_4,Redacted City 4,media_image_full,media_image_full,,,
+city_pii_redacted_4,Redacted City 4,media_image_square_100x100,media_image_square_100x100,,,
+city_pii_redacted_4,Redacted City 4,representative_image_url,representative_image_url,,,
+city_pii_redacted_4,Redacted City 4,internal_comments_url,internal_comments_url,,,
+city_pii_redacted_4,Redacted City 4,recategorize_url,recategorize_url,,,
+city_pii_redacted_4,Redacted City 4,assignment_url,assignment_url,,,
+city_pii_redacted_4,Redacted City 4,mark_as_duplicate_url,mark_as_duplicate_url,,,
+city_pii_redacted_4,Redacted City 4,change_location_url,change_location_url,,,
+city_pii_redacted_4,Redacted City 4,crm_url,crm_url,,,
+city_pii_redacted_4,Redacted City 4,Districts,districts,,,
+city_pii_redacted_4,Redacted City 4,isOpen,is_open,,,
+city_pii_redacted_4,Redacted City 4,SUBTYPEFIELD,subtypefield,,,
+city_pii_redacted_4,Redacted City 4,CONTACT,contact,,,
+city_pii_redacted_4,Redacted City 4,ADDRESS_1,address_1,,,
+city_pii_redacted_4,Redacted City 4,ZIPCODE,zipcode,zip_code,zip_code,zip_code
+city_pii_redacted_4,Redacted City 4,PHONE,phone,,,
+city_pii_redacted_4,Redacted City 4,TERM,term,,,
+city_pii_redacted_4,Redacted City 4,created_user,created_user,,gis_edit_meta,gis_edit_meta
+city_pii_redacted_4,Redacted City 4,created_date,created_date,created_at,created_at,created_at
+city_pii_redacted_4,Redacted City 4,last_edited_user,last_edited_user,,gis_edit_meta,gis_edit_meta
+city_pii_redacted_4,Redacted City 4,last_edited_date,last_edited_date,,gis_edit_meta,gis_edit_meta
+city_pii_redacted_4,Redacted City 4,PopTrend,pop_trend,,,
+city_pii_redacted_4,Redacted City 4,ACS,acs,,,
+city_pii_redacted_4,Redacted City 4,CreationDate,creation_date,,created_at,created_at
+city_pii_redacted_4,Redacted City 4,Creator,creator,,gis_edit_meta,gis_edit_meta
+city_pii_redacted_4,Redacted City 4,EditDate,edit_date,,gis_edit_meta,gis_edit_meta
+city_pii_redacted_4,Redacted City 4,Editor,editor,,gis_edit_meta,gis_edit_meta
+city_2240735,Lafayette,REQUESTID,requestid,,request_id,request_id
+city_2240735,Lafayette,PROBLEM_DESCRIPTION,problem_description,,description,description
+city_2240735,Lafayette,PROBLEM_ADDRESS,problem_address,,,
+city_2240735,Lafayette,PROBLEM_CITY,problem_city,,,
+city_2240735,Lafayette,PROBLEM_ZIP,problem_zip,,,
+city_2240735,Lafayette,APARTMENT,apartment,,,
+city_2240735,Lafayette,DATETIME_INITIATED,datetime_initiated,,,created_at
+city_2240735,Lafayette,DATETIME_CLOSED,datetime_closed,,,closed_at
+city_2240735,Lafayette,SRX,srx,,,
+city_2240735,Lafayette,SRY,sry,,,
+city_2240735,Lafayette,COUNCIL_PERSON,council_person,,,
+city_2240735,Lafayette,STATUS,status,status,status,status
+city_2240735,Lafayette,COUNCIL_DISTRICT,council_district,,ward_district,ward_district
+city_2240735,Lafayette,CANCEL_REASON,cancel_reason,,,
+city_2240735,Lafayette,NO_SERVICES_RESOLUTION,no_services_resolution,,,
+city_0937000,Hartford,Status,status,status,status,status
+city_0937000,Hartford,Score,score,,,
+city_0937000,Hartford,Match_type,match_type,,,
+city_0937000,Hartford,Match_addr,match_addr,,address,address
+city_0937000,Hartford,LongLabel,long_label,,,
+city_0937000,Hartford,ShortLabel,short_label,,,
+city_0937000,Hartford,Addr_type,addr_type,,,
+city_0937000,Hartford,Type,type,,category,category
+city_0937000,Hartford,PlaceName,place_name,,,
+city_0937000,Hartford,Place_addr,place_addr,,,
+city_0937000,Hartford,Phone,phone,,,
+city_0937000,Hartford,URL,url,,request_url,request_url
+city_0937000,Hartford,Rank,rank,,,
+city_0937000,Hartford,AddBldg,add_bldg,,,
+city_0937000,Hartford,AddNum,add_num,,,
+city_0937000,Hartford,AddNumFrom,add_num_from,,,
+city_0937000,Hartford,AddNumTo,add_num_to,,,
+city_0937000,Hartford,AddRange,add_range,,,
+city_0937000,Hartford,Side,side,,,
+city_0937000,Hartford,StPreDir,st_pre_dir,,,
+city_0937000,Hartford,StPreType,st_pre_type,,,
+city_0937000,Hartford,StName,st_name,,street,street
+city_0937000,Hartford,StType,st_type,,,
+city_0937000,Hartford,StDir,st_dir,,,
+city_0937000,Hartford,BldgType,bldg_type,,,
+city_0937000,Hartford,BldgName,bldg_name,,,
+city_0937000,Hartford,LevelType,level_type,,,
+city_0937000,Hartford,LevelName,level_name,,,
+city_0937000,Hartford,UnitType,unit_type,,,
+city_0937000,Hartford,UnitName,unit_name,,,
+city_0937000,Hartford,SubAddr,sub_addr,,,
+city_0937000,Hartford,StAddr,st_addr,,,
+city_0937000,Hartford,Block,block,,street,street
+city_0937000,Hartford,Sector,sector,,ward_district,ward_district
+city_0937000,Hartford,Nbrhd,nbrhd,,neighborhood,neighborhood
+city_0937000,Hartford,District,district,,ward_district,ward_district
+city_0937000,Hartford,City,city,,city,city
+city_0937000,Hartford,MetroArea,metro_area,,,
+city_0937000,Hartford,Subregion,subregion,,,
+city_0937000,Hartford,Region,region,,,
+city_0937000,Hartford,RegionAbbr,region_abbr,,,
+city_0937000,Hartford,Territory,territory,,,
+city_0937000,Hartford,Zone,zone,,ward_district,ward_district
+city_0937000,Hartford,Postal,postal,,zip_code,zip_code
+city_0937000,Hartford,PostalExt,postal_ext,,,
+city_0937000,Hartford,Country,country,,,
+city_0937000,Hartford,CntryName,cntry_name,,,
+city_0937000,Hartford,LangCode,lang_code,,,
+city_0937000,Hartford,Distance,distance,,,
+city_0937000,Hartford,X,x,,longitude,longitude
+city_0937000,Hartford,Y,y,,latitude,latitude
+city_0937000,Hartford,DisplayX,display_x,,,
+city_0937000,Hartford,DisplayY,display_y,,,
+city_0937000,Hartford,Xmin,xmin,,,
+city_0937000,Hartford,Xmax,xmax,,,
+city_0937000,Hartford,Ymin,ymin,,,
+city_0937000,Hartford,Ymax,ymax,,,
+city_0937000,Hartford,ExInfo,ex_info,,,
+city_0937000,Hartford,IN_Address,in_address,,,
+city_0937000,Hartford,IN_Address2,in_address2,,,
+city_0937000,Hartford,IN_Address3,in_address3,,,
+city_0937000,Hartford,IN_Neighborhood,in_neighborhood,,,
+city_0937000,Hartford,IN_City,in_city,,,
+city_0937000,Hartford,IN_Subregion,in_subregion,,,
+city_0937000,Hartford,IN_Region,in_region,,,
+city_0937000,Hartford,IN_Postal,in_postal,,,
+city_0937000,Hartford,IN_PostalExt,in_postal_ext,,,
+city_0937000,Hartford,IN_CountryCode,in_country_code,,,
+city_0937000,Hartford,USER_Record_Number,user_record_number,,,
+city_0937000,Hartford,USER_Record_Type,user_record_type,,,category
+city_0937000,Hartford,USER_Application_Name,user_application_name,,,
+city_0937000,Hartford,USER_Record_Status,user_record_status,,,status
+city_0937000,Hartford,USER_Opened_Date,user_opened_date,,,created_at
+city_0937000,Hartford,USER_Closed_Date,user_closed_date,,,closed_at
+city_0937000,Hartford,USER_Address,user_address,,,
+city_0937000,Hartford,USER_Unit__,user_unit,,,
+city_0937000,Hartford,USER_ParcelID,user_parcel_id,,,
+city_0937000,Hartford,USER_Record_Module,user_record_module,,,
+city_0937000,Hartford,USER_Dept_Division,user_dept_division,,,agency
+city_4807000,Beaumont,REQUESTID,requestid,,request_id,request_id
+city_4807000,Beaumont,ProblemCode,problem_code,,category,category
+city_4807000,Beaumont,DateTimeInit,date_time_init,,,
+city_4807000,Beaumont,Description,description,description,description,description
+city_4807000,Beaumont,Priority,priority,priority,priority,priority
+city_4807000,Beaumont,ReqCategory,req_category,,,
+city_4807000,Beaumont,SubmitTo,submit_to,,,
+city_4807000,Beaumont,DispatchTo,dispatch_to,,,
+city_4807000,Beaumont,ProbAddress,prob_address,,,
+city_4807000,Beaumont,ProbCity,prob_city,,,
+city_4807000,Beaumont,ProbState,prob_state,,,
+city_4807000,Beaumont,ProbZip,prob_zip,,,
+city_4807000,Beaumont,ProbDistrict,prob_district,,,
+city_4807000,Beaumont,ProbLandmark,prob_landmark,,,
+city_4807000,Beaumont,Shop,shop,,,
+city_4807000,Beaumont,MapPage,map_page,,,
+city_4807000,Beaumont,TileNo,tile_no,,,
+city_4807000,Beaumont,WorkOrderId,work_order_id,,request_id,request_id
+city_4807000,Beaumont,LaborCost,labor_cost,,,
+city_4807000,Beaumont,InitiatedBy,initiated_by,,,
+city_4807000,Beaumont,DateSubmitTo,date_submit_to,,,
+city_4807000,Beaumont,DateDispatchTo,date_dispatch_to,,,
+city_4807000,Beaumont,ClosedBy,closed_by,,,
+city_4807000,Beaumont,DateTimeClosed,date_time_closed,,closed_at,closed_at
+city_4807000,Beaumont,PrjCompleteDate,prj_complete_date,,,
+city_4807000,Beaumont,Status,status,status,status,status
+city_4807000,Beaumont,FieldInvtDone,field_invt_done,,,
+city_4807000,Beaumont,DateInvtDone,date_invt_done,,,
+city_4807000,Beaumont,Excursion,excursion,,,
+city_4807000,Beaumont,WoNeeded,wo_needed,,,
+city_4807000,Beaumont,SubmitToOpenBy,submit_to_open_by,,,
+city_4807000,Beaumont,DateSubmitToOpen,date_submit_to_open,,,
+city_4807000,Beaumont,DispatchOpenBy,dispatch_open_by,,,
+city_4807000,Beaumont,DateDispatchOpen,date_dispatch_open,,,
+city_4807000,Beaumont,ProjectName,project_name,,,
+city_4807000,Beaumont,Details,details,,subcategory,subcategory
+city_4807000,Beaumont,Cancel,cancel,,,
+city_4807000,Beaumont,CancelledBy,cancelled_by,,,
+city_4807000,Beaumont,DateCancelled,date_cancelled,,,
+city_4807000,Beaumont,CancelReason,cancel_reason,,,
+city_4807000,Beaumont,OtherSystemId,other_system_id,,,
+city_4807000,Beaumont,OtherSystemStatus,other_system_status,,,
+city_4807000,Beaumont,OtherSystemCode,other_system_code,,,
+city_4807000,Beaumont,OtherSystemDesc,other_system_desc,,,
+city_4807000,Beaumont,OtherSystemDesc2,other_system_desc2,,,
+city_4807000,Beaumont,ProbAddType,prob_add_type,,,
+city_4807000,Beaumont,StreetName,street_name,,street,street
+city_4807000,Beaumont,ReqCustFieldCatId,req_cust_field_cat_id,,,
+city_4807000,Beaumont,Resolution,resolution,,status_notes,status_notes
+city_4807000,Beaumont,DomainId,domain_id,,,
+city_4807000,Beaumont,InitiatedByApp,initiated_by_app,,,
+city_4807000,Beaumont,Text1,text1,,,
+city_4807000,Beaumont,Text2,text2,,,
+city_4807000,Beaumont,Text3,text3,,,
+city_4807000,Beaumont,Text4,text4,,,
+city_4807000,Beaumont,Text5,text5,,,
+city_4807000,Beaumont,Text6,text6,,,
+city_4807000,Beaumont,Text7,text7,,,
+city_4807000,Beaumont,Text8,text8,,,
+city_4807000,Beaumont,Text9,text9,,,
+city_4807000,Beaumont,Text10,text10,,,
+city_4807000,Beaumont,Text11,text11,,,
+city_4807000,Beaumont,Text12,text12,,,
+city_4807000,Beaumont,Text13,text13,,,
+city_4807000,Beaumont,Text14,text14,,,
+city_4807000,Beaumont,Text15,text15,,,
+city_4807000,Beaumont,Text16,text16,,,
+city_4807000,Beaumont,Text17,text17,,,
+city_4807000,Beaumont,Text18,text18,,,
+city_4807000,Beaumont,Text19,text19,,,
+city_4807000,Beaumont,Text20,text20,,,
+city_4807000,Beaumont,Num1,num1,,,
+city_4807000,Beaumont,Num2,num2,,,
+city_4807000,Beaumont,Num3,num3,,,
+city_4807000,Beaumont,Num4,num4,,,
+city_4807000,Beaumont,Num5,num5,,,
+city_4807000,Beaumont,Date1,date1,,,
+city_4807000,Beaumont,Date2,date2,,,
+city_4807000,Beaumont,Date3,date3,,,
+city_4807000,Beaumont,Date4,date4,,,
+city_4807000,Beaumont,Date5,date5,,,
+city_4807000,Beaumont,SRX,srx,,,
+city_4807000,Beaumont,SRY,sry,,,
+city_4807000,Beaumont,SRZ,srz,,,
+city_4807000,Beaumont,Comments,comments,,description,description
+city_4807000,Beaumont,InspectionId,inspection_id,,,
+city_4807000,Beaumont,Hour,hour,,,
+city_4807000,Beaumont,DayOfWeek,day_of_week,,,
+city_4807000,Beaumont,DayOfMonth,day_of_month,,,
+city_4807000,Beaumont,Month,month,,,
+city_4807000,Beaumont,Year,year,,,
+city_4807000,Beaumont,NumOfCalls,num_of_calls,,,
+city_4807000,Beaumont,Facility_Id,facility_id,,,
+city_4807000,Beaumont,Level_Id,level_id,,,
+city_4105800,Bend,id,id,request_id,request_id,request_id
+city_4105800,Bend,summary,summary,,category,category
+city_4105800,Bend,description,description,description,description,description
+city_4105800,Bend,category,category,category,category,category
+city_4105800,Bend,source,source,channel,channel,channel
+city_4105800,Bend,created_at,created_at,created_at,created_at,created_at
+city_4105800,Bend,acknowledged_at,acknowledged_at,,updated_at,updated_at
+city_4105800,Bend,closed_at,closed_at,closed_at,closed_at,closed_at
+city_4105800,Bend,reopened_at,reopened_at,,reopened_at,reopened_at
+city_4105800,Bend,due_at,due_at,,due_at,due_at
+city_4105800,Bend,sla_expires_at,sla_expires_at,,due_at,due_at
+city_1239425,Largo,ID,id,request_id,request_id,request_id
+city_1239425,Largo,Location,location,,address,address
+city_1239425,Largo,Description,description,description,description,description
+city_1239425,Largo,House_Number,house_number,,street,street
+city_1239425,Largo,Event_Address,event_address,,,
+city_1239425,Largo,Latitude,latitude,latitude,latitude,latitude
+city_1239425,Largo,Longitude,longitude,longitude,longitude,longitude
+city_1239425,Largo,Maint_Resp,maint_resp,,,
+city_1239425,Largo,CreationDate,creation_date,,created_at,created_at
+city_1239425,Largo,Creator,creator,,gis_edit_meta,gis_edit_meta
+city_1239425,Largo,EditDate,edit_date,,gis_edit_meta,gis_edit_meta
+city_1239425,Largo,Editor,editor,,gis_edit_meta,gis_edit_meta
+city_1342425,Johns Creek,ReportID,report_id,,request_id,request_id
+city_1342425,Johns Creek,Status,status,status,status,status
+city_1342425,Johns Creek,OpenDate,open_date,created_at,created_at,created_at
+city_1342425,Johns Creek,ResolvedDate,resolved_date,closed_at,closed_at,closed_at
+city_1342425,Johns Creek,Type,type,,category,category
+city_1342425,Johns Creek,SubType,sub_type,,subcategory,subcategory
+city_1342425,Johns Creek,Department,department,agency,agency,agency
+city_1342425,Johns Creek,AssignedStaff,assigned_staff,,,
+city_1342425,Johns Creek,LocationDesc,location_desc,,,
+city_1342425,Johns Creek,Latitude_Y,latitude_y,,,
+city_1342425,Johns Creek,Longitude_X,longitude_x,,,
+city_2064500,Shawnee,REQUESTID,requestid,,request_id,request_id
+city_2064500,Shawnee,ProblemCode,problem_code,,category,category
+city_2064500,Shawnee,DateTimeInit,date_time_init,,,
+city_2064500,Shawnee,Description,description,description,description,description
+city_2064500,Shawnee,Priority,priority,priority,priority,priority
+city_2064500,Shawnee,ReqCategory,req_category,,,
+city_2064500,Shawnee,SubmitTo,submit_to,,,
+city_2064500,Shawnee,DispatchTo,dispatch_to,,,
+city_2064500,Shawnee,ProbAddress,prob_address,,,
+city_2064500,Shawnee,ProbCity,prob_city,,,
+city_2064500,Shawnee,ProbState,prob_state,,,
+city_2064500,Shawnee,ProbZip,prob_zip,,,
+city_2064500,Shawnee,ProbDistrict,prob_district,,,
+city_2064500,Shawnee,ProbLandmark,prob_landmark,,,
+city_2064500,Shawnee,Shop,shop,,,
+city_2064500,Shawnee,MapPage,map_page,,,
+city_2064500,Shawnee,TileNo,tile_no,,,
+city_2064500,Shawnee,WorkOrderId,work_order_id,,request_id,request_id
+city_2064500,Shawnee,LaborCost,labor_cost,,,
+city_2064500,Shawnee,InitiatedBy,initiated_by,,,
+city_2064500,Shawnee,DateSubmitTo,date_submit_to,,,
+city_2064500,Shawnee,DateDispatchTo,date_dispatch_to,,,
+city_2064500,Shawnee,ClosedBy,closed_by,,,
+city_2064500,Shawnee,DateTimeClosed,date_time_closed,,closed_at,closed_at
+city_2064500,Shawnee,PrjCompleteDate,prj_complete_date,,,
+city_2064500,Shawnee,Status,status,status,status,status
+city_2064500,Shawnee,FieldInvtDone,field_invt_done,,,
+city_2064500,Shawnee,DateInvtDone,date_invt_done,,,
+city_2064500,Shawnee,Excursion,excursion,,,
+city_2064500,Shawnee,WoNeeded,wo_needed,,,
+city_2064500,Shawnee,SubmitToOpenBy,submit_to_open_by,,,
+city_2064500,Shawnee,DateSubmitToOpen,date_submit_to_open,,,
+city_2064500,Shawnee,DispatchOpenBy,dispatch_open_by,,,
+city_2064500,Shawnee,DateDispatchOpen,date_dispatch_open,,,
+city_2064500,Shawnee,ProjectName,project_name,,,
+city_2064500,Shawnee,Details,details,,subcategory,subcategory
+city_2064500,Shawnee,Cancel,cancel,,,
+city_2064500,Shawnee,CancelledBy,cancelled_by,,,
+city_2064500,Shawnee,DateCancelled,date_cancelled,,,
+city_2064500,Shawnee,CancelReason,cancel_reason,,,
+city_2064500,Shawnee,OtherSystemId,other_system_id,,,
+city_2064500,Shawnee,OtherSystemStatus,other_system_status,,,
+city_2064500,Shawnee,OtherSystemCode,other_system_code,,,
+city_2064500,Shawnee,OtherSystemDesc,other_system_desc,,,
+city_2064500,Shawnee,OtherSystemDesc2,other_system_desc2,,,
+city_2064500,Shawnee,ProbAddType,prob_add_type,,,
+city_2064500,Shawnee,StreetName,street_name,,street,street
+city_2064500,Shawnee,ReqCustFieldCatId,req_cust_field_cat_id,,,
+city_2064500,Shawnee,Resolution,resolution,,status_notes,status_notes
+city_2064500,Shawnee,DomainId,domain_id,,,
+city_2064500,Shawnee,InitiatedByApp,initiated_by_app,,,
+city_2064500,Shawnee,Text1,text1,,,
+city_2064500,Shawnee,Text2,text2,,,
+city_2064500,Shawnee,Text3,text3,,,
+city_2064500,Shawnee,Text4,text4,,,
+city_2064500,Shawnee,Text5,text5,,,
+city_2064500,Shawnee,Text6,text6,,,
+city_2064500,Shawnee,Text7,text7,,,
+city_2064500,Shawnee,Text8,text8,,,
+city_2064500,Shawnee,Text9,text9,,,
+city_2064500,Shawnee,Text10,text10,,,
+city_2064500,Shawnee,Text11,text11,,,
+city_2064500,Shawnee,Text12,text12,,,
+city_2064500,Shawnee,Text13,text13,,,
+city_2064500,Shawnee,Text14,text14,,,
+city_2064500,Shawnee,Text15,text15,,,
+city_2064500,Shawnee,Text16,text16,,,
+city_2064500,Shawnee,Text17,text17,,,
+city_2064500,Shawnee,Text18,text18,,,
+city_2064500,Shawnee,Text19,text19,,,
+city_2064500,Shawnee,Text20,text20,,,
+city_2064500,Shawnee,Num1,num1,,,
+city_2064500,Shawnee,Num2,num2,,,
+city_2064500,Shawnee,Num3,num3,,,
+city_2064500,Shawnee,Num4,num4,,,
+city_2064500,Shawnee,Num5,num5,,,
+city_2064500,Shawnee,Date1,date1,,,
+city_2064500,Shawnee,Date2,date2,,,
+city_2064500,Shawnee,Date3,date3,,,
+city_2064500,Shawnee,Date4,date4,,,
+city_2064500,Shawnee,Date5,date5,,,
+city_2064500,Shawnee,SRX,srx,,,
+city_2064500,Shawnee,SRY,sry,,,
+city_2064500,Shawnee,SRZ,srz,,,
+city_2064500,Shawnee,Comments,comments,,description,description
+city_2064500,Shawnee,InspectionId,inspection_id,,,
+city_2064500,Shawnee,Hour,hour,,,
+city_2064500,Shawnee,DayOfWeek,day_of_week,,,
+city_2064500,Shawnee,DayOfMonth,day_of_month,,,
+city_2064500,Shawnee,Month,month,,,
+city_2064500,Shawnee,Year,year,,,
+city_2064500,Shawnee,NumOfCalls,num_of_calls,,,
+city_2064500,Shawnee,Facility_Id,facility_id,,,
+city_2064500,Shawnee,Level_Id,level_id,,,
+city_0630014,Glendora,Request_Number,request_number,,request_id,request_id
+city_0630014,Glendora,Status,status,status,status,status
+city_0630014,Glendora,Request_Type,request_type,category,category,category
+city_0630014,Glendora,Category,category,category,category,category
+city_0630014,Glendora,Primary_Person,primary_person,,,
+city_0630014,Glendora,Create_Date,create_date,,created_at,created_at
+city_0630014,Glendora,Resolved_Date,resolved_date,closed_at,closed_at,closed_at
+city_0630014,Glendora,Last_Updated_Date,last_updated_date,,updated_at,updated_at
+city_0630014,Glendora,Priority,priority,priority,priority,priority
+city_0630014,Glendora,Assignee,assignee,,,
+city_0630014,Glendora,Description,description,description,description,description
+city_0630014,Glendora,Address,address,address,address,address
+city_0630014,Glendora,City,city,,city,city
+city_0630014,Glendora,Region,region,,,
+city_0630014,Glendora,ZipCode,zip_code,zip_code,zip_code,zip_code
+city_0630014,Glendora,District,district,,ward_district,ward_district
+city_pii_redacted_3,Redacted City 3,Reporter_Email,reporter_email,,,
+city_pii_redacted_3,Redacted City 3,Id,id,request_id,request_id,request_id
+city_pii_redacted_3,Redacted City 3,Reporter_Display,reporter_display,,,
+city_pii_redacted_3,Redacted City 3,Status,status,status,status,status
+city_pii_redacted_3,Redacted City 3,Summary,summary,,category,category
+city_pii_redacted_3,Redacted City 3,Rating,rating,,comments_count,comments_count
+city_pii_redacted_3,Redacted City 3,Address,address,address,address,address
+city_pii_redacted_3,Redacted City 3,Description,description,description,description,description
+city_pii_redacted_3,Redacted City 3,Agency_Name,agency_name,,agency,agency
+city_pii_redacted_3,Redacted City 3,Agency_ID,agency_id,,agency,agency
+city_pii_redacted_3,Redacted City 3,Request_type,request_type,category,category,category
+city_pii_redacted_3,Redacted City 3,URL,url,,request_url,request_url
+city_pii_redacted_3,Redacted City 3,Remote_Integration_IDs,remote_integration_i_ds,,,
+city_pii_redacted_3,Redacted City 3,Lat,lat,latitude,latitude,latitude
+city_pii_redacted_3,Redacted City 3,Lng,lng,longitude,longitude,longitude
+city_pii_redacted_3,Redacted City 3,Export_tagged_places,export_tagged_places,,,
+city_pii_redacted_3,Redacted City 3,Plus_account_notes,plus_account_notes,,,
+city_pii_redacted_3,Redacted City 3,Request_type_answers_as_text,request_type_answers_as_text,,,
+city_pii_redacted_3,Redacted City 3,Updated_at_local_Converted,updated_at_local_converted,,,
+city_pii_redacted_3,Redacted City 3,Created_at_local_Converted,created_at_local_converted,,,
+city_pii_redacted_3,Redacted City 3,Acknowledged_at_local,acknowledged_at_local,,updated_at,updated_at
+city_pii_redacted_3,Redacted City 3,Acknowledged_at_local_Converted,acknowledged_at_local_converted,,,
+city_pii_redacted_3,Redacted City 3,Reopened_at_local,reopened_at_local,,,
+city_pii_redacted_3,Redacted City 3,Reopened_at_local_Converted,reopened_at_local_converted,,,
+city_pii_redacted_3,Redacted City 3,Closed_at_local,closed_at_local,,closed_at,closed_at
+city_pii_redacted_3,Redacted City 3,Closed_at_local_Converted,closed_at_local_converted,,,
+city_pii_redacted_3,Redacted City 3,Minutes_to_acknowledged,minutes_to_acknowledged,,,
+city_pii_redacted_3,Redacted City 3,Days_To_Acknowledged,days_to_acknowledged,,,
+city_pii_redacted_3,Redacted City 3,Minutes_to_closed,minutes_to_closed,,,
+city_pii_redacted_3,Redacted City 3,Days_To_Closed,days_to_closed,,,
+city_pii_redacted_3,Redacted City 3,Assignee_name,assignee_name,,agency,agency
+city_pii_redacted_3,Redacted City 3,Parsed_street_and_number,parsed_street_and_number,,,
+city_pii_redacted_3,Redacted City 3,Category,category,category,category,category
+city_pii_redacted_3,Redacted City 3,Supra_Category,supra_category,,,
+city_pii_redacted_3,Redacted City 3,Sla_in_hours,sla_in_hours,,,
+city_pii_redacted_3,Redacted City 3,Sla_expires_at_local,sla_expires_at_local,,,
+city_pii_redacted_3,Redacted City 3,Reporter_phone,reporter_phone,,,
+city_pii_redacted_3,Redacted City 3,Agent_name,agent_name,,,
+city_pii_redacted_3,Redacted City 3,Agent_id,agent_id,,,
+city_pii_redacted_3,Redacted City 3,Report_method_code,report_method_code,,,
+city_pii_redacted_3,Redacted City 3,Report_method,report_method,,,
+city_pii_redacted_3,Redacted City 3,Reporter_Name,reporter_name,,,
+city_pii_redacted_3,Redacted City 3,Due_at_local,due_at_local,,,
+city_pii_redacted_3,Redacted City 3,Report_Source,report_source,,channel,channel
+city_pii_redacted_3,Redacted City 3,Created_by_Member,created_by_member,,,
+city_pii_redacted_1,Redacted City 1,Reporter_Email,reporter_email,,,
+city_pii_redacted_1,Redacted City 1,Id,id,request_id,request_id,request_id
+city_pii_redacted_1,Redacted City 1,Reporter_Display,reporter_display,,,
+city_pii_redacted_1,Redacted City 1,Status,status,status,status,status
+city_pii_redacted_1,Redacted City 1,Summary,summary,,category,category
+city_pii_redacted_1,Redacted City 1,Rating,rating,,comments_count,comments_count
+city_pii_redacted_1,Redacted City 1,Address,address,address,address,address
+city_pii_redacted_1,Redacted City 1,Description,description,description,description,description
+city_pii_redacted_1,Redacted City 1,Agency_Name,agency_name,,agency,agency
+city_pii_redacted_1,Redacted City 1,Agency_ID,agency_id,,agency,agency
+city_pii_redacted_1,Redacted City 1,Request_type,request_type,category,category,category
+city_pii_redacted_1,Redacted City 1,URL,url,,request_url,request_url
+city_pii_redacted_1,Redacted City 1,Remote_Integration_IDs,remote_integration_i_ds,,,
+city_pii_redacted_1,Redacted City 1,Lat,lat,latitude,latitude,latitude
+city_pii_redacted_1,Redacted City 1,Lng,lng,longitude,longitude,longitude
+city_pii_redacted_1,Redacted City 1,Export_tagged_places,export_tagged_places,,,
+city_pii_redacted_1,Redacted City 1,Plus_account_notes,plus_account_notes,,,
+city_pii_redacted_1,Redacted City 1,Request_type_answers_as_text,request_type_answers_as_text,,,
+city_pii_redacted_1,Redacted City 1,Updated_at_local,updated_at_local,,,
+city_pii_redacted_1,Redacted City 1,Created_at_local,created_at_local,,created_at,created_at
+city_pii_redacted_1,Redacted City 1,Acknowledged_at_local,acknowledged_at_local,,updated_at,updated_at
+city_pii_redacted_1,Redacted City 1,Reopened_at_local,reopened_at_local,,,
+city_pii_redacted_1,Redacted City 1,Closed_at_local,closed_at_local,,closed_at,closed_at
+city_pii_redacted_1,Redacted City 1,Minutes_to_acknowledged,minutes_to_acknowledged,,,
+city_pii_redacted_1,Redacted City 1,Minutes_to_closed,minutes_to_closed,,,
+city_pii_redacted_1,Redacted City 1,Assignee_name,assignee_name,,agency,agency
+city_pii_redacted_1,Redacted City 1,Parsed_street_and_number,parsed_street_and_number,,,
+city_pii_redacted_1,Redacted City 1,Category,category,category,category,category
+city_pii_redacted_1,Redacted City 1,Sla_in_hours,sla_in_hours,,,
+city_pii_redacted_1,Redacted City 1,Sla_expires_at_local,sla_expires_at_local,,,
+city_pii_redacted_1,Redacted City 1,Reporter_phone,reporter_phone,,,
+city_pii_redacted_1,Redacted City 1,Agent_name,agent_name,,,
+city_pii_redacted_1,Redacted City 1,Agent_id,agent_id,,,
+city_pii_redacted_1,Redacted City 1,Report_method_code,report_method_code,,,
+city_pii_redacted_1,Redacted City 1,Report_method,report_method,,,
+city_pii_redacted_1,Redacted City 1,Reporter_Name,reporter_name,,,
+city_pii_redacted_1,Redacted City 1,Due_at_local,due_at_local,,,
+city_pii_redacted_1,Redacted City 1,Report_Source,report_source,,channel,channel
+city_pii_redacted_1,Redacted City 1,Created_by_Member,created_by_member,,,
+city_5460028,Oak Hill,CreationDate,creation_date,,created_at,created_at
+city_5460028,Oak Hill,EditDate,edit_date,,gis_edit_meta,gis_edit_meta
+city_5460028,Oak Hill,Type_,type,,category,category
+city_5460028,Oak Hill,Status,status,status,status,status
+county_12081,Manatee County,REQUESTID,requestid,,request_id,request_id
+county_12081,Manatee County,PROBLEMCODE,problemcode,,category,category
+county_12081,Manatee County,PRIORITY,priority,priority,priority,priority
+county_12081,Manatee County,DATETIMEINIT,datetimeinit,,created_at,created_at
+county_12081,Manatee County,PROJECTNAME,projectname,,,
+county_12081,Manatee County,SRX,srx,,,
+county_12081,Manatee County,SRY,sry,,,
+county_12081,Manatee County,SHOP,shop,,,
+county_12081,Manatee County,STATUS,status,status,status,status
+county_12081,Manatee County,PROBDISTRICT,probdistrict,,,
+county_12081,Manatee County,INITIATEDBYAPP,initiatedbyapp,,,
+county_12081,Manatee County,FACILITY_ID,facility_id,,,
+county_12081,Manatee County,LEVEL_ID,level_id,,,
+county_12081,Manatee County,CON_STATUS,con_status,,,
+county_12081,Manatee County,CON_LINEITEM,con_lineitem,,,
+county_12081,Manatee County,CON_NOTES,con_notes,,,
+county_12081,Manatee County,ADDRESS,address,address,address,address
+county_12081,Manatee County,NEIGHBORHOOD,neighborhood,,neighborhood,neighborhood
+county_12081,Manatee County,CITY,city,,city,city
+county_12081,Manatee County,COMPLETE_DTG,complete_dtg,,,
+county_12081,Manatee County,GRID,grid,,,
+county_12081,Manatee County,CreationDate,creation_date,,created_at,created_at
+county_12081,Manatee County,Creator,creator,,gis_edit_meta,gis_edit_meta
+county_12081,Manatee County,EditDate,edit_date,,gis_edit_meta,gis_edit_meta
+county_12081,Manatee County,Editor,editor,,gis_edit_meta,gis_edit_meta
+county_06071,San Bernardino County,OBJECTID_1,objectid_1,,,
+county_06071,San Bernardino County,Record_ID,record_id,,request_id,request_id
+county_06071,San Bernardino County,Date,date,,created_at,created_at
+county_06071,San Bernardino County,Employee_Assigned,employee_assigned,,,
+county_06071,San Bernardino County,Employee_Title,employee_title,,,
+county_06071,San Bernardino County,PE,pe,,,
+county_06071,San Bernardino County,PE_Desc,pe_desc,,,category
+county_06071,San Bernardino County,Vector_Property_Name,vector_property_name,,,
+county_06071,San Bernardino County,Address,address,address,address,address
+county_06071,San Bernardino County,City,city,,city,city
+county_06071,San Bernardino County,APN,apn,,parcel_id,parcel_id
+county_06071,San Bernardino County,Complaint_Notes,complaint_notes,,,
+county_06071,San Bernardino County,Latitude,latitude,latitude,latitude,latitude
+county_06071,San Bernardino County,Longitude,longitude,longitude,longitude,longitude
+county_06071,San Bernardino County,Complaint_Min_1819,complaint_min_1819,,,
+county_06071,San Bernardino County,Record_ID_1,record_id_1,,,
+county_06071,San Bernardino County,Description,description,description,description,description
+county_06071,San Bernardino County,Secondary_Type,secondary_type,,,
+county_06071,San Bernardino County,Complaint_Description,complaint_description,,,
+county_06039,Madera County,Request,request,,,
+county_06039,Madera County,Long,long,longitude,longitude,longitude
+county_06039,Madera County,Lat,lat,latitude,latitude,latitude
+county_06039,Madera County,Topic,topic,,category,category
+county_06039,Madera County,Status,status,status,status,status
+county_06039,Madera County,Entered_da,entered_da,,,created_at
+county_06039,Madera County,Expected_c,expected,,,
+county_06039,Madera County,Assigned_t,assigned_t,,,
+county_06039,Madera County,Descriptio,descriptio,,,
+county_06039,Madera County,Location,location,,address,address
+county_06039,Madera County,S_DISTRICT,s_district,,,

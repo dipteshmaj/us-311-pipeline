@@ -1,0 +1,29 @@
+{
+  "open311_crm_synonym_baseline_38": {
+    "service_request_id": "request_id", "request_id": "request_id", "case_id": "request_id", "id": "request_id",
+    "requested_datetime": "created_at", "created_date": "created_at", "created_at": "created_at", "open_date": "created_at",
+    "updated_datetime": "updated_at", "updated_date": "updated_at", "updated_at": "updated_at",
+    "expected_datetime": "due_at", "due_date": "due_at",
+    "closed_date": "closed_at", "closed_at": "closed_at", "resolved_date": "closed_at",
+    "service_name": "category", "service_code": "category", "category": "category", "request_type": "category", "complaint_type": "category",
+    "description": "description", "status": "status", "status_notes": "status_notes",
+    "agency_responsible": "agency", "agency": "agency", "department": "agency",
+    "address": "address", "address_id": "address", "zipcode": "zip_code", "zip_code": "zip_code", "zip": "zip_code",
+    "lat": "latitude", "latitude": "latitude", "long": "longitude", "lng": "longitude", "longitude": "longitude",
+    "media_url": "photo_url", "source": "channel", "channel": "channel", "priority": "priority"
+  },
+  "added_aliases_post_expansion_11": [
+    "date_logged", "datetime_initiated", "user_opened_date", "entered_da",
+    "datetime_closed", "user_closed_date", "user_record_status",
+    "user_record_type", "pe_desc", "user_dept_division", "source_of_request"
+  ],
+  "per_city_sla_definitions_14_places": {
+    "closed_le_due_at": [
+      "Baltimore, MD", "Bend, OR", "Birmingham, AL", "Cleveland, OH",
+      "Federal Way, WA", "Redacted City 4, TX", "New Haven, CT", "New York, NY",
+      "San Antonio, TX", "St. Louis, MO", "Tacoma, WA", "Tuscaloosa, AL",
+      "Washington, DC"
+    ],
+    "explicit_sla_flag": ["Boston, MA"]
+  }
+}

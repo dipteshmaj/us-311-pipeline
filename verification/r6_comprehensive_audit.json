@@ -1,0 +1,1066 @@
+{
+  "corpus_counts": {
+    "row_level_cataloged": 142,
+    "schema_harvested": 140,
+    "extracted": 138,
+    "reconcile": {
+      "served_place": 97,
+      "unextracted_official": 3,
+      "restricted_extracted_place": 31,
+      "served_county": 8,
+      "restricted_extracted_county": 2,
+      "unextracted_restricted": 1
+    },
+    "period_rows": 16171350,
+    "archived_rows": 6778243,
+    "parquet_bytes": 459408961
+  },
+  "place_http_status": {
+    "200": 8871,
+    "403": 1688,
+    "http_error": 991,
+    "timeout": 644,
+    "404": 164,
+    "429": 30,
+    "409": 22,
+    "444": 20,
+    "503": 17,
+    "500": 12,
+    "525": 10,
+    "redirects": 9,
+    "400": 8,
+    "520": 7,
+    "307": 7,
+    "401": 5,
+    "530": 2,
+    "523": 2,
+    "511": 2,
+    "502": 2,
+    "410": 2,
+    "202": 2,
+    "526": 1,
+    "480": 1,
+    "421": 1
+  },
+  "county_http_status": {
+    "200": 2232,
+    "403": 390,
+    "http_error": 231,
+    "timeout": 97,
+    "404": 51,
+    "409": 27,
+    "503": 19,
+    "401": 8,
+    "500": 4,
+    "400": 4,
+    "202": 4,
+    "redirects": 3,
+    "525": 2,
+    "444": 2,
+    "307": 2,
+    "526": 1,
+    "521": 1,
+    "520": 1,
+    "502": 1
+  },
+  "inc_vs_uninc_sites": {
+    "0": 927,
+    "1": 11593
+  },
+  "indep_tiers": [
+    {
+      "tier": "500k+",
+      "inc": 38,
+      "sites": 38,
+      "http200": 22,
+      "has_intake_url": 38,
+      "ded_only": 4,
+      "dash": 1,
+      "rl": 33
+    },
+    {
+      "tier": "250k-499k",
+      "inc": 52,
+      "sites": 51,
+      "http200": 28,
+      "has_intake_url": 52,
+      "ded_only": 24,
+      "dash": 0,
+      "rl": 28
+    },
+    {
+      "tier": "100k-249k",
+      "inc": 241,
+      "sites": 240,
+      "http200": 150,
+      "has_intake_url": 238,
+      "ded_only": 194,
+      "dash": 4,
+      "rl": 40
+    },
+    {
+      "tier": "50k-99k",
+      "inc": 472,
+      "sites": 468,
+      "http200": 320,
+      "has_intake_url": 224,
+      "ded_only": 212,
+      "dash": 1,
+      "rl": 18
+    },
+    {
+      "tier": "25k-49k",
+      "inc": 770,
+      "sites": 759,
+      "http200": 553,
+      "has_intake_url": 348,
+      "ded_only": 343,
+      "dash": 0,
+      "rl": 7
+    },
+    {
+      "tier": "10k-24k",
+      "inc": 1599,
+      "sites": 1566,
+      "http200": 1190,
+      "has_intake_url": 613,
+      "ded_only": 612,
+      "dash": 0,
+      "rl": 3
+    },
+    {
+      "tier": "5k-9k",
+      "inc": 1663,
+      "sites": 1558,
+      "http200": 1155,
+      "has_intake_url": 430,
+      "ded_only": 429,
+      "dash": 0,
+      "rl": 1
+    },
+    {
+      "tier": "1k-4k",
+      "inc": 5646,
+      "sites": 4235,
+      "http200": 2995,
+      "has_intake_url": 595,
+      "ded_only": 595,
+      "dash": 0,
+      "rl": 0
+    },
+    {
+      "tier": "<1k",
+      "inc": 9031,
+      "sites": 2678,
+      "http200": 1811,
+      "has_intake_url": 202,
+      "ded_only": 202,
+      "dash": 0,
+      "rl": 0
+    }
+  ],
+  "ded_100k_count": 237,
+  "ded_100k_not_in_src_portal": [],
+  "sample_county_20": [
+    {
+      "county_fips": "55133",
+      "county_name": "Waukesha County",
+      "state": "WI",
+      "portal_vendor": null,
+      "portal_name": "Report an Issue",
+      "portal_url": "https://webforms.waukeshacounty.gov/Contact-Us"
+    },
+    {
+      "county_fips": "13055",
+      "county_name": "Chattooga County",
+      "state": "GA",
+      "portal_vendor": "CivicPlus RequestTracker",
+      "portal_name": "Report a Concern",
+      "portal_url": "https://www.chattoogacounty.gov/requesttracker.aspx"
+    },
+    {
+      "county_fips": "06033",
+      "county_name": "Lake County",
+      "state": "CA",
+      "portal_vendor": null,
+      "portal_name": "Special Districts Budget",
+      "portal_url": "https://www.lakecountyca.gov/311/Special-Districts-Budgets"
+    },
+    {
+      "county_fips": "21239",
+      "county_name": "Woodford County",
+      "state": "KY",
+      "portal_vendor": "CivicPlus RequestTracker",
+      "portal_name": "Report a Concern",
+      "portal_url": "https://www.woodfordcountyky.gov/RequestTracker.aspx"
+    },
+    {
+      "county_fips": "20119",
+      "county_name": "Meade County",
+      "state": "KS",
+      "portal_vendor": "CivicPlus RequestTracker",
+      "portal_name": "Report a Concern",
+      "portal_url": "https://www.meadeco.org/requesttracker.aspx"
+    },
+    {
+      "county_fips": "20015",
+      "county_name": "Butler County",
+      "state": "KS",
+      "portal_vendor": "CivicPlus RequestTracker",
+      "portal_name": "We Listen",
+      "portal_url": "https://www.bucoks.gov/requesttracker.aspx"
+    },
+    {
+      "county_fips": "13177",
+      "county_name": "Lee County",
+      "state": "GA",
+      "portal_vendor": null,
+      "portal_name": "Report a Concern",
+      "portal_url": "https://www.leecountyga.gov/report-a-concern"
+    },
+    {
+      "county_fips": "13023",
+      "county_name": "Bleckley County",
+      "state": "GA",
+      "portal_vendor": null,
+      "portal_name": "Report an Issue",
+      "portal_url": "https://bleckley.org/report-an-issue/"
+    },
+    {
+      "county_fips": "51017",
+      "county_name": "Bath County",
+      "state": "VA",
+      "portal_vendor": null,
+      "portal_name": "Resident Service Requests",
+      "portal_url": "https://bathcountyva.citizenactioncenter.com/"
+    },
+    {
+      "county_fips": "12101",
+      "county_name": "Pasco County",
+      "state": "FL",
+      "portal_vendor": "QAlert",
+      "portal_name": "Report a Violation",
+      "portal_url": "https://pascocountyfl.qscend.com/311"
+    },
+    {
+      "county_fips": "51670",
+      "county_name": "Hopewell city",
+      "state": "VA",
+      "portal_vendor": null,
+      "portal_name": "Report a Concern",
+      "portal_url": "https://hopewellva.gov/481/Report-a-Concern"
+    },
+    {
+      "county_fips": "36033",
+      "county_name": "Franklin County",
+      "state": "NY",
+      "portal_vendor": null,
+      "portal_name": "Contact Us",
+      "portal_url": "https://franklincountyny.gov/citizen_request_form/index.php"
+    },
+    {
+      "county_fips": "06077",
+      "county_name": "San Joaquin County",
+      "state": "CA",
+      "portal_vendor": null,
+      "portal_name": "Report a Problem",
+      "portal_url": "https://www.sjgov.org/department/pwk/request"
+    },
+    {
+      "county_fips": "06067",
+      "county_name": "Sacramento County",
+      "state": "CA",
+      "portal_vendor": "Municipal 311",
+      "portal_name": "Graffiti",
+      "portal_url": "https://311.saccounty.gov"
+    },
+    {
+      "county_fips": "12131",
+      "county_name": "Walton County",
+      "state": "FL",
+      "portal_vendor": null,
+      "portal_name": "Public Works Service Request",
+      "portal_url": "https://waltongis.maps.arcgis.com/apps/instant/reporter/index.html?appid=320d3381da284c64ade62a52f3f4ca6a"
+    },
+    {
+      "county_fips": "19169",
+      "county_name": "Story County",
+      "state": "IA",
+      "portal_vendor": "CivicPlus RequestTracker",
+      "portal_name": "Citizen Request Tracker",
+      "portal_url": "https://storycountyiowa.gov/requesttracker.aspx"
+    },
+    {
+      "county_fips": "20073",
+      "county_name": "Greenwood County",
+      "state": "KS",
+      "portal_vendor": null,
+      "portal_name": "Report An Issue",
+      "portal_url": "https://www.greenwoodcounty.org/report-issue/"
+    },
+    {
+      "county_fips": "47009",
+      "county_name": "Blount County",
+      "state": "TN",
+      "portal_vendor": "CivicPlus RequestTracker",
+      "portal_name": "here.",
+      "portal_url": "http://tn-blountcounty.civicplus.com/requesttracker.aspx"
+    },
+    {
+      "county_fips": "51775",
+      "county_name": "Salem city",
+      "state": "VA",
+      "portal_vendor": null,
+      "portal_name": "Report a Problem",
+      "portal_url": "https://www.salemva.gov/formcenter/community-development-6/report-a-problem-47"
+    },
+    {
+      "county_fips": "06043",
+      "county_name": "Mariposa County",
+      "state": "CA",
+      "portal_vendor": "CivicPlus RequestTracker",
+      "portal_name": "Concerns & Requests",
+      "portal_url": "https://mariposacounty.gov/RequestTracker.aspx"
+    }
+  ],
+  "sample_100k_20": [
+    {
+      "place_geoid": "3006550",
+      "name": "Billings",
+      "state": "MT",
+      "population": 119434,
+      "portal_vendor": null,
+      "portal_name": "Billings Official Portal",
+      "portal_url": "https://billings.maps.arcgis.com/apps/instant/reporter/index.html?appid=507ccc70f23b42bfa16d5007102206fd"
+    },
+    {
+      "place_geoid": "0664224",
+      "name": "Salinas",
+      "state": "CA",
+      "population": 161761,
+      "portal_vendor": "QAlert",
+      "portal_name": "Salinas Official Portal",
+      "portal_url": "https://salinasca.qscend.com/311/request/add"
+    },
+    {
+      "place_geoid": "4740000",
+      "name": "Knoxville",
+      "state": "TN",
+      "population": 195185,
+      "portal_vendor": null,
+      "portal_name": "Knoxville Official Portal",
+      "portal_url": "https://www.knoxvilletn.gov/"
+    },
+    {
+      "place_geoid": "3825700",
+      "name": "Fargo",
+      "state": "ND",
+      "population": 131627,
+      "portal_vendor": null,
+      "portal_name": "Fargo Official Portal",
+      "portal_url": "http://ci.fargo.nd.us"
+    },
+    {
+      "place_geoid": "4550875",
+      "name": "North Charleston",
+      "state": "SC",
+      "population": 119913,
+      "portal_vendor": null,
+      "portal_name": "North Charleston Official Portal",
+      "portal_url": "http://www.northcharleston.org"
+    },
+    {
+      "place_geoid": "2915670",
+      "name": "Columbia",
+      "state": "MO",
+      "population": 128548,
+      "portal_vendor": null,
+      "portal_name": "Columbia Official Portal",
+      "portal_url": "https://www.como.gov/"
+    },
+    {
+      "place_geoid": "1652120",
+      "name": "Meridian",
+      "state": "ID",
+      "population": 130138,
+      "portal_vendor": null,
+      "portal_name": "Meridian Official Portal",
+      "portal_url": "https://meridiancity.org"
+    },
+    {
+      "place_geoid": "0669088",
+      "name": "Santa Clarita",
+      "state": "CA",
+      "population": 230221,
+      "portal_vendor": null,
+      "portal_name": "Resident Service Center",
+      "portal_url": "https://user.govoutreach.com/santaclarita/support.php"
+    },
+    {
+      "place_geoid": "1810342",
+      "name": "Carmel",
+      "state": "IN",
+      "population": 101651,
+      "portal_vendor": null,
+      "portal_name": "Carmel Official Portal",
+      "portal_url": "https://www.carmel.in.gov/311/Carmel-is-the-roundabout-capital-of-the-"
+    },
+    {
+      "place_geoid": "3268585",
+      "name": "Spring Valley",
+      "state": "NV",
+      "population": 219187,
+      "portal_vendor": null,
+      "portal_name": "Spring Valley Official Portal",
+      "portal_url": "https://www.clarkcountynv.gov/residents/fixit-clark-county"
+    },
+    {
+      "place_geoid": "0812815",
+      "name": "Centennial",
+      "state": "CO",
+      "population": 108201,
+      "portal_vendor": null,
+      "portal_name": "Centennial Official Portal",
+      "portal_url": "https://www.centennialco.gov/Online-Services/Report-a-Problem"
+    },
+    {
+      "place_geoid": "4850820",
+      "name": "New Braunfels",
+      "state": "TX",
+      "population": 104643,
+      "portal_vendor": null,
+      "portal_name": "New Braunfels Official Portal",
+      "portal_url": "https://newbraunfels.maps.arcgis.com/apps/webappviewer/index.html?id=4afda830a7384325aede2f1bd8e31186"
+    },
+    {
+      "place_geoid": "5103000",
+      "name": "Arlington",
+      "state": "VA",
+      "population": 236254,
+      "portal_vendor": null,
+      "portal_name": "Arlington Official Portal",
+      "portal_url": "https://arlingtonva.qscend.com/311/request/add"
+    },
+    {
+      "place_geoid": "0203000",
+      "name": "Anchorage",
+      "state": "AK",
+      "population": 288976,
+      "portal_vendor": null,
+      "portal_name": "ANCWorks",
+      "portal_url": "https://www.muni.org/departments/public_works_infrastructure/development_services/report_a_problem/index.php"
+    },
+    {
+      "place_geoid": "4822660",
+      "name": "Edinburg",
+      "state": "TX",
+      "population": 104550,
+      "portal_vendor": "SeeClickFix",
+      "portal_name": "Edinburg Official Portal",
+      "portal_url": "https://www.cityofedinburg.com/services/edinburg_311/index.php"
+    },
+    {
+      "place_geoid": "4847892",
+      "name": "Mesquite city",
+      "state": "TX",
+      "population": 149299,
+      "portal_vendor": null,
+      "portal_name": "Mesquite city Official Portal",
+      "portal_url": "https://opendata.cityofmesquite.com/"
+    },
+    {
+      "place_geoid": "0653322",
+      "name": "Oceanside",
+      "state": "CA",
+      "population": 172242,
+      "portal_vendor": null,
+      "portal_name": "Oceanside Official Portal",
+      "portal_url": "https://www.ci.oceanside.ca.us/"
+    },
+    {
+      "place_geoid": "4516000",
+      "name": "Columbia",
+      "state": "SC",
+      "population": 139643,
+      "portal_vendor": null,
+      "portal_name": "Columbia Official Portal",
+      "portal_url": "https://columbiasc.gov/mycolasc/"
+    },
+    {
+      "place_geoid": "1656260",
+      "name": "Nampa",
+      "state": "ID",
+      "population": 110319,
+      "portal_vendor": null,
+      "portal_name": "Nampa Official Portal",
+      "portal_url": "https://www.cityofnampa.us/"
+    },
+    {
+      "place_geoid": "1238250",
+      "name": "Lakeland",
+      "state": "FL",
+      "population": 119961,
+      "portal_vendor": null,
+      "portal_name": "Lakeland Official Portal",
+      "portal_url": "https://lakelandflorida.maps.arcgis.com/apps/dashboards/295c97f219a04d139009e794870f0695"
+    }
+  ],
+  "layer1_de_pseudoreplicated": {
+    "selected_tables_n": 138,
+    "selected_non_oid_defs": 3311,
+    "selected_mapped": 1821,
+    "selected_pct": 55.0,
+    "selected_per_juris_median_pct": 70.8,
+    "selected_nongis_defs": 3215,
+    "selected_nongis_mapped": 1725,
+    "selected_nongis_pct": 53.65,
+    "unique_juris_field_pairs": 3575,
+    "unique_juris_field_mapped": 1964,
+    "unique_juris_field_pct": 54.94
+  },
+  "layer3_top_status_30": [
+    [
+      "Closed",
+      3271148,
+      "closed"
+    ],
+    [
+      "CLOSED",
+      879941,
+      "closed"
+    ],
+    [
+      "closed",
+      242902,
+      "closed"
+    ],
+    [
+      "Completed",
+      236906,
+      "closed"
+    ],
+    [
+      "3",
+      203896,
+      null
+    ],
+    [
+      "resolved",
+      126906,
+      "closed"
+    ],
+    [
+      "Open",
+      115830,
+      "open"
+    ],
+    [
+      "OPEN",
+      93141,
+      "open"
+    ],
+    [
+      "Active",
+      83003,
+      "open"
+    ],
+    [
+      "1",
+      81606,
+      null
+    ],
+    [
+      "In Process",
+      75106,
+      "open"
+    ],
+    [
+      "Resolved",
+      50916,
+      "closed"
+    ],
+    [
+      "CANCEL",
+      40504,
+      "closed"
+    ],
+    [
+      "Assigned to Contractor",
+      31956,
+      "open"
+    ],
+    [
+      "COMPLETED",
+      28219,
+      "closed"
+    ],
+    [
+      "In Progress",
+      22639,
+      "open"
+    ],
+    [
+      "New",
+      22418,
+      "open"
+    ],
+    [
+      "Archived",
+      22349,
+      "closed"
+    ],
+    [
+      "Closed (Duplicate)",
+      21060,
+      "closed"
+    ],
+    [
+      "Reported",
+      19919,
+      "open"
+    ],
+    [
+      "Pending",
+      19143,
+      "open"
+    ],
+    [
+      "open",
+      18124,
+      "open"
+    ],
+    [
+      "Closed - Answer Provided",
+      17430,
+      "closed"
+    ],
+    [
+      "M",
+      13418,
+      null
+    ],
+    [
+      "Closed Referred",
+      12453,
+      "closed"
+    ],
+    [
+      "Processed",
+      12437,
+      null
+    ],
+    [
+      "canceled",
+      12415,
+      "closed"
+    ],
+    [
+      "CLOS-NO",
+      11025,
+      "closed"
+    ],
+    [
+      "Closed (Transferred)",
+      9840,
+      "closed"
+    ],
+    [
+      "CLOSED COMPLIANCE",
+      9642,
+      "closed"
+    ]
+  ],
+  "layer3_top_channel_25": [
+    [
+      "Phone",
+      344578,
+      "phone"
+    ],
+    [
+      "Phone - Agent",
+      251120,
+      "phone"
+    ],
+    [
+      "Find It Fix It Apps",
+      158574,
+      "digital"
+    ],
+    [
+      "Phone Call",
+      150442,
+      "phone"
+    ],
+    [
+      "Call Center",
+      140130,
+      "phone"
+    ],
+    [
+      "Mobile",
+      125706,
+      "digital"
+    ],
+    [
+      "VBCS Web",
+      123500,
+      "digital"
+    ],
+    [
+      "SeeClickFix",
+      101185,
+      "digital"
+    ],
+    [
+      "Employee Generated",
+      92100,
+      "internal"
+    ],
+    [
+      "ONLINE",
+      84297,
+      "digital"
+    ],
+    [
+      "INTERNET",
+      80403,
+      "digital"
+    ],
+    [
+      "API - Web",
+      80160,
+      "digital"
+    ],
+    [
+      "PHONE",
+      77157,
+      "phone"
+    ],
+    [
+      "Phone Answered",
+      73353,
+      "phone"
+    ],
+    [
+      "311 CALL",
+      61430,
+      "phone"
+    ],
+    [
+      "Internet",
+      60358,
+      "digital"
+    ],
+    [
+      "Citizens Connect App",
+      59140,
+      "digital"
+    ],
+    [
+      "Request Form",
+      57870,
+      "other"
+    ],
+    [
+      "Driver Self Report",
+      56860,
+      "internal"
+    ],
+    [
+      "Spot311 Interface",
+      53938,
+      "digital"
+    ],
+    [
+      "Web",
+      53588,
+      "digital"
+    ],
+    [
+      "Inbound Call",
+      51618,
+      "phone"
+    ],
+    [
+      "MOBILE",
+      49258,
+      "digital"
+    ],
+    [
+      "API",
+      47916,
+      "digital"
+    ],
+    [
+      "Portal",
+      45186,
+      "digital"
+    ]
+  ],
+  "layer4_buckets": [
+    {
+      "bucket": "trash_sanitation",
+      "rows": 1864550,
+      "top3": [
+        "NON_RECYCLABLE ITEMS",
+        "Schedule Bulky Waste Pickup",
+        "Street and Sidewalk Cleaning"
+      ]
+    },
+    {
+      "bucket": "other_unclassified",
+      "rows": 1243213,
+      "top3": [
+        "REQUEST",
+        "Property Violations",
+        "Resolved by hubNashville on First Call"
+      ]
+    },
+    {
+      "bucket": "general_inquiry",
+      "rows": 707479,
+      "top3": [
+        "Information Request",
+        "311 INFORMATION ONLY CALL",
+        "WW - Billing Inquiry"
+      ]
+    },
+    {
+      "bucket": "parking_vehicles",
+      "rows": 534348,
+      "top3": [
+        "Parking Enforcement",
+        "Abandoned Vehicle/72hr Parking Ordinance",
+        "Illegal Parking"
+      ]
+    },
+    {
+      "bucket": "streets_potholes",
+      "rows": 338125,
+      "top3": [
+        "Pothole",
+        "Streets, Roads & Sidewalks",
+        "Sidewalk Repair Issue"
+      ]
+    },
+    {
+      "bucket": "animals_pests",
+      "rows": 294850,
+      "top3": [
+        "Mosquito Inspection Request",
+        "SW-Rat Rubout Proactive",
+        "Animal Welfare Concern"
+      ]
+    },
+    {
+      "bucket": "trees_parks",
+      "rows": 251088,
+      "top3": [
+        "Tree Maintenance",
+        "Trees City Row",
+        "Tall Grass and Weeds"
+      ]
+    },
+    {
+      "bucket": "graffiti_vandalism",
+      "rows": 206262,
+      "top3": [
+        "Graffiti",
+        "Graffiti Removal",
+        "Graffiti Public"
+      ]
+    },
+    {
+      "bucket": "streetlights_signals",
+      "rows": 201478,
+      "top3": [
+        "Street Light Maintenance",
+        "Traffic Signal Issue",
+        "Streetlights"
+      ]
+    },
+    {
+      "bucket": "housing_buildings",
+      "rows": 189939,
+      "top3": [
+        "Property Maintenance",
+        "Code Enforcement",
+        "HEAT/HOT WATER"
+      ]
+    },
+    {
+      "bucket": "water_sewer_drainage",
+      "rows": 142764,
+      "top3": [
+        "Water Service",
+        "Water",
+        "Sewer"
+      ]
+    },
+    {
+      "bucket": "homelessness_encampments",
+      "rows": 116328,
+      "top3": [
+        "Unauthorized Encampment",
+        "Encampment",
+        "HOMELESS EMT"
+      ]
+    },
+    {
+      "bucket": "utilities_public_safety",
+      "rows": 102902,
+      "top3": [
+        "Public Safety",
+        "Fire/EMS General Inquiries",
+        "ELECTRICAL"
+      ]
+    },
+    {
+      "bucket": "noise",
+      "rows": 102735,
+      "top3": [
+        "Aircraft Noise Complaint",
+        "Noise - Residential",
+        "APD - Non Emergency Noise/Alarm"
+      ]
+    },
+    {
+      "bucket": "snow_weather",
+      "rows": 42969,
+      "top3": [
+        "Snow",
+        "Winter Street Needs Sand or Salt",
+        "Snow/Ice - Residnl"
+      ]
+    }
+  ],
+  "layer4_weightings": {
+    "cities_with_cats": 117,
+    "city_weighted_mean_pct": 76.9,
+    "city_weighted_median_pct": 85.3,
+    "period_weighted_pct": 86.2
+  },
+  "export_26col_audit": {
+    "served_cities": 97,
+    "total_rows": 6155816,
+    "redacted_pattern_scrubs": 18,
+    "col_fill_pct": {
+      "place_geoid": 100.0,
+      "city": 100.0,
+      "state": 100.0,
+      "dataset_year": 100.0,
+      "request_id": 85.16,
+      "created_at": 96.14,
+      "closed_at": 70.77,
+      "updated_at": 34.16,
+      "due_at": 13.83,
+      "days_to_close": 69.23,
+      "status": 85.26,
+      "canonical_status": 79.89,
+      "category": 93.0,
+      "canonical_category": 93.0,
+      "subcategory": 11.99,
+      "agency": 61.05,
+      "channel": 45.59,
+      "canonical_channel": 45.59,
+      "priority": 11.82,
+      "sla_ontime": 6.62,
+      "zip_code": 50.28,
+      "neighborhood": 32.94,
+      "ward_district": 60.61,
+      "latitude": 66.21,
+      "longitude": 66.21,
+      "source_attribution": 100.0
+    }
+  },
+  "heldout_100_gold_layer1": {
+    "sample_n": 100,
+    "mappable_n": 50,
+    "frozen_rules": {
+      "tp": 25,
+      "fp": 4,
+      "fn": 25,
+      "precision_pct": 86.2,
+      "recall_mappable_pct": 50.0,
+      "f1_pct": 63.3,
+      "fp_examples": [
+        "Rating->comments_count (x2)",
+        "Assignee_name->agency (x2)"
+      ]
+    },
+    "baseline_open311_crm": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 39,
+      "precision_pct": 100.0,
+      "recall_mappable_pct": 22.0,
+      "f1_pct": 36.1
+    }
+  },
+  "portal_precision_audits_by_stratum": {
+    "sub_100k_new_n30_seed42": {
+      "intake_ok": 30,
+      "strict_dedicated_form_or_crm": 25,
+      "contact_us_redirect": 4,
+      "app_store_link": 1,
+      "false_pos": 0
+    },
+    "county_n20_seed42": {
+      "intake_ok": 19,
+      "false_pos": 1,
+      "fp_note": "Lake County CA CivicPlus numeric page-ID /311/Special-Districts-Budgets"
+    },
+    "ge_100k_n20_seed42": {
+      "dedicated_or_dash_or_od": 12,
+      "general_homepage_fallback_from_all351": 7,
+      "false_pos": 1,
+      "fp_note": "Carmel IN CivicPlus /311/ page-ID collision"
+    }
+  },
+  "n44_bootstrap_and_sensitivities": {
+    "screened_uncapped_2025_n": 46,
+    "with_houston_n": 47,
+    "requests_per_1k_med_ci95": [
+      129.2,
+      68.6,
+      161.6
+    ],
+    "requests_per_1k_with_houston": 124.6,
+    "pct_closed_med_ci95": [
+      98.0,
+      96.3,
+      99.3
+    ],
+    "pct_closed_30d_med_ci95": [
+      82.4,
+      70.9,
+      86.7
+    ],
+    "pct_closed_90d_med_ci95": [
+      89.5,
+      80.6,
+      93.8
+    ],
+    "median_days_ci95": [
+      3.9,
+      3.0,
+      4.9
+    ],
+    "excl_zero_duration_median_days": [
+      3.85,
+      4.12
+    ],
+    "excl_cancel_dup_pct30d": [
+      83.1,
+      82.8
+    ],
+    "geocoding_arcgis_n82_med_mean": [
+      100.0,
+      83.6
+    ],
+    "geocoding_socrata_n17_med_mean": [
+      99.8,
+      98.2
+    ]
+  }
+}

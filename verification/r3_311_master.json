@@ -1,0 +1,712 @@
+{
+  "reconcile_142": {
+    "served_place": 94,
+    "unextracted_official": 3,
+    "restricted_extracted_place": 34,
+    "served_county": 8,
+    "restricted_extracted_county": 2,
+    "unextracted_restricted": 1
+  },
+  "served_94_rows": 6010153,
+  "schema_n140": {
+    "jurisdictions": 140,
+    "tables": 302,
+    "total_defs": 7377,
+    "non_oid_defs": 7148,
+    "non_oid_mapped": 4494,
+    "non_oid_pct": 62.9,
+    "nongis_defs": 7052,
+    "nongis_mapped": 4398,
+    "nongis_pct": 62.4,
+    "unique_pairs": 3571,
+    "unique_mapped": 1946,
+    "unique_pct": 54.5,
+    "sel_non_oid": 3311,
+    "sel_mapped": 1804,
+    "sel_pct": 54.5,
+    "sel_per_j_med": 70.3,
+    "slots": {
+      "created_at": {
+        "n": 130,
+        "pct": 92.9,
+        "spellings": 62
+      },
+      "category": {
+        "n": 126,
+        "pct": 90.0,
+        "spellings": 66
+      },
+      "status": {
+        "n": 117,
+        "pct": 83.6,
+        "spellings": 23
+      },
+      "request_id": {
+        "n": 109,
+        "pct": 77.9,
+        "spellings": 38
+      },
+      "address": {
+        "n": 105,
+        "pct": 75.0,
+        "spellings": 22
+      },
+      "closed_at": {
+        "n": 99,
+        "pct": 70.7,
+        "spellings": 41
+      },
+      "gis_object_id": {
+        "n": 98,
+        "pct": 70.0,
+        "spellings": 6
+      },
+      "agency": {
+        "n": 76,
+        "pct": 54.3,
+        "spellings": 33
+      },
+      "latitude": {
+        "n": 75,
+        "pct": 53.6,
+        "spellings": 9
+      },
+      "longitude": {
+        "n": 75,
+        "pct": 53.6,
+        "spellings": 12
+      },
+      "updated_at": {
+        "n": 60,
+        "pct": 42.9,
+        "spellings": 24
+      },
+      "description": {
+        "n": 53,
+        "pct": 37.9,
+        "spellings": 9
+      },
+      "zip_code": {
+        "n": 51,
+        "pct": 36.4,
+        "spellings": 13
+      },
+      "ward_district": {
+        "n": 51,
+        "pct": 36.4,
+        "spellings": 26
+      },
+      "channel": {
+        "n": 46,
+        "pct": 32.9,
+        "spellings": 15
+      },
+      "request_url": {
+        "n": 37,
+        "pct": 26.4,
+        "spellings": 4
+      },
+      "city": {
+        "n": 34,
+        "pct": 24.3,
+        "spellings": 5
+      },
+      "photo_url": {
+        "n": 30,
+        "pct": 21.4,
+        "spellings": 7
+      },
+      "street": {
+        "n": 28,
+        "pct": 20.0,
+        "spellings": 18
+      },
+      "reopened_at": {
+        "n": 27,
+        "pct": 19.3,
+        "spellings": 1
+      },
+      "gis_edit_meta": {
+        "n": 26,
+        "pct": 18.6,
+        "spellings": 6
+      },
+      "comments_count": {
+        "n": 24,
+        "pct": 17.1,
+        "spellings": 2
+      },
+      "neighborhood": {
+        "n": 22,
+        "pct": 15.7,
+        "spellings": 9
+      },
+      "geometry": {
+        "n": 21,
+        "pct": 15.0,
+        "spellings": 9
+      },
+      "state": {
+        "n": 18,
+        "pct": 12.9,
+        "spellings": 3
+      },
+      "due_at": {
+        "n": 17,
+        "pct": 12.1,
+        "spellings": 12
+      },
+      "subcategory": {
+        "n": 17,
+        "pct": 12.1,
+        "spellings": 11
+      },
+      "status_notes": {
+        "n": 16,
+        "pct": 11.4,
+        "spellings": 11
+      },
+      "priority": {
+        "n": 15,
+        "pct": 10.7,
+        "spellings": 2
+      },
+      "parcel_id": {
+        "n": 8,
+        "pct": 5.7,
+        "spellings": 8
+      },
+      "sla_ontime": {
+        "n": 6,
+        "pct": 4.3,
+        "spellings": 2
+      },
+      "county": {
+        "n": 5,
+        "pct": 3.6,
+        "spellings": 3
+      },
+      "days_open": {
+        "n": 5,
+        "pct": 3.6,
+        "spellings": 1
+      }
+    }
+  },
+  "drift_transitions": {
+    "all_multi": {
+      "series": 21,
+      "tables": 183,
+      "transitions": 162,
+      "changed": 36
+    },
+    "ge8_multi": {
+      "series": 20,
+      "tables": 179,
+      "transitions": 159,
+      "changed": 34
+    }
+  },
+  "table7": {
+    "requests_per_1k": {
+      "screened": {
+        "n": 46,
+        "q1": 53.1,
+        "med": 129.2,
+        "q3": 231.4,
+        "ci_lo": 65.7,
+        "ci_hi": 167.3
+      },
+      "full_2025_comp": {
+        "n": 60,
+        "q1": 37.5,
+        "med": 80.6,
+        "q3": 177.0,
+        "ci_lo": 57.1,
+        "ci_hi": 132.6
+      },
+      "all_2025_comp": {
+        "n": 75,
+        "q1": 41.6,
+        "med": 124.6,
+        "q3": 328.4,
+        "ci_lo": 72.4,
+        "ci_hi": 169.5
+      },
+      "all_128": {
+        "n": 128,
+        "q1": 11.2,
+        "med": 61.1,
+        "q3": 228.5,
+        "ci_lo": 41.1,
+        "ci_hi": 101.0
+      }
+    },
+    "net_non_inquiry_per_1k": {
+      "screened": {
+        "n": 45,
+        "q1": 38.5,
+        "med": 112.2,
+        "q3": 228.2,
+        "ci_lo": 59.9,
+        "ci_hi": 167.3
+      },
+      "full_2025_comp": {
+        "n": 56,
+        "q1": 35.9,
+        "med": 83.1,
+        "q3": 200.9,
+        "ci_lo": 56.0,
+        "ci_hi": 129.9
+      },
+      "all_2025_comp": {
+        "n": 71,
+        "q1": 38.5,
+        "med": 127.4,
+        "q3": 323.1,
+        "ci_lo": 76.4,
+        "ci_hi": 184.4
+      },
+      "all_128": {
+        "n": 107,
+        "q1": 23.3,
+        "med": 76.4,
+        "q3": 239.6,
+        "ci_lo": 50.3,
+        "ci_hi": 112.2
+      }
+    },
+    "pct_closed": {
+      "screened": {
+        "n": 39,
+        "q1": 93.8,
+        "med": 98.0,
+        "q3": 99.8,
+        "ci_lo": 96.3,
+        "ci_hi": 99.3
+      },
+      "full_2025_comp": {
+        "n": 49,
+        "q1": 87.4,
+        "med": 96.7,
+        "q3": 99.6,
+        "ci_lo": 94.2,
+        "ci_hi": 98.5
+      },
+      "all_2025_comp": {
+        "n": 62,
+        "q1": 88.6,
+        "med": 97.2,
+        "q3": 99.6,
+        "ci_lo": 95.4,
+        "ci_hi": 98.4
+      },
+      "all_128": {
+        "n": 99,
+        "q1": 85.3,
+        "med": 96.5,
+        "q3": 99.5,
+        "ci_lo": 94.2,
+        "ci_hi": 98.0
+      }
+    },
+    "pct_closed_30d": {
+      "screened": {
+        "n": 40,
+        "q1": 67.6,
+        "med": 82.4,
+        "q3": 88.4,
+        "ci_lo": 70.9,
+        "ci_hi": 86.7
+      },
+      "full_2025_comp": {
+        "n": 45,
+        "q1": 66.9,
+        "med": 79.6,
+        "q3": 88.4,
+        "ci_lo": 70.3,
+        "ci_hi": 85.5
+      },
+      "all_2025_comp": {
+        "n": 56,
+        "q1": 68.9,
+        "med": 83.4,
+        "q3": 91.4,
+        "ci_lo": 74.3,
+        "ci_hi": 88.0
+      },
+      "all_128": {
+        "n": 82,
+        "q1": 68.4,
+        "med": 83.2,
+        "q3": 91.5,
+        "ci_lo": 75.7,
+        "ci_hi": 87.8
+      }
+    },
+    "pct_closed_90d": {
+      "screened": {
+        "n": 40,
+        "q1": 76.1,
+        "med": 89.5,
+        "q3": 95.0,
+        "ci_lo": 80.6,
+        "ci_hi": 93.8
+      },
+      "full_2025_comp": {
+        "n": 45,
+        "q1": 75.2,
+        "med": 88.2,
+        "q3": 95.0,
+        "ci_lo": 80.1,
+        "ci_hi": 92.3
+      },
+      "all_2025_comp": {
+        "n": 56,
+        "q1": 76.1,
+        "med": 90.4,
+        "q3": 95.3,
+        "ci_lo": 85.9,
+        "ci_hi": 94.7
+      },
+      "all_128": {
+        "n": 82,
+        "q1": 75.8,
+        "med": 91.1,
+        "q3": 95.3,
+        "ci_lo": 84.2,
+        "ci_hi": 93.8
+      }
+    },
+    "median_days_to_close": {
+      "screened": {
+        "n": 40,
+        "q1": 1.7,
+        "med": 3.9,
+        "q3": 5.2,
+        "ci_lo": 3.0,
+        "ci_hi": 4.9
+      },
+      "full_2025_comp": {
+        "n": 45,
+        "q1": 1.6,
+        "med": 3.9,
+        "q3": 5.8,
+        "ci_lo": 2.9,
+        "ci_hi": 4.9
+      },
+      "all_2025_comp": {
+        "n": 56,
+        "q1": 1.0,
+        "med": 3.0,
+        "q3": 5.1,
+        "ci_lo": 1.7,
+        "ci_hi": 3.9
+      },
+      "all_128": {
+        "n": 82,
+        "q1": 1.0,
+        "med": 3.0,
+        "q3": 5.1,
+        "ci_lo": 1.8,
+        "ci_hi": 4.1
+      }
+    },
+    "p90_days_to_close": {
+      "screened": {
+        "n": 40,
+        "q1": 23.4,
+        "med": 44.8,
+        "q3": 133.5,
+        "ci_lo": 29.0,
+        "ci_hi": 76.7
+      },
+      "full_2025_comp": {
+        "n": 45,
+        "q1": 17.8,
+        "med": 44.6,
+        "q3": 133.5,
+        "ci_lo": 28.1,
+        "ci_hi": 76.1
+      },
+      "all_2025_comp": {
+        "n": 56,
+        "q1": 14.9,
+        "med": 32.1,
+        "q3": 84.2,
+        "ci_lo": 21.5,
+        "ci_hi": 48.3
+      },
+      "all_128": {
+        "n": 82,
+        "q1": 13.0,
+        "med": 26.1,
+        "q3": 77.4,
+        "ci_lo": 18.2,
+        "ci_hi": 43.3
+      }
+    },
+    "pct_geocoded": {
+      "screened": {
+        "n": 42,
+        "q1": 95.6,
+        "med": 100.0,
+        "q3": 100.0,
+        "ci_lo": 99.3,
+        "ci_hi": 100.0
+      },
+      "full_2025_comp": {
+        "n": 54,
+        "q1": 94.7,
+        "med": 100.0,
+        "q3": 100.0,
+        "ci_lo": 99.4,
+        "ci_hi": 100.0
+      },
+      "all_2025_comp": {
+        "n": 68,
+        "q1": 91.9,
+        "med": 100.0,
+        "q3": 100.0,
+        "ci_lo": 98.6,
+        "ci_hi": 100.0
+      },
+      "all_128": {
+        "n": 111,
+        "q1": 95.6,
+        "med": 100.0,
+        "q3": 100.0,
+        "ci_lo": 99.9,
+        "ci_hi": 100.0
+      }
+    },
+    "pct_with_zip": {
+      "screened": {
+        "n": 14,
+        "q1": 68.3,
+        "med": 94.1,
+        "q3": 99.8,
+        "ci_lo": 73.9,
+        "ci_hi": 99.6
+      },
+      "full_2025_comp": {
+        "n": 20,
+        "q1": 73.9,
+        "med": 95.9,
+        "q3": 99.8,
+        "ci_lo": 83.0,
+        "ci_hi": 99.6
+      },
+      "all_2025_comp": {
+        "n": 31,
+        "q1": 79.5,
+        "med": 95.4,
+        "q3": 99.6,
+        "ci_lo": 86.5,
+        "ci_hi": 99.2
+      },
+      "all_128": {
+        "n": 46,
+        "q1": 68.3,
+        "med": 95.2,
+        "q3": 99.8,
+        "ci_lo": 86.5,
+        "ci_hi": 98.6
+      }
+    },
+    "pct_digital_channel": {
+      "screened": {
+        "n": 18,
+        "q1": 46.3,
+        "med": 100.0,
+        "q3": 100.0,
+        "ci_lo": 50.6,
+        "ci_hi": 100.0
+      },
+      "full_2025_comp": {
+        "n": 22,
+        "q1": 44.5,
+        "med": 100.0,
+        "q3": 100.0,
+        "ci_lo": 50.6,
+        "ci_hi": 100.0
+      },
+      "all_2025_comp": {
+        "n": 31,
+        "q1": 43.6,
+        "med": 78.5,
+        "q3": 100.0,
+        "ci_lo": 54.9,
+        "ci_hi": 100.0
+      },
+      "all_128": {
+        "n": 38,
+        "q1": 35.4,
+        "med": 73.7,
+        "q3": 100.0,
+        "ci_lo": 44.0,
+        "ci_hi": 99.6
+      }
+    },
+    "pct_with_photo": {
+      "screened": {
+        "n": 17,
+        "q1": 24.9,
+        "med": 50.3,
+        "q3": 55.9,
+        "ci_lo": 28.1,
+        "ci_hi": 55.5
+      },
+      "full_2025_comp": {
+        "n": 18,
+        "q1": 28.1,
+        "med": 50.9,
+        "q3": 55.5,
+        "ci_lo": 34.3,
+        "ci_hi": 55.5
+      },
+      "all_2025_comp": {
+        "n": 21,
+        "q1": 24.9,
+        "med": 50.3,
+        "q3": 55.9,
+        "ci_lo": 32.6,
+        "ci_hi": 55.5
+      },
+      "all_128": {
+        "n": 27,
+        "q1": 32.6,
+        "med": 50.3,
+        "q3": 56.0,
+        "ci_lo": 41.9,
+        "ci_hi": 55.5
+      }
+    },
+    "distinct_categories": {
+      "screened": {
+        "n": 45,
+        "q1": 30.5,
+        "med": 58.0,
+        "q3": 137.0,
+        "ci_lo": 50.0,
+        "ci_hi": 108.0
+      },
+      "full_2025_comp": {
+        "n": 56,
+        "q1": 32.0,
+        "med": 61.0,
+        "q3": 126.5,
+        "ci_lo": 53.0,
+        "ci_hi": 87.0
+      },
+      "all_2025_comp": {
+        "n": 71,
+        "q1": 33.0,
+        "med": 62.0,
+        "q3": 145.0,
+        "ci_lo": 53.0,
+        "ci_hi": 99.0
+      },
+      "all_128": {
+        "n": 107,
+        "q1": 22.0,
+        "med": 53.0,
+        "q3": 124.0,
+        "ci_lo": 42.0,
+        "ci_hi": 62.0
+      }
+    }
+  },
+  "cohort_n": 46,
+  "cohort_cat_matched": {
+    "n": 45,
+    "raw_med": 133.9,
+    "net_med": 112.2
+  },
+  "sens_houston": {
+    "n": 47,
+    "r1k": 124.6,
+    "closed": 97.9,
+    "p30": 81.8,
+    "med_d": 3.9
+  },
+  "matched_sensitivities": {
+    "zero_dur_n": 40,
+    "zero_dur_pos_n": 40,
+    "med_d_base": 3.87,
+    "med_d_excl_zero": 4.49,
+    "cancel_30d_n": 40,
+    "p30_base": 82.4,
+    "p30_excl_cancel": 82.4,
+    "neg_gt1pct_cities": [
+      [
+        "city_4748000",
+        "Memphis",
+        2454,
+        127623,
+        1.92
+      ],
+      [
+        "city_2938000",
+        "Kansas City",
+        22535,
+        163033,
+        13.82
+      ],
+      [
+        "city_2255000",
+        "New Orleans",
+        5588,
+        75667,
+        7.38
+      ],
+      [
+        "city_0654652",
+        "Oxnard",
+        2149,
+        6022,
+        35.69
+      ]
+    ],
+    "excl_all_neg_gt1pct": {
+      "n_dur": 36,
+      "med_d": 3.72,
+      "p30": 83.4
+    },
+    "excl_kc_only": {
+      "n_dur": 39,
+      "med_d": 3.85,
+      "p30": 83.1
+    }
+  },
+  "bench_26col": {
+    "NYC": {
+      "csv_mb": 64.3,
+      "csv_s": 5.54,
+      "pq_mb": 7.1,
+      "pq_s": 3.25
+    },
+    "Chicago": {
+      "csv_mb": 61.9,
+      "csv_s": 5.62,
+      "pq_mb": 6.3,
+      "pq_s": 3.39
+    },
+    "Pittsburgh": {
+      "csv_mb": 2.8,
+      "csv_s": 0.25,
+      "pq_mb": 0.3,
+      "pq_s": 0.17
+    }
+  },
+  "layer4_audit": {
+    "cities_with_cat": 117,
+    "arch_cat_rows": 6339030,
+    "arch_mapped_rows": 5095817,
+    "arch_weighted_pct": 80.4,
+    "city_mean_pct": 76.9,
+    "city_median_pct": 85.3,
+    "period_weighted_mean_of_archive_shares_pct": 86.2,
+    "period_weight_total_rows": 15758192
+  }
+}

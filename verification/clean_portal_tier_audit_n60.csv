@@ -1,0 +1,61 @@
+stratum,place_geoid,place_name,state,portal_url,portal_vendor,verdict,strict_dedicated_intake
+ge100k,3728000,Greensboro,NC,https://gsoassist.com/,,dedicated_311,yes
+ge100k,0636770,Irvine,CA,https://cityofirvine.gov/live/information-technology/access-irvine-mobile-app,,dedicated_311_app,yes
+ge100k,0464210,San Tan Valley,AZ,https://www.santanvalley.gov/311,,dedicated_311,yes
+ge100k,4816432,Conroe,TX,http://www.cityofconroe.org/citizen_request_center/index.php,,dedicated_intake,yes
+ge100k,1238250,Lakeland,FL,https://lakelandflorida.maps.arcgis.com/apps/dashboards/295c97f219a04d139009e794870f0695,,civic_dashboard,no
+ge100k,0980000,Waterbury,CT,https://www.waterburyct.org/311,,dedicated_311,yes
+ge100k,0843000,Lakewood,CO,https://www.lakewoodco.gov/Local-Government/Departments/City-Managers-Office/Communications/Request-Lakewood-service-request-FAQ,,dedicated_311,yes
+ge100k,0656000,Pasadena,CA,https://www.cityofpasadena.net/citizen-service-center/submit-a-request/,,dedicated_intake,yes
+ge100k,5367000,Spokane,WA,https://myspokane311.my.site.com/citizen/s/,,dedicated_311_crm,yes
+ge100k,0636000,Huntington Beach,CA,https://www.huntingtonbeachca.gov,MyCivic,generic_homepage,no
+ge100k,4075000,Tulsa,OK,https://tulsa311.com/,,dedicated_311,yes
+ge100k,4983470,West Valley City,UT,https://gisportal.wvc-ut.gov/Crowdsource/,,dedicated_arcgis_reporter,yes
+ge100k,3006550,Billings,MT,https://billings.maps.arcgis.com/apps/instant/reporter/index.html?appid=507ccc70f23b42bfa16d5007102206fd,,dedicated_arcgis_reporter,yes
+ge100k,0629000,Garden Grove,CA,https://ggcity.org/citizen-requests,,dedicated_intake,yes
+ge100k,3268585,Spring Valley,NV,https://www.clarkcountynv.gov/residents/fixit-clark-county,,dedicated_county_intake,yes
+ge100k,2270000,Shreveport,LA,https://www.shreveportla.gov/2786/Report-A-Concern,QAlert,dedicated_crm,yes
+ge100k,0541000,Little Rock,AR,https://littlerock.gov/residents/citizen-services-helpful-numbers/311-2/,,dedicated_311,yes
+ge100k,5367167,Spokane Valley,WA,https://www.spokanevalleywa.gov/443/SVexpress---Report-a-Concern,QAlert,dedicated_crm,yes
+ge100k,4845384,McAllen,TX,https://www.mcallen.net/departments/311,,dedicated_311,yes
+ge100k,0832155,Greeley,CO,https://greeleyco.gov/311,,dedicated_311,yes
+ge100k,0877290,Thornton,CO,https://thorntonco.qscend.com/311,QAlert,dedicated_crm,yes
+ge100k,2684000,Warren,MI,https://play.google.com/store/apps/details?id=com.qscend.report2gov.warren311&hl=en_US&gl=US,,dedicated_311_app,yes
+ge100k,3345140,Manchester,NH,https://www.manchesternh.gov/Residents/Manchester-NH-311,,dedicated_311,yes
+ge100k,4830464,Grand Prairie,TX,https://www.gptx.org/Contact-Us/Report-Issue,,dedicated_intake,yes
+ge100k,3231900,Henderson,NV,https://www.cityofhenderson.com/residents/advanced-components/list-detail-pages/service-request,,dedicated_intake,yes
+ge100k,0812815,Centennial,CO,https://www.centennialco.gov/Online-Services/Report-a-Problem,,dedicated_intake,yes
+ge100k,4714000,Chattanooga,TN,https://chattanooga.gov/request-and-report/311-help-info,,dedicated_311,yes
+ge100k,3775000,Winston-Salem,NC,https://winstonsalemnc.citysourced.com/servicerequests/create,,dedicated_crm,yes
+ge100k,4516000,Columbia,SC,https://columbiasc.gov/mycolasc/,,dedicated_311,yes
+ge100k,4850820,New Braunfels,TX,https://newbraunfels.maps.arcgis.com/apps/webappviewer/index.html?id=4afda830a7384325aede2f1bd8e31186,,civic_gis_viewer,no
+lt100k,3968560,Roseville,OH,https://aepohio.com/outages/report/StreetlightProblem.aspx,,narrow_utility_reporting,no
+lt100k,2272485,Springhill,LA,https://springhilllouisiana.gov/contact-us,,generic_contact,no
+lt100k,4206000,Bethel,PA,https://www.firstenergycorp.com/content/customer/met_edison.html,,narrow_utility_reporting,no
+lt100k,5559925,Onalaska,WI,https://www.onalaskawi.gov/residents/public_service_request_portal.php,,dedicated_intake,yes
+lt100k,2724398,Goodhue,MN,https://cityofgoodhue.gov/contact-us,,generic_contact,no
+lt100k,0153016,Muscle Shoals,AL,https://www.cityofmuscleshoals.com/FormCenter/Public-Works-5/Action-Center-46,,dedicated_intake,yes
+lt100k,1775276,Tilton,IL,https://tiltonil.com/contact?need=Public%20Works%20Service%20Request,,dedicated_intake,yes
+lt100k,3979044,Upper Sandusky,OH,https://www.uppersanduskyoh.com/citizens_request_center/index.php,,dedicated_intake,yes
+lt100k,3428710,Hackettstown,NJ,https://www.hackettstown.net/CivicAlerts.aspx?AID=93,,narrow_utility_reporting,no
+lt100k,2723660,Ghent,MN,https://ghentmn.gov/contact-us,,generic_contact,no
+lt100k,1763641,Richmond,IL,https://richmond-il.com/report-a-problem/,,dedicated_intake,yes
+lt100k,2179698,Villa Hills,KY,https://villahillsky.org/,,generic_homepage,no
+lt100k,3406610,Boonton,NJ,https://www.boonton.org/requesttracker.aspx,CivicPlus RequestTracker,dedicated_crm,yes
+lt100k,1258600,Port Richey,FL,https://portricheyrequest.portal.iworq.net/portalhome/portricheyrequest,iWorQ,dedicated_crm,yes
+lt100k,1236300,Key Biscayne,FL,https://play.google.com/store/apps/details?id=gov.fl.keybiscayne.seeclickfix&hl=en_US&gl=US,SeeClickFix,dedicated_crm_app,yes
+lt100k,3736080,Knightdale,NC,https://www.knightdalenc.gov/report-problem,,dedicated_intake,yes
+lt100k,1243975,Melbourne,FL,https://www.melbourneflorida.org/How-Do-I/Report-a-Problem,,dedicated_intake,yes
+lt100k,3612870,Castleton-on-Hudson,NY,https://www.villageofcastleton.gov/FormCenter/General-Forms-4/Report-a-Concern-46,,dedicated_intake,yes
+lt100k,3440680,Little Ferry,NJ,https://www.sdlportal.com/towns/nj/bergen/littleferry/requests/complaint,,dedicated_crm,yes
+lt100k,2675100,South Lyon,MI,https://www.southlyonmi.org/citizen_request_center/index.php,,dedicated_intake,yes
+lt100k,0638520,King City,CA,https://www.kingcity.com/419/Submit-a-Request,,dedicated_intake,yes
+lt100k,4281000,Warren,PA,http://www.cityofwarrenpa.gov/index.asp?SEC={CECF19F8-8391-49DE-8AAD-75E38FA5FA37},,dedicated_intake,yes
+lt100k,4880356,Wylie,TX,https://www.wylietexas.gov/city_government/communication_and_marketing/help_center.php,,dedicated_intake,yes
+lt100k,1532700,Kawela Bay,HI,https://www.alhambraca.gov/557/Submit-a-Service-Request,,wikidata_url_mismatch,no
+lt100k,3732260,Holly Springs,NC,https://hollyspringsnc.gov/311,,dedicated_311,yes
+lt100k,0934180,Groton,CT,https://www.groton-ct.gov/departments/pubwks/request.php,,dedicated_intake,yes
+lt100k,5106968,Berryville,VA,https://berryvilleva.gov/2268/Other-Concern,,dedicated_intake,yes
+lt100k,2758900,Scandia,MN,https://www.co.washington.mn.us/requesttracker.aspx,CivicPlus RequestTracker,dedicated_county_crm,yes
+lt100k,3627485,Freeport,NY,https://freeportny.gov/requesttracker.aspx,CivicPlus RequestTracker,dedicated_crm,yes
+lt100k,5414600,Charleston,WV,https://charlestonwv.qscend.com/311/,QAlert,dedicated_crm,yes

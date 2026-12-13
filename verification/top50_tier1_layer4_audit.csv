@@ -1,0 +1,51 @@
+rank,raw_category,assigned_bucket,request_count
+1,Parking Enforcement,parking_vehicles,129068
+2,Information Request,general_inquiry,121141
+3,NON_RECYCLABLE ITEMS,trash_sanitation,106678
+4,Schedule Bulky Waste Pickup,trash_sanitation,95953
+5,Street and Sidewalk Cleaning,trash_sanitation,83308
+6,Garbage Service Issue,trash_sanitation,83123
+7,GRAFFITI,graffiti_vandalism,81268
+8,Graffiti Removal,graffiti_vandalism,73596
+9,Bulky Item Pick Up Request,trash_sanitation,72209
+10,311 INFORMATION ONLY CALL,general_inquiry,70583
+11,WW - Billing Inquiry,general_inquiry,70303
+12,WMD - Schedule/Cancel Bulky Trash,trash_sanitation,64701
+13,Illegal Dumping,trash_sanitation,59195
+14,ECC-Information Request,general_inquiry,57125
+15,REQUEST,other_unclassified,56249
+16,Info Only,general_inquiry,55206
+17,"Trash, Recycling & Litter",trash_sanitation,51476
+18,Trash/Recycling,trash_sanitation,50467
+19,Junk pickup,trash_sanitation,49496
+20,Public Safety,utilities_public_safety,48683
+21,Information - Various Other,general_inquiry,45437
+22,Unauthorized Encampment,homelessness_encampments,44951
+23,Property Violations,other_unclassified,41495
+24,Resolved by hubNashville on First Call,other_unclassified,39402
+25,Aircraft Noise Complaint,noise,36917
+26,SWM-Missed Bulk Trash,trash_sanitation,36450
+27,Abandoned Vehicle/72hr Parking Ordinance,parking_vehicles,35885
+28,NSR Metro Agencies,other_unclassified,34981
+29,Recycling Service Issue,trash_sanitation,34006
+30,Other Issues,general_inquiry,33609
+31,Mosquito Inspection Request,animals_pests,33368
+32,SW-Rat Rubout Proactive,animals_pests,33356
+33,ILLEGAL PARKING,parking_vehicles,33199
+34,MTL-FRN,trash_sanitation,32254
+35,POTHOLE,streets_potholes,31975
+36,ILLDUMP,trash_sanitation,31486
+37,Trash  Recycling  Bulky Services,trash_sanitation,30744
+38,Bulk Collection,trash_sanitation,29193
+39,Abandoned Vehicle,parking_vehicles,28797
+40,Noise - Residential,noise,28072
+41,Dumped Items,other_unclassified,27577
+42,Solid Waste Scheduled Services,trash_sanitation,25359
+43,"Streets, Roads & Sidewalks",streets_potholes,24998
+44,Vehicle Concerns,other_unclassified,24937
+45,RECYCLABLE ITEMS,trash_sanitation,24284
+46,Bulky Items,trash_sanitation,23572
+47,PARKING,parking_vehicles,23113
+48,Solid Waste Cart Issue or New Service - City of Miami,trash_sanitation,22960
+49,Large Item Appointment,other_unclassified,22835
+50,WW - Misc(no Action),general_inquiry,22252

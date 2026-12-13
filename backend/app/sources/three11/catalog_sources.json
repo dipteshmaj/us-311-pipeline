@@ -1,0 +1,4354 @@
+[
+  {
+    "source_id": "city_3651000",
+    "jurisdiction": "New York",
+    "state": "NY",
+    "jurisdiction_type": "City",
+    "place_geoid": "3651000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://portal.311.nyc.gov/about-nyc-311/",
+    "portal_name": "NYC311",
+    "portal_url": "https://portal.311.nyc.gov/",
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Service Requests from 2020 to Present",
+    "dataset_url": "https://data.cityofnewyork.us/resource/erm2-nwe9.json",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Updated daily; pre-2020 records in separate archive.",
+    "tables": [
+      {
+        "key": "2004",
+        "year": "2004",
+        "name": "311 Service Requests for 2004",
+        "url": "https://data.cityofnewyork.us/api/views/sqcr-6mww.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "2005",
+        "year": "2005",
+        "name": "311 Service Requests for 2005",
+        "url": "https://data.cityofnewyork.us/api/views/sxmw-f24h.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "2006",
+        "year": "2006",
+        "name": "311 Service Requests for 2006",
+        "url": "https://data.cityofnewyork.us/api/views/hy4q-igkk.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "2007",
+        "year": "2007",
+        "name": "311 Service Requests for 2007",
+        "url": "https://data.cityofnewyork.us/api/views/aiww-p3af.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "2008",
+        "year": "2008",
+        "name": "311 Service Requests for 2008",
+        "url": "https://data.cityofnewyork.us/api/views/uzcy-9puk.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "2009",
+        "year": "2009",
+        "name": "311 Service Requests for 2009",
+        "url": "https://data.cityofnewyork.us/api/views/3rfa-3xsf.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "2010_2019",
+        "year": "2010-2019",
+        "name": "311 Service Requests from 2010 to 2019",
+        "url": "https://data.cityofnewyork.us/api/views/76ig-c548.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "2020_present",
+        "year": "2020-present",
+        "name": "311 Service Requests from 2020 to Present",
+        "url": "https://data.cityofnewyork.us/api/views/erm2-nwe9.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0644000",
+    "jurisdiction": "Los Angeles",
+    "state": "CA",
+    "jurisdiction_type": "City",
+    "place_geoid": "0644000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://lacity.gov/myla311",
+    "portal_name": "MyLA311",
+    "portal_url": "https://myla311.lacity.gov/",
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "MyLA311 Cases 2026",
+    "dataset_url": "https://data.lacity.org/resource/2cy6-i7zn.json",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current-year cases; prior years published separately.",
+    "tables": [
+      {
+        "key": "2013_2014",
+        "year": "2013-2014",
+        "name": "311 Call Center Service Request Data - Archived 2013-2014",
+        "url": "https://data.lacity.org/api/views/bpyg-ytsg.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "2025",
+        "year": "2025",
+        "name": "MyLA311 Service Request Data 2025",
+        "url": "https://data.lacity.org/api/views/h73f-gn57.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "2026",
+        "year": "2026",
+        "name": "MyLA311 Cases 2026",
+        "url": "https://data.lacity.org/api/views/2cy6-i7zn.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1714000",
+    "jurisdiction": "Chicago",
+    "state": "IL",
+    "jurisdiction_type": "City",
+    "place_geoid": "1714000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.chicago.gov/city/en/depts/311.html",
+    "portal_name": "CHI 311",
+    "portal_url": "https://311.chicago.gov/",
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Service Requests",
+    "dataset_url": "https://data.cityofchicago.org/resource/v6vf-nfxy.json",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Updated daily; covers Dec 2018-present plus some legacy records.",
+    "tables": [
+      {
+        "key": "2018_present",
+        "year": "2018-present",
+        "name": "311 Service Requests",
+        "url": "https://data.cityofchicago.org/api/views/v6vf-nfxy.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "hist_potholes",
+        "year": "historical",
+        "name": "311 Service Requests - Pot Holes Reported - Historical",
+        "url": "https://data.cityofchicago.org/api/views/7as2-ds3y.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "hist_graffiti",
+        "year": "historical",
+        "name": "311 Service Requests - Graffiti Removal - Historical",
+        "url": "https://data.cityofchicago.org/api/views/hec5-y4x5.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "hist_rodent",
+        "year": "historical",
+        "name": "311 Service Requests - Rodent Baiting - Historical",
+        "url": "https://data.cityofchicago.org/api/views/97t6-zrhs.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "hist_abandoned",
+        "year": "historical",
+        "name": "311 Service Requests - Abandoned Vehicles - Historical",
+        "url": "https://data.cityofchicago.org/api/views/3c9v-pnva.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "hist_garbage",
+        "year": "historical",
+        "name": "311 Service Requests - Garbage Carts - Historical",
+        "url": "https://data.cityofchicago.org/api/views/9ksk-na4q.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "hist_trees",
+        "year": "historical",
+        "name": "311 Service Requests - Tree Trims - Historical",
+        "url": "https://data.cityofchicago.org/api/views/uxic-zsuj.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4835000",
+    "jurisdiction": "Houston",
+    "state": "TX",
+    "jurisdiction_type": "City",
+    "place_geoid": "4835000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://311.houstontx.gov/faq.html",
+    "portal_name": "Houston 311",
+    "portal_url": "https://houston311.powerappsportals.us/en-US/",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Houston 311 Recent Service Request Feature Layer",
+    "dataset_url": "https://mycity2.houstontx.gov/gisweb01/rest/services/311/HOUSTON311_RECENT_SR_SNOW/FeatureServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Publicly queryable rolling recent service requests layer.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Houston 311 Recent Service Request Feature Layer",
+        "url": "https://mycity2.houstontx.gov/gisweb01/rest/services/311/HOUSTON311_RECENT_SR_SNOW/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0455000",
+    "jurisdiction": "Phoenix",
+    "state": "AZ",
+    "jurisdiction_type": "City",
+    "place_geoid": "0455000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.phoenix.gov/contact-us.html",
+    "portal_name": "myPHX311",
+    "portal_url": "https://myphx311.phoenix.gov/",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "partial_subset",
+    "dataset_name": "NSD Property Maintenance",
+    "dataset_url": "https://maps.phoenix.gov/pub/rest/services/Public/NSD_Property_Maintenance/MapServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Property-maintenance complaints subset only; not comprehensive myPHX311.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "NSD Property Maintenance",
+        "url": "https://maps.phoenix.gov/pub/rest/services/Public/NSD_Property_Maintenance/MapServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4260000",
+    "jurisdiction": "Philadelphia",
+    "state": "PA",
+    "jurisdiction_type": "City",
+    "place_geoid": "4260000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.phila.gov/departments/philly311/",
+    "portal_name": "Philly311",
+    "portal_url": "https://iframe.publicstuff.com/#?client_id=242",
+    "platform": "CARTO / CSV",
+    "access_method": "carto",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Service and Information Requests",
+    "dataset_url": "https://opendataphilly.org/datasets/311-service-and-information-requests/",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Yearly CSVs and CARTO API (observed through Nov 2026); separate ArcGIS copy ends 2023.",
+    "tables": [
+      {
+        "key": "carto_current",
+        "year": "2015-present",
+        "name": "311 Service and Information Requests (CARTO)",
+        "url": "https://phl.carto.com/api/v2/sql?q=SELECT+*+FROM+public_cases_fc+LIMIT+25",
+        "kind": "carto"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4865000",
+    "jurisdiction": "San Antonio",
+    "state": "TX",
+    "jurisdiction_type": "City",
+    "place_geoid": "4865000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.sa.gov/Directory/Departments/311",
+    "portal_name": "311 City Services & Info",
+    "portal_url": "https://311.sanantonio.gov/",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 All Service Calls",
+    "dataset_url": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/311_All_Service_Calls/FeatureServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current queryable case-level service-call layer.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 All Service Calls",
+        "url": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/311_All_Service_Calls/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0666000",
+    "jurisdiction": "San Diego",
+    "state": "CA",
+    "jurisdiction_type": "City",
+    "place_geoid": "0666000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.sandiego.gov/get-it-done",
+    "portal_name": "Get It Done",
+    "portal_url": "https://www.sandiego.gov/get-it-done",
+    "platform": "City CSV",
+    "access_method": "csv",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Get It Done Reports",
+    "dataset_url": "https://data.sandiego.gov/datasets/get-it-done-reports/",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current open requests and annual closed-request CSVs from 2016.",
+    "tables": [
+      {
+        "key": "open_csv",
+        "year": "current",
+        "name": "Get It Done Open Requests",
+        "url": "https://seshat.datasd.org/get_it_done_311/get_it_done_requests_open_datasd.csv",
+        "kind": "csv"
+      },
+      {
+        "key": "2016_csv",
+        "year": "2016",
+        "name": "Get It Done Closed Requests 2016",
+        "url": "https://seshat.datasd.org/get_it_done_311/get_it_done_requests_closed_2016_datasd.csv",
+        "kind": "csv"
+      },
+      {
+        "key": "2025_csv",
+        "year": "2025",
+        "name": "Get It Done Closed Requests 2025",
+        "url": "https://seshat.datasd.org/get_it_done_311/get_it_done_requests_closed_2025_datasd.csv",
+        "kind": "csv"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4819000",
+    "jurisdiction": "Dallas",
+    "state": "TX",
+    "jurisdiction_type": "City",
+    "place_geoid": "4819000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://dallascityhall.com/departments/transportation/Pages/city-service-requests.aspx",
+    "portal_name": "Dallas 311",
+    "portal_url": "https://dallascrm.my.site.com/public/s/",
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Service Requests October 1, 2020 to Present",
+    "dataset_url": "https://www.dallasopendata.com/resource/d7e7-envw.json",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current request-level dataset, updated daily.",
+    "tables": [
+      {
+        "key": "fy2013_14",
+        "year": "2013-2014",
+        "name": "311 Service Requests FY 2013-2014",
+        "url": "https://www.dallasopendata.com/api/views/chqn-8pms.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "fy2014_15",
+        "year": "2014-2015",
+        "name": "311 Service Requests FY 2014-2015",
+        "url": "https://www.dallasopendata.com/api/views/ck87-itnp.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "fy2015_16",
+        "year": "2015-2016",
+        "name": "311 Service Requests FY 2015-2016",
+        "url": "https://www.dallasopendata.com/api/views/5rf5-zfyb.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "fy2016_17",
+        "year": "2016-2017",
+        "name": "311 Service Requests FY 2016-2017",
+        "url": "https://www.dallasopendata.com/api/views/shgm-yzbp.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "fy2019_20",
+        "year": "2019-2020",
+        "name": "311 Service Requests FY 2019-2020",
+        "url": "https://www.dallasopendata.com/api/views/m36q-vtbr.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "2020_present",
+        "year": "2020-present",
+        "name": "311 Service Requests October 1, 2020 to Present",
+        "url": "https://www.dallasopendata.com/api/views/d7e7-envw.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0668000",
+    "jurisdiction": "San Jose",
+    "state": "CA",
+    "jurisdiction_type": "City",
+    "place_geoid": "0668000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.sanjoseca.gov/?navid=3310",
+    "portal_name": "San Jose 311",
+    "portal_url": "https://311.sanjoseca.gov/",
+    "platform": "CKAN",
+    "access_method": "ckan",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Service Request Data",
+    "dataset_url": "https://data.sanjoseca.gov/dataset/311-service-request-data",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Annual CSVs (2017-2026) updated daily via CKAN API (verified 2026-12-10); ArcGIS illegal-dumping layer also live.",
+    "tables": [
+      {
+        "key": "ckan_all",
+        "year": "2017-2026",
+        "name": "311 Service Request Data",
+        "url": "https://data.sanjoseca.gov/api/3/action/package_show?id=311-service-request-data",
+        "kind": "ckan"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4805000",
+    "jurisdiction": "Austin",
+    "state": "TX",
+    "jurisdiction_type": "City",
+    "place_geoid": "4805000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.austintexas.gov/3-1-1/contact",
+    "portal_name": "Austin 3-1-1",
+    "portal_url": "https://austin-cwiprod.motorolasolutions.com/cwi/select",
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Austin 311 Public Data",
+    "dataset_url": "https://data.austintexas.gov/resource/xwdj-i9he.json",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current, refreshed daily.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Austin 311 Public Data",
+        "url": "https://data.austintexas.gov/api/views/xwdj-i9he.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_3918000",
+    "jurisdiction": "Columbus",
+    "state": "OH",
+    "jurisdiction_type": "City",
+    "place_geoid": "3918000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.columbus.gov/311-Customer-Service-Center",
+    "portal_name": "CBUS 311",
+    "portal_url": "https://www.columbus.gov/Services/Submit-a-Request-or-Report-311",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "All Service Requests - Last 30 Days",
+    "dataset_url": "https://maps2.columbus.gov/arcgis/rest/services/Applications/ServiceRequests/MapServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current rolling 30-day API behind city 311 heatmap.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "All Service Requests - Last 30 Days",
+        "url": "https://maps2.columbus.gov/arcgis/rest/services/Applications/ServiceRequests/MapServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_3712000",
+    "jurisdiction": "Charlotte",
+    "state": "NC",
+    "jurisdiction_type": "City",
+    "place_geoid": "3712000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "county_or_regional",
+    "voice_311_url": "https://www.charlottenc.gov/City-Government/Contact-Us",
+    "portal_name": "Charlotte Request a Service",
+    "portal_url": "https://www.charlottenc.gov/Services/Request-a-Service",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Service Requests 311",
+    "dataset_url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/ServiceRequests311/MapServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current queryable request-level layer.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Service Requests 311",
+        "url": "https://gis.charlottenc.gov/arcgis/rest/services/ODP/ServiceRequests311/MapServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1836003",
+    "jurisdiction": "Indianapolis (balance)",
+    "state": "IN",
+    "jurisdiction_type": "City",
+    "place_geoid": "1836003",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.indy.gov/agency/mayors-action-center",
+    "portal_name": "Request Indy",
+    "portal_url": "https://www.indy.gov/activity/request-indy",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Mayor's Action Center - Request Indy Service Requests",
+    "dataset_url": "https://gis.indy.gov/server/rest/services/OpenData/ODP_RIMACServiceRequests/FeatureServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current live request-level FeatureServer.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Mayor's Action Center - Request Indy Service Requests",
+        "url": "https://gis.indy.gov/server/rest/services/OpenData/ODP_RIMACServiceRequests/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0667000",
+    "jurisdiction": "San Francisco",
+    "state": "CA",
+    "jurisdiction_type": "City",
+    "place_geoid": "0667000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.sf.gov/departments--311-customer-service-center",
+    "portal_name": "SF311",
+    "portal_url": "https://sf311.org/",
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Cases",
+    "dataset_url": "https://data.sf.gov/resource/vw6y-z8j6.json",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current, updated nightly.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Cases",
+        "url": "https://data.sf.gov/api/views/vw6y-z8j6.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_5363000",
+    "jurisdiction": "Seattle",
+    "state": "WA",
+    "jurisdiction_type": "City",
+    "place_geoid": "5363000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.seattle.gov/customer-service-bureau/contact-us",
+    "portal_name": "Find It, Fix It",
+    "portal_url": "https://www.seattle.gov/customer-service-bureau/find-it-fix-it-mobile-app",
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Customer Service Requests",
+    "dataset_url": "https://cos-data.seattle.gov/resource/5ngg-rpne.json",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current web/app service request tracking data, updated daily.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Customer Service Requests",
+        "url": "https://cos-data.seattle.gov/api/views/5ngg-rpne.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0820000",
+    "jurisdiction": "Denver",
+    "state": "CO",
+    "jurisdiction_type": "City",
+    "place_geoid": "0820000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/311-City-Services",
+    "portal_name": "Denver Report an Issue",
+    "portal_url": "https://www.denvergov.org/Online-Services-Hub/Report-an-Issue",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Service Requests",
+    "dataset_url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_service_requests_311/FeatureServer/53",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Rolling 12-month live table plus historical annual datasets.",
+    "tables": [
+      {
+        "key": "2007_e3333d",
+        "year": "2007",
+        "name": "311 Service Requests 2007",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/311_Service_Requests_2007/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2008_52bbc9",
+        "year": "2008",
+        "name": "311 Service Requests 2008",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/311_Service_Requests_2008/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2009_cad276",
+        "year": "2009",
+        "name": "311 Service Requests 2009",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/311_Service_Requests_2009/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2010_22553d",
+        "year": "2010",
+        "name": "311 Service Requests 2010",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/311_Service_REquests_2010/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2011_baef12",
+        "year": "2011",
+        "name": "311 Service Requests 2011",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/311_Service_Requests_2011/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2012_e9f7ac",
+        "year": "2012",
+        "name": "311 Service Requests 2012",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/311_Service_Requests_2012/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2013_9f1278",
+        "year": "2013",
+        "name": "311 Service Requests 2013",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/311_Service_Requests_2013/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2014_088201",
+        "year": "2014",
+        "name": "311 Service Requests 2014",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/311_Service_Requests_2014/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2015_a9b1fd",
+        "year": "2015",
+        "name": "311 Service Requests 2015",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/311_Service_Requests_2015/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2016_7eb933",
+        "year": "2016",
+        "name": "311 Service Requests 2016",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/311_Service_Requests_2016/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2017_3b2d86",
+        "year": "2017",
+        "name": "311 Service Requests 2017",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/311_Service_Requests_2017/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2018_1d8519",
+        "year": "2018",
+        "name": "311 Service Requests 2018",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/311_Service_Requests_2018/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2019_acc3b9",
+        "year": "2019",
+        "name": "311 Service Requests 2019",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/311_Service_Requests_2019/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2020_63678a",
+        "year": "2020",
+        "name": "311 Service Requests 2020",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/311_Service_Requests_2020/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2021_7b1e41",
+        "year": "2021",
+        "name": "311 Service Requests 2021",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/311_Service_Requests_2021/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2022_ef0a78",
+        "year": "2022",
+        "name": "311 Service Requests 2022",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/311_Service_Requests_2022/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2023_ff6c84",
+        "year": "2023",
+        "name": "311 Service Requests 2023",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/311_Service_Requests_2023/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "current_46a685",
+        "year": "current",
+        "name": "311 Service Requests",
+        "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_service_requests_311/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4752006",
+    "jurisdiction": "Nashville-Davidson (balance)",
+    "state": "TN",
+    "jurisdiction_type": "City",
+    "place_geoid": "4752006",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "county_or_regional",
+    "voice_311_url": "https://hub.nashville.gov/",
+    "portal_name": "hubNashville",
+    "portal_url": "https://hub.nashville.gov/",
+    "platform": "ArcGIS",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "hubNashville (311) Service Requests - Current Year",
+    "dataset_url": "https://data.nashville.gov/datasets/Nashville::hubnashville-311-service-requests-current-year/about",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current-year requests, updated daily.",
+    "tables": [
+      {
+        "key": "2017",
+        "year": "2017",
+        "name": "hubNashville (311) Service Requests - 2017",
+        "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/hubNashville_311_Service_Requests_2017_view/FeatureServer/0",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2017_present",
+        "year": "2017-present",
+        "name": "hubNashville (311) Service Requests (2017 - Present)",
+        "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/hubNashville_(311)_Service_Requests_1/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1150000",
+    "jurisdiction": "Washington",
+    "state": "DC",
+    "jurisdiction_type": "City",
+    "place_geoid": "1150000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://ouc.dc.gov/",
+    "portal_name": "DC 311",
+    "portal_url": "https://311.dc.gov/citizen/s/",
+    "platform": "ArcGIS",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "All 311 City Service Requests - Last 30 Days",
+    "dataset_url": "https://opendata.dc.gov/datasets/DCGIS::all-311-city-service-requests-last-30-days/about",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Rolling 30-day plus annual datasets.",
+    "tables": [
+      {
+        "key": "2009_7c9ac8",
+        "year": "2009",
+        "name": "311 City Service Requests in 2009",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/0",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2010_ba150a",
+        "year": "2010",
+        "name": "311 City Service Requests in 2010",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/1",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2011_310e9e",
+        "year": "2011",
+        "name": "311 City Service Requests in 2011",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/2",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2012_65a81d",
+        "year": "2012",
+        "name": "311 City Service Requests in 2012",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/3",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2013_20dc3b",
+        "year": "2013",
+        "name": "311 City Service Requests in 2013",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/4",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2014_17cafb",
+        "year": "2014",
+        "name": "311 City Service Requests in 2014",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/5",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2015_b93ec7",
+        "year": "2015",
+        "name": "311 City Service Requests in 2015",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/6",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2016_0e4b7d",
+        "year": "2016",
+        "name": "311 City Service Requests in 2016",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/7",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2017_19905e",
+        "year": "2017",
+        "name": "311 City Service Requests in 2017",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/8",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2018_2a46f1",
+        "year": "2018",
+        "name": "311 City Service Requests in 2018",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/9",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2019_98b740",
+        "year": "2019",
+        "name": "311 City Service Requests in 2019",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/10",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2020_82b33f",
+        "year": "2020",
+        "name": "311 City Service Requests in 2020",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/11",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2021_7c72fe",
+        "year": "2021",
+        "name": "311 City Service Requests in 2021",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/12",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2022_5d069a",
+        "year": "2022",
+        "name": "311 City Service Requests in 2022",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/14",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2023_0abf71",
+        "year": "2023",
+        "name": "311 City Service Requests in 2023",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/15",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2024_8f7270",
+        "year": "2024",
+        "name": "311 City Service Requests in 2024",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/16",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2025_85a247",
+        "year": "2025",
+        "name": "311 City Service Requests in 2025",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/18",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2026_9e20d7",
+        "year": "2026",
+        "name": "311 City Service Requests in 2026",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/21",
+        "kind": "arcgis"
+      },
+      {
+        "key": "current_14faf3",
+        "year": "current",
+        "name": "All 311 City Service Requests - Last 30 Days",
+        "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/13",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4824000",
+    "jurisdiction": "El Paso",
+    "state": "TX",
+    "jurisdiction_type": "City",
+    "place_geoid": "4824000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.elpasotexas.gov/311",
+    "portal_name": "EP 311",
+    "portal_url": "https://ep311.elpasotexas.gov/",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Requests",
+    "dataset_url": "https://gis.elpasotexas.gov/accela/rest/services/311/Requests/FeatureServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Live public query returning Dec 2026 records.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Requests",
+        "url": "https://gis.elpasotexas.gov/accela/rest/services/311/Requests/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_2507000",
+    "jurisdiction": "Boston",
+    "state": "MA",
+    "jurisdiction_type": "City",
+    "place_geoid": "2507000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.boston.gov/departments/boston-311",
+    "portal_name": "BOS:311",
+    "portal_url": "https://311.boston.gov/",
+    "platform": "CKAN",
+    "access_method": "ckan",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Service Requests",
+    "dataset_url": "https://data.boston.gov/dataset/311-service-requests",
+    "discovered_via": "top100_audit",
+    "parse_notes": "CKAN API live (updated Dec 10, 2026): includes 311 Service Requests - NEW SYSTEM and 2026 CSVs.",
+    "tables": [
+      {
+        "key": "ckan_all",
+        "year": "2011-present",
+        "name": "311 Service Requests",
+        "url": "https://data.boston.gov/api/3/action/package_show?id=311-service-requests",
+        "kind": "ckan"
+      }
+    ]
+  },
+  {
+    "source_id": "city_3240000",
+    "jurisdiction": "Las Vegas",
+    "state": "NV",
+    "jurisdiction_type": "City",
+    "place_geoid": "3240000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "police_only",
+    "voice_311_url": "https://www.lvmpd.com/contact/contact-us",
+    "portal_name": "Report a Problem",
+    "portal_url": "https://www.lasvegasnevada.gov/Government/Departments/Public-Works/Frequently-Requested-Services/Report-A-Problem",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "CLV Service Requests",
+    "dataset_url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/City_of_Las_Vegas_Service_Requests_Open_Data/FeatureServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "City-services requests (not LVMPD police 311); live query returned Dec 2026.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "CLV Service Requests",
+        "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/City_of_Las_Vegas_Service_Requests_Open_Data/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4159000",
+    "jurisdiction": "Portland",
+    "state": "OR",
+    "jurisdiction_type": "City",
+    "place_geoid": "4159000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "county_or_regional",
+    "voice_311_url": "https://www.portland.gov/311",
+    "portal_name": "Contact PDX 311",
+    "portal_url": "https://www.portland.gov/311/contact-311",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "partial_subset",
+    "dataset_name": "IRP Campsite Reports",
+    "dataset_url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Miscellaneous/MapServer/1396",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Campsite reports subset only (live Dec 2026); not all PDX 311 requests.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "IRP Campsite Reports",
+        "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Miscellaneous/MapServer/1396",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_2622000",
+    "jurisdiction": "Detroit",
+    "state": "MI",
+    "jurisdiction_type": "City",
+    "place_geoid": "2622000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.governing.com/archive/gt-detroit-ends-311-call-center.html",
+    "portal_name": "Improve Detroit",
+    "portal_url": "https://detroitmi.gov/webapp/improve-detroit-report-issue-online",
+    "platform": "ArcGIS",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Improve Detroit Issues",
+    "dataset_url": "https://data.detroitmi.gov/datasets/9f6987d3fd1b4b7a9d1689ab86ef29e8_0/about",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Public issue-level data from Improve Detroit.",
+    "tables": [
+      {
+        "key": "arcgis_cur",
+        "year": "current",
+        "name": "Improve Detroit Issues",
+        "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/improve_detroit/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_2148006",
+    "jurisdiction": "Louisville/Jefferson County (balance)",
+    "state": "KY",
+    "jurisdiction_type": "City",
+    "place_geoid": "2148006",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "county_or_regional",
+    "voice_311_url": "https://louisvilleky.gov/government/contact-us-childhood-lead-poison-prevention-program",
+    "portal_name": "Metro311",
+    "portal_url": "https://louisvilleky.gov/tell311",
+    "platform": "ArcGIS",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Louisville Metro KY - Metro 311 Service Requests 2026",
+    "dataset_url": "https://data.louisvilleky.gov/datasets/LOJIC::louisville-metro-ky-metro-311-service-requests-2026/explore",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current-year request records, updated weekly.",
+    "tables": [
+      {
+        "key": "2010_1e9d09",
+        "year": "2010",
+        "name": "Louisville Metro KY -  Metro 311 Service Requests 2010",
+        "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/Louisville_Service_Requests_2010/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2011_2ff806",
+        "year": "2011",
+        "name": "Louisville Metro KY -  Metro 311 Service Requests 2011",
+        "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/Louisville_311_Service_Requests_2011/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2012_73fa6d",
+        "year": "2012",
+        "name": "Louisville Metro KY -  Metro 311 Service Requests 2012",
+        "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/311_Service_Requests/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2013_8d4374",
+        "year": "2013",
+        "name": "Louisville Metro KY - Metro 311 Service Requests 2013",
+        "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/Louisville_311_Service_Requests_2013/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2014_a14d52",
+        "year": "2014",
+        "name": "Louisville Metro KY - Metro 311 Service Requests 2014",
+        "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/Louisville_311_Service_Requests_2014/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2015_2b6738",
+        "year": "2015",
+        "name": "Louisville Metro KY -  Metro 311 Service Requests 2015",
+        "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/Louisville_311_Service_Requests_2015/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2016_9943d5",
+        "year": "2016",
+        "name": "Louisville Metro KY -  Metro 311 Service Requests 2016",
+        "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/Louisville_311_Service_Requests_2016/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2017_e9c4fb",
+        "year": "2017",
+        "name": "Louisville Metro KY - Metro 311 Service Requests 2017",
+        "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/Louisville_311_Service_Requests_2017/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2018_fcb172",
+        "year": "2018",
+        "name": "Louisville Metro KY -  Metro 311 Service Requests 2018",
+        "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/Louisville_311_Service_Requests_2018/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2024_df27a8",
+        "year": "2024",
+        "name": "Louisville Metro KY - Metro  311 Service Requests 2024",
+        "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/Louisville_Metro_KY_Metro_311_Service_Requets_2024/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4748000",
+    "jurisdiction": "Memphis",
+    "state": "TN",
+    "jurisdiction_type": "City",
+    "place_geoid": "4748000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://memphistn.gov/solid-waste/",
+    "portal_name": "Memphis 311",
+    "portal_url": "https://311.memphistn.gov/public",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Requests",
+    "dataset_url": "https://311.memphistn.gov/server/rest/services/311/311_Request_Map_PROD/FeatureServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Live public layer returning Dec 2026 records.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Requests",
+        "url": "https://311.memphistn.gov/server/rest/services/311/311_Request_Map_PROD/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_2404000",
+    "jurisdiction": "Baltimore",
+    "state": "MD",
+    "jurisdiction_type": "City",
+    "place_geoid": "2404000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.baltimorecity.gov/311services",
+    "portal_name": "BALT311",
+    "portal_url": "https://balt311.baltimorecity.gov/citizen/s/",
+    "platform": "ArcGIS",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Customer Service Requests 2026",
+    "dataset_url": "https://data.baltimorecity.gov/datasets/311-customer-service-requests-2026/about",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current-year records, updated daily.",
+    "tables": [
+      {
+        "key": "2010_929642",
+        "year": "2010",
+        "name": "311 Customer Service Requests 2010",
+        "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/ArcGIS/rest/services/311_Customer_Service_Requests_Yearly/FeatureServer/12",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2011_4b5e42",
+        "year": "2011",
+        "name": "311 Customer Service Requests 2011",
+        "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/ArcGIS/rest/services/311_Customer_Service_Requests_Yearly/FeatureServer/11",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2012_33f227",
+        "year": "2012",
+        "name": "311 Customer Service Requests 2012",
+        "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/ArcGIS/rest/services/311_Customer_Service_Requests_Yearly/FeatureServer/10",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2013_d89ea8",
+        "year": "2013",
+        "name": "311 Customer Service Requests 2013",
+        "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/ArcGIS/rest/services/311_Customer_Service_Requests_Yearly/FeatureServer/9",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2014_e2d538",
+        "year": "2014",
+        "name": "311 Customer Service Requests 2014",
+        "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/ArcGIS/rest/services/311_Customer_Service_Requests_Yearly/FeatureServer/8",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2015_e8e279",
+        "year": "2015",
+        "name": "311 Customer Service Requests 2015",
+        "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/ArcGIS/rest/services/311_Customer_Service_Requests_Yearly/FeatureServer/7",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2016_cfb7dd",
+        "year": "2016",
+        "name": "311 Customer Service Requests 2016",
+        "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/ArcGIS/rest/services/311_Customer_Service_Requests_Yearly/FeatureServer/6",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2017_c30495",
+        "year": "2017",
+        "name": "311 Customer Service Requests 2017",
+        "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/ArcGIS/rest/services/311_Customer_Service_Requests_Yearly/FeatureServer/5",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2018_34f436",
+        "year": "2018",
+        "name": "311 Customer Service Requests 2018",
+        "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/ArcGIS/rest/services/311_Customer_Service_Requests_Yearly/FeatureServer/4",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2019_0703bd",
+        "year": "2019",
+        "name": "311 Customer Service Requests 2019",
+        "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/ArcGIS/rest/services/311_Customer_Service_Requests_Yearly/FeatureServer/3",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2020_69885a",
+        "year": "2020",
+        "name": "311 Customer Service Requests 2020",
+        "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/ArcGIS/rest/services/311_Customer_Service_Requests_Yearly/FeatureServer/2",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2021_c34374",
+        "year": "2021",
+        "name": "311 Customer Service Requests 2021",
+        "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/ArcGIS/rest/services/311_Customer_Service_Requests_Yearly/FeatureServer/1",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2022_9920f4",
+        "year": "2022",
+        "name": "311 Customer Service Requests 2022",
+        "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/ArcGIS/rest/services/311_Customer_Service_Requests_Yearly/FeatureServer/0",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2023_e002be",
+        "year": "2023",
+        "name": "311 Customer Service Requests 2023",
+        "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/311_Customer_Service_Requests_2023/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2024_68a113",
+        "year": "2024",
+        "name": "311 Customer Service Requests 2024",
+        "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/311_Customer_Service_Requests_2024/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2025_52c763",
+        "year": "2025",
+        "name": "311 Customer Service Requests 2025",
+        "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/311_Customer_Service_Requests_2025/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2026_de0dda",
+        "year": "2026",
+        "name": "311 Customer Service Requests 2026",
+        "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/311_Customer_Service_Requests_current/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_5553000",
+    "jurisdiction": "Milwaukee",
+    "state": "WI",
+    "jurisdiction_type": "City",
+    "place_geoid": "5553000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://city.milwaukee.gov/ucc",
+    "portal_name": "Request City Services",
+    "portal_url": "https://city.milwaukee.gov/dpwservices/services",
+    "platform": "CKAN",
+    "access_method": "ckan",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Call Center Data (Current)",
+    "dataset_url": "https://data.milwaukee.gov/dataset/callcenterdatacurrent",
+    "discovered_via": "top100_audit",
+    "parse_notes": "CKAN API live (CSV updated Dec 10, 2026).",
+    "tables": [
+      {
+        "key": "ckan_hist",
+        "year": "historical",
+        "name": "Call Center Data (Historical)",
+        "url": "https://data.milwaukee.gov/api/3/action/package_show?id=callcenterdatahistorical",
+        "kind": "ckan"
+      },
+      {
+        "key": "ckan_curr",
+        "year": "current",
+        "name": "Call Center Data (Current)",
+        "url": "https://data.milwaukee.gov/api/3/action/package_show?id=callcenterdatacurrent",
+        "kind": "ckan"
+      }
+    ]
+  },
+  {
+    "source_id": "city_3502000",
+    "jurisdiction": "Albuquerque",
+    "state": "NM",
+    "jurisdiction_type": "City",
+    "place_geoid": "3502000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.cabq.gov/311/abq311",
+    "portal_name": "ABQ311 Web App",
+    "portal_url": "https://www.cabq.gov/311/abq311/311-web-app",
+    "platform": "SeeClickFix API",
+    "access_method": "seeclickfix",
+    "dataset_scope": "partial_subset",
+    "dataset_name": "Albuquerque public issues",
+    "dataset_url": "https://seeclickfix.com/api/v2/issues?place_url=albuquerque",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Public SeeClickFix API subset returning Dec 2026 requests (not necessarily all voice 311 calls).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Albuquerque public issues",
+        "url": "https://seeclickfix.com/api/v2/issues?place_url=albuquerque",
+        "kind": "seeclickfix"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0477000",
+    "jurisdiction": "Tucson",
+    "state": "AZ",
+    "jurisdiction_type": "City",
+    "place_geoid": "0477000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "county_or_regional",
+    "voice_311_url": "https://www.tucsonaz.gov/Residents/311-Service-Request-Portal",
+    "portal_name": "Tucson311",
+    "portal_url": "https://www.tucsonaz.gov/Residents/311-Service-Request-Portal",
+    "platform": "SeeClickFix API",
+    "access_method": "seeclickfix",
+    "dataset_scope": "partial_subset",
+    "dataset_name": "Tucson public issues",
+    "dataset_url": "https://seeclickfix.com/api/v2/issues?place_url=tucson",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Public SeeClickFix API subset (includes Pima County & other orgs; filter by org).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Tucson public issues",
+        "url": "https://seeclickfix.com/api/v2/issues?place_url=tucson",
+        "kind": "seeclickfix"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0664000",
+    "jurisdiction": "Sacramento",
+    "state": "CA",
+    "jurisdiction_type": "City",
+    "place_geoid": "0664000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.cityofsacramento.gov/information-technology/311",
+    "portal_name": "Sacramento 311",
+    "portal_url": "https://311.cityofsacramento.org/",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Sacramento 311 Calls View (Current)",
+    "dataset_url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/SalesForce311_View/FeatureServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Real-time public Salesforce 311 view (Jan 2023-present).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Sacramento 311 Calls View (Current)",
+        "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/SalesForce311_View/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0446000",
+    "jurisdiction": "Mesa",
+    "state": "AZ",
+    "jurisdiction_type": "City",
+    "place_geoid": "0446000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.mesaaz.gov/Public-Safety/Mesa-Police/About-Mesa-Police/Police-Phone-Numbers",
+    "portal_name": "CityLink / MesaNow",
+    "portal_url": "https://citylink.mesaaz.gov/",
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "partial_subset",
+    "dataset_name": "Solid Waste - Service Requests (PUBLIC)",
+    "dataset_url": "https://data.mesaaz.gov/Solid-Waste/Solid-Waste-Service-Requests-PUBLIC-/2apm-bzfx",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current solid-waste subset only; not comprehensive CityLink.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Solid Waste - Service Requests (PUBLIC)",
+        "url": "https://data.mesaaz.gov/api/views/2apm-bzfx.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_2938000",
+    "jurisdiction": "Kansas City",
+    "state": "MO",
+    "jurisdiction_type": "City",
+    "place_geoid": "2938000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.kcmo.gov/city-hall/311",
+    "portal_name": "myKCMO",
+    "portal_url": "https://www.kcmo.gov/talk-to-us/mykcmo",
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Call Center Reported Issues",
+    "dataset_url": "https://data.kcmo.org/311/311-Call-Center-Reported-Issues/d4px-6rwg",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current issue-level data from Mar 2021; earlier archive separate.",
+    "tables": [
+      {
+        "key": "2007_2021",
+        "year": "2007-2021",
+        "name": "311 Call Center Service Requests: 2007 - March 2021",
+        "url": "https://data.kcmo.org/api/views/7at3-sxhp.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "2021_present",
+        "year": "2021-present",
+        "name": "311 Call Center Reported Issues",
+        "url": "https://data.kcmo.org/api/views/d4px-6rwg.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_3137000",
+    "jurisdiction": "Omaha",
+    "state": "NE",
+    "jurisdiction_type": "City",
+    "place_geoid": "3137000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.omahahotline.com/",
+    "portal_name": "Omaha Hotline",
+    "portal_url": "https://www.omahahotline.com/pages/submitreport",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Omahahotline 2.0 PROD read only view",
+    "dataset_url": "https://services1.arcgis.com/tIBLyYZX96jUntYm/arcgis/rest/services/Omahahotline_2.0_PROD_read_only_view/FeatureServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current public report-level view.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Omahahotline 2.0 PROD read only view",
+        "url": "https://services1.arcgis.com/tIBLyYZX96jUntYm/arcgis/rest/services/Omahahotline_2.0_PROD_read_only_view/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_3755000",
+    "jurisdiction": "Raleigh",
+    "state": "NC",
+    "jurisdiction_type": "City",
+    "place_geoid": "3755000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://raleighnc.gov/ask-raleigh-fix-report-request/services/frequently-called-numbers",
+    "portal_name": "Ask Raleigh",
+    "portal_url": "https://ask.raleighnc.gov/ask",
+    "platform": "ArcGIS",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Ask Raleigh Requests",
+    "dataset_url": "https://data.raleighnc.gov/datasets/ask-raleigh-requests/explore",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current request-level dataset, updated twice daily.",
+    "tables": [
+      {
+        "key": "arcgis_cur",
+        "year": "current",
+        "name": "Ask Raleigh Requests",
+        "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Ask_Raleigh_Requests/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1245000",
+    "jurisdiction": "Miami",
+    "state": "FL",
+    "jurisdiction_type": "City",
+    "place_geoid": "1245000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "county_or_regional",
+    "voice_311_url": "https://www.miamidade.gov/global/311/home.page",
+    "portal_name": "Miami-Dade 311",
+    "portal_url": "https://311.miamidade.gov/311/s/",
+    "platform": "ArcGIS",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_archived",
+    "dataset_name": "City of Miami 311 Service Requests Since 2015",
+    "dataset_url": "https://www.arcgis.com/sharing/rest/content/items/7cc10915ede14bb58be312413842a4ce?f=json",
+    "discovered_via": "top100_audit",
+    "parse_notes": "City dataset archived Aug 2024 (county 2026 dataset excludes city-owned work).",
+    "tables": [
+      {
+        "key": "arcgis_arch",
+        "year": "2022-2024",
+        "name": "City of Miami 311 Service Requests",
+        "url": "https://services1.arcgis.com/CvuPhqcTQpZPT9qY/arcgis/rest/services/311_Service_Requests/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0643000",
+    "jurisdiction": "Long Beach",
+    "state": "CA",
+    "jurisdiction_type": "City",
+    "place_geoid": "0643000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.longbeach.gov/District2/Services/City-Services/",
+    "portal_name": "Go Long Beach",
+    "portal_url": "https://golongbeach.my.site.com/s/?language=en_US",
+    "platform": "OpenDataSoft",
+    "access_method": "ods",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Go Long Beach Service Requests",
+    "dataset_url": "https://data.longbeach.gov/explore/assets/service-requests/",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current row-level app requests with OpenDataSoft v2.1 API.",
+    "tables": [
+      {
+        "key": "ods_cur",
+        "year": "current",
+        "name": "Go Long Beach Service Requests",
+        "url": "https://data.longbeach.gov/api/explore/v2.1/catalog/datasets/service-requests",
+        "kind": "ods"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0653000",
+    "jurisdiction": "Oakland",
+    "state": "CA",
+    "jurisdiction_type": "City",
+    "place_geoid": "0653000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.oaklandca.gov/My-Household/Report-an-Issue-OAK-311",
+    "portal_name": "OAK 311",
+    "portal_url": "https://www.oaklandca.gov/My-Household/Report-an-Issue-OAK-311",
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Service requests received by the Oakland Call Center (OAK 311)",
+    "dataset_url": "https://data.oaklandca.gov/d/quth-gb8e",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current row-level dataset (observed through Nov 29, 2026).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Service requests received by the Oakland Call Center (OAK 311)",
+        "url": "https://data.oaklandca.gov/api/views/quth-gb8e.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_2743000",
+    "jurisdiction": "Minneapolis",
+    "state": "MN",
+    "jurisdiction_type": "City",
+    "place_geoid": "2743000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.minneapolismn.gov/government/departments/311/",
+    "portal_name": "Report an issue",
+    "portal_url": "https://www.minneapolismn.gov/report-an-issue/",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Public 311 Incidents 2026",
+    "dataset_url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Public_311_2026/FeatureServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "2026 layer queryable; updates paused temporarily during new 311 system migration.",
+    "tables": [
+      {
+        "key": "2022_07b2c4",
+        "year": "2022",
+        "name": "Public_311_2022",
+        "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Public_311_2022/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2023_653d00",
+        "year": "2023",
+        "name": "Public_311_2023",
+        "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Public_311_2023/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2025_cb378a",
+        "year": "2025",
+        "name": "Public_311_2025",
+        "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Public_311_2025/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2026_cur",
+        "year": "2026",
+        "name": "Public 311 Incidents 2026",
+        "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Public_311_2026/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0603526",
+    "jurisdiction": "Bakersfield",
+    "state": "CA",
+    "jurisdiction_type": "City",
+    "place_geoid": "0603526",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.bakersfieldcity.us/report-a-service-request",
+    "portal_name": "Bakersfield Mobile",
+    "portal_url": "https://www.bakersfieldcity.us/report-an-issue",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_archived",
+    "dataset_name": "Service Requests",
+    "dataset_url": "https://services3.arcgis.com/OKildAHLkXjQX8Ca/arcgis/rest/services/Service_Requests/FeatureServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Public request-level table; last data edit Sept 2024.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Service Requests",
+        "url": "https://services3.arcgis.com/OKildAHLkXjQX8Ca/arcgis/rest/services/Service_Requests/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4804000",
+    "jurisdiction": "Arlington",
+    "state": "TX",
+    "jurisdiction_type": "City",
+    "place_geoid": "4804000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.arlingtontx.gov/City-Services/Action-Center/Contact-the-Action-Center",
+    "portal_name": "Ask Arlington",
+    "portal_url": "https://arlingtontx.citysourced.com/",
+    "platform": "ArcGIS",
+    "access_method": "arcgis",
+    "dataset_scope": "partial_subset",
+    "dataset_name": "Health Requests for Service",
+    "dataset_url": "https://opendata.arlingtontx.gov/datasets/health-requests-for-service",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current health-complaint subset only; not full Action Center stream.",
+    "tables": [
+      {
+        "key": "arcgis_sub",
+        "year": "current",
+        "name": "Health Requests for Service",
+        "url": "https://gis2.arlingtontx.gov/agsext2/rest/services/OpenData/OD_Community/MapServer/10",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_2255000",
+    "jurisdiction": "New Orleans",
+    "state": "LA",
+    "jurisdiction_type": "City",
+    "place_geoid": "2255000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://nola.gov/next/311/",
+    "portal_name": "NOLA 311",
+    "portal_url": "https://nola311.org/service-request",
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 OPCD Calls (2012-Present)",
+    "dataset_url": "https://data.nola.gov/City-Administration/311-OPCD-Calls-2012-Present-/2jgv-pqrq",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current row-level OPCD and historical city 311 calls.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 OPCD Calls (2012-Present)",
+        "url": "https://data.nola.gov/api/views/2jgv-pqrq.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_3916000",
+    "jurisdiction": "Cleveland",
+    "state": "OH",
+    "jurisdiction_type": "City",
+    "place_geoid": "3916000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.clevelandohio.gov/311",
+    "portal_name": "Cleveland 311",
+    "portal_url": "https://www.clevelandohio.gov/311",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Service Requests",
+    "dataset_url": "https://services3.arcgis.com/dty2kHktVXHrqO8i/arcgis/rest/services/Data_311/FeatureServer",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current dataset from Feb 29, 2024 (updated daily); earlier archive separate.",
+    "tables": [
+      {
+        "key": "2017_fe8f68",
+        "year": "2017",
+        "name": "311 Calls (6/9/2017 to 2/28/2024)",
+        "url": "https://services3.arcgis.com/dty2kHktVXHrqO8i/arcgis/rest/services/311_Historic/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "current_7ed7b5",
+        "year": "current",
+        "name": "311 Service Requests",
+        "url": "https://services3.arcgis.com/dty2kHktVXHrqO8i/arcgis/rest/services/Data_311/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_2146027",
+    "jurisdiction": "Lexington-Fayette",
+    "state": "KY",
+    "jurisdiction_type": "City",
+    "place_geoid": "2146027",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "county_or_regional",
+    "voice_311_url": "https://www.lexingtonky.gov/living/lexcall-311",
+    "portal_name": "LexCall 311",
+    "portal_url": "https://lexcall.my.salesforce-sites.com/servicerequest",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "LexCall 311 Service Requests",
+    "dataset_url": "https://services1.arcgis.com/Mg7DLdfYcSWIaDnu/arcgis/rest/services/CitizenRequests_public/FeatureServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Public queryable Salesforce request view.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "LexCall 311 Service Requests",
+        "url": "https://services1.arcgis.com/Mg7DLdfYcSWIaDnu/arcgis/rest/services/CitizenRequests_public/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0675000",
+    "jurisdiction": "Stockton",
+    "state": "CA",
+    "jurisdiction_type": "City",
+    "place_geoid": "0675000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.stocktonca.gov/community/news___information/ask_stockton.php",
+    "portal_name": "Ask Stockton",
+    "portal_url": "https://app.govoutreach.com/stockton/public/crm/topics",
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "partial_subset",
+    "dataset_name": "Public Works Service Requests",
+    "dataset_url": "https://data.stocktonca.gov/Thriving-and-Healthy-Neighborhoods/Public-Works-Service-Requests/9mya-qyzf",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Public Works subset, stale (latest initiation date Mar 2024).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Public Works Service Requests",
+        "url": "https://data.stocktonca.gov/api/views/9mya-qyzf.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0662000",
+    "jurisdiction": "Riverside",
+    "state": "CA",
+    "jurisdiction_type": "City",
+    "place_geoid": "0662000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://riversideca.gov/utilities/utilities/about-rpu/contact-us",
+    "portal_name": "311 Riverside",
+    "portal_url": "https://crmweb.riversideca.gov/",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_archived",
+    "dataset_name": "311 Call Center Top 10 Calls, June 2016",
+    "dataset_url": "https://services.arcgis.com/Fu2oOWg1Aw7azh41/arcgis/rest/services/AGOLTop10_June2016/FeatureServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Archived June 2016 top-10 categories snapshot only.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Call Center Top 10 Calls, June 2016",
+        "url": "https://services.arcgis.com/Fu2oOWg1Aw7azh41/arcgis/rest/services/AGOLTop10_June2016/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_3915000",
+    "jurisdiction": "Cincinnati",
+    "state": "OH",
+    "jurisdiction_type": "City",
+    "place_geoid": "3915000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.cincinnati-oh.gov/311/",
+    "portal_name": "311Cincy",
+    "portal_url": "https://www.cincinnati-oh.gov/311/",
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Cincinnati 311 (Non-Emergency) Service Requests",
+    "dataset_url": "https://data.cincinnati-oh.gov/efficient-service-delivery/Cincinnati-311-Non-Emergency-Service-Requests/gcej-gmiw",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Active row-level dataset (observed through Dec 8, 2026).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Cincinnati 311 (Non-Emergency) Service Requests",
+        "url": "https://data.cincinnati-oh.gov/api/views/gcej-gmiw.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_2758000",
+    "jurisdiction": "St. Paul",
+    "state": "MN",
+    "jurisdiction_type": "City",
+    "place_geoid": "2758000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.stpaul.gov/departments/safety-inspections/report-concern",
+    "portal_name": "PAULIE Report an Incident",
+    "portal_url": "https://www.stpaul.gov/report-incident",
+    "platform": "ArcGIS",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_archived",
+    "dataset_name": "Resident Service Requests",
+    "dataset_url": "https://information.stpaul.gov/datasets/stpaul::resident-service-requests/about",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Public row-level layer; latest observed request Jun 30, 2025.",
+    "tables": [
+      {
+        "key": "arcgis_cur",
+        "year": "archived",
+        "name": "Resident Service Requests",
+        "url": "https://services1.arcgis.com/9meaaHE3uiba0wd8/arcgis/rest/services/Resident_Service_Requests/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4261000",
+    "jurisdiction": "Pittsburgh",
+    "state": "PA",
+    "jurisdiction_type": "City",
+    "place_geoid": "4261000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.pittsburghpa.gov/Resident-Services/311",
+    "portal_name": "Pittsburgh 311",
+    "portal_url": "https://pittsburghpa.my.site.com/311/",
+    "platform": "CKAN",
+    "access_method": "ckan",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Pittsburgh 311 Data",
+    "dataset_url": "https://data.wprdc.org/en/dataset/pittsburgh-311-data",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current dataset via Western PA Regional Data Center (plus legacy archive through Feb 2025).",
+    "tables": [
+      {
+        "key": "ckan_archive",
+        "year": "2015-2025",
+        "name": "311 Data Archive",
+        "url": "https://data.wprdc.org/api/3/action/package_show?id=311-data",
+        "kind": "ckan"
+      },
+      {
+        "key": "ckan_current",
+        "year": "2025-present",
+        "name": "Pittsburgh 311 Data",
+        "url": "https://data.wprdc.org/api/3/action/package_show?id=pittsburgh-311-data",
+        "kind": "ckan"
+      }
+    ]
+  },
+  {
+    "source_id": "city_3128000",
+    "jurisdiction": "Lincoln",
+    "state": "NE",
+    "jurisdiction_type": "City",
+    "place_geoid": "3128000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.lincoln.ne.gov/City/Departments/Police",
+    "portal_name": "UPLNK",
+    "portal_url": "https://www.lincoln.ne.gov/Payments-Services/UPLNK",
+    "platform": "ArcGIS",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "UPLNK Requests",
+    "dataset_url": "https://opendata.lincoln.ne.gov/datasets/LincolnNE::uplnk-requests/about",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Current public SeeClickFix feature layer (Dec 2026 records).",
+    "tables": [
+      {
+        "key": "arcgis_cur",
+        "year": "current",
+        "name": "UPLNK Requests",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/SCF_Requests_Public_Lincoln_NE/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_3436000",
+    "jurisdiction": "Jersey City",
+    "state": "NJ",
+    "jurisdiction_type": "City",
+    "place_geoid": "3436000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.jerseycitynj.gov/residentresources/RRC",
+    "portal_name": "SeeClickFix",
+    "portal_url": "https://seeclickfix.com/map_widgets/5518",
+    "platform": "OpenDataSoft",
+    "access_method": "csv",
+    "dataset_scope": "comprehensive_archived",
+    "dataset_name": "See Click Fix Data 2016",
+    "dataset_url": "https://data.jerseycitynj.gov/api/explore/v2.1/catalog/datasets/see-click-fix-data/attachments/seeclickfixdata_csv",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Historical 2016 CSV only; no current citywide export verified.",
+    "tables": [
+      {
+        "key": "csv_2016",
+        "year": "2016",
+        "name": "See Click Fix Data 2016",
+        "url": "https://data.jerseycitynj.gov/api/explore/v2.1/catalog/datasets/see-click-fix-data/attachments/seeclickfixdata_csv",
+        "kind": "csv"
+      }
+    ]
+  },
+  {
+    "source_id": "city_3719000",
+    "jurisdiction": "Durham",
+    "state": "NC",
+    "jurisdiction_type": "City",
+    "place_geoid": "3719000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.durhamnc.gov/1439/Durham-One-Call",
+    "portal_name": "Durham One Call",
+    "portal_url": "https://www.durhamnc.gov/2996/Durham-One-Call-Online-Request",
+    "platform": "ArcGIS / Excel",
+    "access_method": "xlsx",
+    "dataset_scope": "partial_subset",
+    "dataset_name": "Concrete Service Requests (2011 to 2017)",
+    "dataset_url": "https://www.arcgis.com/sharing/rest/content/items/122ddcc6b49a4c7c9d0823fd4d31a8f4/data",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Historical concrete-requests subset only (2011-2017).",
+    "tables": [
+      {
+        "key": "excel_sub",
+        "year": "2011-2017",
+        "name": "Concrete Service Requests (2011-2017)",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/122ddcc6b49a4c7c9d0823fd4d31a8f4/data",
+        "kind": "xlsx"
+      }
+    ]
+  },
+  {
+    "source_id": "city_2965000",
+    "jurisdiction": "St. Louis",
+    "state": "MO",
+    "jurisdiction_type": "City",
+    "place_geoid": "2965000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.stlouis-mo.gov/government/departments/mayor/initiatives/citystat/public-safety/csb.cfm",
+    "portal_name": "Citizens' Service Bureau",
+    "portal_url": "https://www.stlouis-mo.gov/government/departments/public-safety/neighborhood-stabilization-office/citizens-service-bureau/csb-request-submit.cfm",
+    "platform": "City CSV / Open311",
+    "access_method": "csv_zip",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "CSB Service Requests (311)",
+    "dataset_url": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=5",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Weekly CSV downloads plus key-based Open311 API.",
+    "tables": [
+      {
+        "key": "csb_zip",
+        "year": "all",
+        "name": "CSB Service Requests (csb.zip)",
+        "url": "https://www.stlouis-mo.gov/data/upload/data-files/csb.zip",
+        "kind": "csv_zip"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0427400",
+    "jurisdiction": "Gilbert",
+    "state": "AZ",
+    "jurisdiction_type": "City",
+    "place_geoid": "0427400",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.gilbertaz.gov/departments/public-works/service-requests/",
+    "portal_name": "Gilbert 311",
+    "portal_url": "https://www.gilbertaz.gov/311",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_archived",
+    "dataset_name": "Gilbert 311 Open311",
+    "dataset_url": "https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/Gilbert_311/FeatureServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Historical 100-row snapshot through Nov 2020 only.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Gilbert 311 Open311",
+        "url": "https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/Gilbert_311/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_3611000",
+    "jurisdiction": "Buffalo",
+    "state": "NY",
+    "jurisdiction_type": "City",
+    "place_geoid": "3611000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.buffalony.gov/1294/A-311-Request",
+    "portal_name": "Buffalo 311 Self-Service Portal",
+    "portal_url": "https://www.buffalony.gov/1668/BUFFALO311-SELF-SERVICE-PORTAL",
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Service Requests (May 2024 - Present)",
+    "dataset_url": "https://data.buffalony.gov/Quality-of-Life/311-Service-Requests-May-2024-Present-/3tj7-3tdz",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Active dataset (observed through Dec 8, 2026); 2008-May 2024 archive separate.",
+    "tables": [
+      {
+        "key": "2008_2024",
+        "year": "2008-2024",
+        "name": "311 Service Requests (July 2008 - May 2024)",
+        "url": "https://data.buffalony.gov/api/views/whkc-e5vr.json",
+        "kind": "socrata"
+      },
+      {
+        "key": "2024_present",
+        "year": "2024-present",
+        "name": "311 Service Requests (May 2024 - Present)",
+        "url": "https://data.buffalony.gov/api/views/3tj7-3tdz.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1825000",
+    "jurisdiction": "Fort Wayne",
+    "state": "IN",
+    "jurisdiction_type": "City",
+    "place_geoid": "1825000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://fortwayne.thesmartcity311.com/",
+    "portal_name": "Fort Wayne 311",
+    "portal_url": "https://fortwayne.thesmartcity311.com/",
+    "platform": "Custom JSON API",
+    "access_method": "json",
+    "dataset_scope": "partial_subset",
+    "dataset_name": "Recent service requests",
+    "dataset_url": "https://fortwayne-citizen-services.thesmartcity311.com/getrecentIncidents",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Active rolling recent web/mobile incidents API (not full historical extract).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Recent service requests",
+        "url": "https://fortwayne-citizen-services.thesmartcity311.com/getrecentIncidents",
+        "kind": "json"
+      }
+    ]
+  },
+  {
+    "source_id": "city_3977000",
+    "jurisdiction": "Toledo",
+    "state": "OH",
+    "jurisdiction_type": "City",
+    "place_geoid": "3977000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://toledo.oh.gov/engage-toledo",
+    "portal_name": "Engage Toledo",
+    "portal_url": "https://toledo.oh.gov/engage-toledo",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "CityWorks Service Requests",
+    "dataset_url": "https://gis.toledo.oh.gov/arcgis/rest/services/Public/CityWorks_ServiceRequest_2022/MapServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Active (query returned Dec 10, 2026 request despite 2022 service name).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "CityWorks Service Requests",
+        "url": "https://gis.toledo.oh.gov/arcgis/rest/services/Public/CityWorks_ServiceRequest_2022/MapServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1263000",
+    "jurisdiction": "St. Petersburg",
+    "state": "FL",
+    "jurisdiction_type": "City",
+    "place_geoid": "1263000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.stpete.org/action_center/",
+    "portal_name": "St. Pete Service Center",
+    "portal_url": "https://seeclickfix.com/web_portal/ToSSvrAG97kMGQQjvyonSxZY/issues/map",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Service Requests - St. Petersburg, FL",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/arcgis/rest/services/Service_Requests_St_Petersburg_FL_(PUBLIC_view)/FeatureServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Active SeeClickFix public view (returned Dec 10, 2026 request).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Service Requests - St. Petersburg, FL",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/arcgis/rest/services/Service_Requests_St_Petersburg_FL_(PUBLIC_view)/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4841464",
+    "jurisdiction": "Laredo",
+    "state": "TX",
+    "jurisdiction_type": "City",
+    "place_geoid": "4841464",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.cityoflaredo.com/departments/information-services-telecommunication/311-call-center",
+    "portal_name": "Laredo 311 Online Services",
+    "portal_url": "https://city-laredotx.mycusthelp.com/webapp/_rs/findanswers.aspx",
+    "platform": "CKAN",
+    "access_method": "ckan",
+    "dataset_scope": "comprehensive_archived",
+    "dataset_name": "311 Service Requests",
+    "dataset_url": "https://data.openlaredo.com/dataset/311-service-requests",
+    "discovered_via": "top100_audit",
+    "parse_notes": "CKAN API live: 5 annual completed-request CSVs covering 2014-2018 (archived).",
+    "tables": [
+      {
+        "key": "ckan_2014_18",
+        "year": "2014-2018",
+        "name": "311 Service Requests",
+        "url": "https://data.openlaredo.com/api/3/action/package_show?id=311-service-requests",
+        "kind": "ckan"
+      },
+      {
+        "key": "ckan_2019_22",
+        "year": "2019-2022",
+        "name": "311 Closed Requests 2019 through 2022",
+        "url": "https://data.openlaredo.com/api/3/action/package_show?id=311-closed-requests-2018-through-2022",
+        "kind": "ckan"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0427820",
+    "jurisdiction": "Glendale",
+    "state": "AZ",
+    "jurisdiction_type": "City",
+    "place_geoid": "0427820",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://glendaleone.com/G1/",
+    "portal_name": "GlendaleOne",
+    "portal_url": "https://glendaleone.com/G1/",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "GlendaleOne External Requests",
+    "dataset_url": "https://services1.arcgis.com/9fVTQQSiODPjLUTa/arcgis/rest/services/GlendaleOne_External_Requests/FeatureServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Public request-level layer (latest observed Aug 5, 2026).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "GlendaleOne External Requests",
+        "url": "https://services1.arcgis.com/9fVTQQSiODPjLUTa/arcgis/rest/services/GlendaleOne_External_Requests/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_5116000",
+    "jurisdiction": "Chesapeake",
+    "state": "VA",
+    "jurisdiction_type": "City",
+    "place_geoid": "5116000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.cityofchesapeake.net/185/Customer-Contact-Center",
+    "portal_name": "Customer Service Request",
+    "portal_url": "https://chesapeake-cwiprod.motorolasolutions.com/cwi/select",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "partial_subset",
+    "dataset_name": "Week 43 2026 Mosquito Service Requests",
+    "dataset_url": "https://services1.arcgis.com/OAphVRUvJVpBRovs/arcgis/rest/services/Week_43_SR_Geocoded/FeatureServer/677",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Narrow mosquito-request subset only (plus 2011-2023 mosquito archive).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Week 43 2026 Mosquito Service Requests",
+        "url": "https://services1.arcgis.com/OAphVRUvJVpBRovs/arcgis/rest/services/Week_43_SR_Geocoded/FeatureServer/677",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0465000",
+    "jurisdiction": "Scottsdale",
+    "state": "AZ",
+    "jurisdiction_type": "City",
+    "place_geoid": "0465000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.scottsdaleaz.gov/get-help",
+    "portal_name": "ScottsdaleEZ",
+    "portal_url": "https://eservices.scottsdaleaz.gov/ez/Request/Submit",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Scottsdale EZ",
+    "dataset_url": "https://maps.scottsdaleaz.gov/arcgis/rest/services/OpenData_Tabular/MapServer/28",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Active request-level table (returned Dec 5, 2026 request).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Scottsdale EZ",
+        "url": "https://maps.scottsdaleaz.gov/arcgis/rest/services/OpenData_Tabular/MapServer/28",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_5157000",
+    "jurisdiction": "Norfolk",
+    "state": "VA",
+    "jurisdiction_type": "City",
+    "place_geoid": "5157000",
+    "county_fips": null,
+    "voice_311": "no",
+    "voice_311_scope": "none",
+    "voice_311_url": "https://www.norfolk.gov/392/Norfolk-Cares-Center",
+    "portal_name": "MyNorfolk",
+    "portal_url": "https://www.mynorfolk.org/",
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "MyNorfolk",
+    "dataset_url": "https://data.norfolk.gov/Government/MyNorfolk/nbyu-xjez",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Active multi-channel request dataset.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "MyNorfolk",
+        "url": "https://data.norfolk.gov/api/views/nbyu-xjez.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_5167000",
+    "jurisdiction": "Richmond",
+    "state": "VA",
+    "jurisdiction_type": "City",
+    "place_geoid": "5167000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "city_general",
+    "voice_311_url": "https://www.rva.gov/citizen-service-and-response/about-rva-311",
+    "portal_name": "RVA311",
+    "portal_url": "https://www.rva311.com/rvaone#/request/new",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "partial_subset",
+    "dataset_name": "311 Standing Water Requests",
+    "dataset_url": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/311_Standing_Water_by_Census_Tract_WFL1/FeatureServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "Archived narrow standing-water subset only (latest Jul 2025).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Standing Water Requests",
+        "url": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/311_Standing_Water_by_Census_Tract_WFL1/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1230000",
+    "jurisdiction": "Hialeah",
+    "state": "FL",
+    "jurisdiction_type": "City",
+    "place_geoid": "1230000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": "county_or_regional",
+    "voice_311_url": "https://www.miamidade.gov/global/311/home.page",
+    "portal_name": "Hialeah Citizen Request Tracker",
+    "portal_url": "https://www.hialeahfl.gov/requesttracker.aspx",
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "partial_subset",
+    "dataset_name": "311 Service Requests - Miami-Dade County - 2026",
+    "dataset_url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2026/FeatureServer/0",
+    "discovered_via": "top100_audit",
+    "parse_notes": "County 2026 dataset includes county-owned work in Hialeah, excludes city-owned work.",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Service Requests - Miami-Dade County - 2026",
+        "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2026/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1571550",
+    "jurisdiction": "Honolulu (City & County)",
+    "state": "HI",
+    "jurisdiction_type": "City-County",
+    "place_geoid": "1571550",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "HNL 311 Reports",
+    "dataset_url": "https://data.honolulu.gov/resource/jdy7-ftwe.json",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "HNL 311 Reports (Socrata updatedAt 2026-12-10).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "HNL 311 Reports",
+        "url": "https://data.honolulu.gov/api/views/jdy7-ftwe.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_2205000",
+    "jurisdiction": "Baton Rouge / East Baton Rouge Parish",
+    "state": "LA",
+    "jurisdiction_type": "City-Parish",
+    "place_geoid": "2205000",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Citizen Requests for Service",
+    "dataset_url": "https://data.brla.gov/resource/7ixm-mnvx.json",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "311 Citizen Requests for Service (Socrata updatedAt 2026-12-10).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Citizen Requests for Service",
+        "url": "https://data.brla.gov/api/views/7ixm-mnvx.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "county_24031",
+    "jurisdiction": "Montgomery County",
+    "state": "MD",
+    "jurisdiction_type": "County",
+    "place_geoid": null,
+    "county_fips": "24031",
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Agency Service Requests",
+    "dataset_url": "https://data.montgomerycountymd.gov/resource/5diu-yj9e.json",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "MC311 Agency Service Requests (Socrata updatedAt 2026-12-02).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Agency Service Requests",
+        "url": "https://data.montgomerycountymd.gov/api/views/5diu-yj9e.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "county_24033",
+    "jurisdiction": "Prince George's County",
+    "state": "MD",
+    "jurisdiction_type": "County",
+    "place_geoid": null,
+    "county_fips": "24033",
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "County Click 311 - Motorola",
+    "dataset_url": "https://data.princegeorgescountymd.gov/resource/8nyi-qgn7.json",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "County Click 311 (Socrata updatedAt 2026-12-07).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "County Click 311 - Motorola",
+        "url": "https://data.princegeorgescountymd.gov/api/views/8nyi-qgn7.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0606000",
+    "jurisdiction": "Berkeley",
+    "state": "CA",
+    "jurisdiction_type": "City",
+    "place_geoid": "0606000",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Cases",
+    "dataset_url": "https://data.cityofberkeley.info/resource/p88g-6gs2.json",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "311 Cases (Socrata updatedAt 2026-12-10).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Cases",
+        "url": "https://data.cityofberkeley.info/api/views/p88g-6gs2.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_2511000",
+    "jurisdiction": "Cambridge",
+    "state": "MA",
+    "jurisdiction_type": "City",
+    "place_geoid": "2511000",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Commonwealth Connect Service Requests",
+    "dataset_url": "https://data.cambridgema.gov/resource/2z9k-mv9g.json",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Commonwealth Connect Service Requests (Socrata updatedAt 2026-12-10).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Commonwealth Connect Service Requests",
+        "url": "https://data.cambridgema.gov/api/views/2z9k-mv9g.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_2562535",
+    "jurisdiction": "Somerville",
+    "state": "MA",
+    "jurisdiction_type": "City",
+    "place_geoid": "2562535",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Service, Information, and Feedback Requests",
+    "dataset_url": "https://data.somervillema.gov/resource/4pyi-uqq6.json",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "311 Service, Information, and Feedback Requests (Socrata updatedAt 2026-12-10).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Service, Information, and Feedback Requests",
+        "url": "https://data.somervillema.gov/api/views/4pyi-uqq6.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1805860",
+    "jurisdiction": "Bloomington",
+    "state": "IN",
+    "jurisdiction_type": "City",
+    "place_geoid": "1805860",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Open311",
+    "dataset_url": "https://data.bloomington.in.gov/resource/aw6y-t4ix.json",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Open311 (Socrata updatedAt 2026-12-10).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Open311",
+        "url": "https://data.bloomington.in.gov/api/views/aw6y-t4ix.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0622678",
+    "jurisdiction": "Encinitas",
+    "state": "CA",
+    "jurisdiction_type": "City",
+    "place_geoid": "0622678",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Enterprise Service Requests",
+    "dataset_url": "https://datainsights.encinitasca.gov/resource/62v4-sf7z.json",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Enterprise Service Requests (Socrata updatedAt 2026-12-07).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Enterprise Service Requests",
+        "url": "https://datainsights.encinitasca.gov/api/views/62v4-sf7z.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1225175",
+    "jurisdiction": "Gainesville",
+    "state": "FL",
+    "jurisdiction_type": "City",
+    "place_geoid": "1225175",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_archived",
+    "dataset_name": "311 Service Requests (myGNV)",
+    "dataset_url": "https://data.cityofgainesville.org/resource/78uv-94ar.json",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "311 Service Requests (myGNV), last updated Jul 2023 (Socrata updatedAt 2023-07-12).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Service Requests (myGNV)",
+        "url": "https://data.cityofgainesville.org/api/views/78uv-94ar.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0616350",
+    "jurisdiction": "Corona",
+    "state": "CA",
+    "jurisdiction_type": "City",
+    "place_geoid": "0616350",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_archived",
+    "dataset_name": "CorStat - SeeClickFix Data V2",
+    "dataset_url": "https://corstat.coronaca.gov/resource/xfgz-r4un.json",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "CorStat - SeeClickFix Data V2, last updated Feb 2024 (Socrata updatedAt 2024-02-05).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "CorStat - SeeClickFix Data V2",
+        "url": "https://corstat.coronaca.gov/api/views/xfgz-r4un.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4263624",
+    "jurisdiction": "Reading",
+    "state": "PA",
+    "jurisdiction_type": "City",
+    "place_geoid": "4263624",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "Socrata",
+    "access_method": "socrata",
+    "dataset_scope": "comprehensive_archived",
+    "dataset_name": "Customer Service Requests",
+    "dataset_url": "https://data.readingpa.gov/resource/yfh4-xvs5.json",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Customer Service Requests, archived Feb 2015 (Socrata updatedAt 2015-02-21).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Customer Service Requests",
+        "url": "https://data.readingpa.gov/api/views/yfh4-xvs5.json",
+        "kind": "socrata"
+      }
+    ]
+  },
+  {
+    "source_id": "county_12086",
+    "jurisdiction": "Miami-Dade County",
+    "state": "FL",
+    "jurisdiction_type": "County",
+    "place_geoid": null,
+    "county_fips": "12086",
+    "voice_311": "yes",
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Service Requests - Miami-Dade County - 2023",
+    "dataset_url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2023/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "County 311 requests (2026 layer; excludes most municipal-owned work in incorporated cities). (343,851 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "2013_4cc598",
+        "year": "2013",
+        "name": "311 Service Requests - Miami-Dade County - 2013",
+        "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2013/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2014_975474",
+        "year": "2014",
+        "name": "311 Service Requests - Miami-Dade County - 2014",
+        "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2014/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2015_33dfce",
+        "year": "2015",
+        "name": "311 Service Requests - Miami-Dade County - 2015",
+        "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2015/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2016_cc545d",
+        "year": "2016",
+        "name": "311 Service Requests - Miami-Dade County - 2016",
+        "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2016/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2017_7cda80",
+        "year": "2017",
+        "name": "311 Service Requests - Miami-Dade County - 2017",
+        "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2017/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2018_c7cfa7",
+        "year": "2018",
+        "name": "311 Service Requests - Miami-Dade County - 2018",
+        "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2018/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2019_4c1063",
+        "year": "2019",
+        "name": "311 Service Requests - Miami-Dade County - 2019",
+        "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2019/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2020_bce7d4",
+        "year": "2020",
+        "name": "311 Service Requests - Miami-Dade County - 2020",
+        "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2020/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2021_e3fd37",
+        "year": "2021",
+        "name": "311 Service Requests - Miami-Dade County - 2021",
+        "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2021/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2022_fce952",
+        "year": "2022",
+        "name": "311 Service Requests - Miami-Dade County - 2022",
+        "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2022/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2023_6fce6d",
+        "year": "2023",
+        "name": "311 Service Requests - Miami-Dade County - 2023",
+        "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2023/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2024_b1067b",
+        "year": "2024",
+        "name": "311 Service Requests - Miami-Dade County - 2024 - Aug 11 - Dec 31",
+        "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2024_Aug_Dec/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2024_c9bc2e",
+        "year": "2024",
+        "name": "311 Service Requests - Miami-Dade County - 2024 - Jan 01 - Aug 10",
+        "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/311_Service_Requests_-_Miami-Dade_County_-_2024_-_Jan_-_Aug/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2025_82259d",
+        "year": "2025",
+        "name": "311 Service Requests - Miami-Dade County - 2025",
+        "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2025/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "2026_333a23",
+        "year": "2026",
+        "name": "311 Service Requests - Miami-Dade County - 2026",
+        "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2026/FeatureServer",
+        "kind": "arcgis"
+      },
+      {
+        "key": "current_a6b9c3",
+        "year": "current",
+        "name": "311 Service Request",
+        "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/311_Service_Request/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_5370000",
+    "jurisdiction": "Tacoma",
+    "state": "WA",
+    "jurisdiction_type": "City",
+    "place_geoid": "5370000",
+    "county_fips": null,
+    "voice_311": "yes",
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "SeeClickFix with ITD GIS Data",
+    "dataset_url": "https://services3.arcgis.com/SCwJH1pD8WSn5T5y/arcgis/rest/services/SCFwithITDGISData/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Tacoma FIRST 311 / SeeClickFix requests (3-digit 311 voice confirmed). (219,121 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "SeeClickFix with ITD GIS Data",
+        "url": "https://services3.arcgis.com/SCwJH1pD8WSn5T5y/arcgis/rest/services/SCFwithITDGISData/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_3663000",
+    "jurisdiction": "Rochester",
+    "state": "NY",
+    "jurisdiction_type": "City",
+    "place_geoid": "3663000",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Case Data",
+    "dataset_url": "https://services2.arcgis.com/yoz1ZtATTCokO9nU/arcgis/rest/services/311_Case_Data/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Rochester 311 Case Data. (51,721 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Case Data",
+        "url": "https://services2.arcgis.com/yoz1ZtATTCokO9nU/arcgis/rest/services/311_Case_Data/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0151000",
+    "jurisdiction": "Montgomery",
+    "state": "AL",
+    "jurisdiction_type": "City",
+    "place_geoid": "0151000",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Received 311 Service Requests",
+    "dataset_url": "https://gis.montgomeryal.gov/server/rest/services/HostedDatasets/Received_311_Service_Request/MapServer/0",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Received 311 Service Requests. (238,232 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Received 311 Service Requests",
+        "url": "https://gis.montgomeryal.gov/server/rest/services/HostedDatasets/Received_311_Service_Request/MapServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0654652",
+    "jurisdiction": "Oxnard",
+    "state": "CA",
+    "jurisdiction_type": "City",
+    "place_geoid": "0654652",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Requests",
+    "dataset_url": "https://services3.arcgis.com/PWexKTkN39Lf339y/arcgis/rest/services/Requests/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Oxnard 311 Requests. (241,045 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Requests",
+        "url": "https://services3.arcgis.com/PWexKTkN39Lf339y/arcgis/rest/services/Requests/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0473000",
+    "jurisdiction": "Tempe",
+    "state": "AZ",
+    "jurisdiction_type": "City",
+    "place_geoid": "0473000",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "partial_subset",
+    "dataset_name": "311 Data Report",
+    "dataset_url": "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/survey123_61c1f0f749d54ed1ab834d310e81d5c8/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Tempe 311 Data Report layer. (242 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Data Report",
+        "url": "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/survey123_61c1f0f749d54ed1ab834d310e81d5c8/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_5305210",
+    "jurisdiction": "Bellevue",
+    "state": "WA",
+    "jurisdiction_type": "City",
+    "place_geoid": "5305210",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "MyBellevue 311",
+    "dataset_url": "https://services1.arcgis.com/EYzEZbDhXZjURPbP/arcgis/rest/services/MyBellevue_311/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "MyBellevue 311. (35,523 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "MyBellevue 311",
+        "url": "https://services1.arcgis.com/EYzEZbDhXZjURPbP/arcgis/rest/services/MyBellevue_311/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4202000",
+    "jurisdiction": "Allentown",
+    "state": "PA",
+    "jurisdiction_type": "City",
+    "place_geoid": "4202000",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Submission Dashboard View",
+    "dataset_url": "https://services1.arcgis.com/WUqVDRuvIiIiH2Pl/arcgis/rest/services/311_Submission_Dashboard_View/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Allentown 311 Submission Dashboard View. (994 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Submission Dashboard View",
+        "url": "https://services1.arcgis.com/WUqVDRuvIiIiH2Pl/arcgis/rest/services/311_Submission_Dashboard_View/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1723074",
+    "jurisdiction": "Elgin",
+    "state": "IL",
+    "jurisdiction_type": "City",
+    "place_geoid": "1723074",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Requests 311 View Layer",
+    "dataset_url": "https://services5.arcgis.com/tsDpkyNqjjzAB8LP/arcgis/rest/services/Requests_311_View_Layer/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Elgin Requests 311 View Layer. (6,314 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Requests 311 View Layer",
+        "url": "https://services5.arcgis.com/tsDpkyNqjjzAB8LP/arcgis/rest/services/Requests_311_View_Layer/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1871000",
+    "jurisdiction": "South Bend",
+    "state": "IN",
+    "jurisdiction_type": "City",
+    "place_geoid": "1871000",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_archived",
+    "dataset_name": "311 Contact Management Cases: 2013 - 2016 (Historic)",
+    "dataset_url": "https://services1.arcgis.com/0n2NelSAfR7gTkr1/arcgis/rest/services/311_Contact_Management_Cases/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Historic 311 Contact Management Cases (2013-2016). (488,601 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Contact Management Cases: 2013 - 2016 (Historic)",
+        "url": "https://services1.arcgis.com/0n2NelSAfR7gTkr1/arcgis/rest/services/311_Contact_Management_Cases/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4870808",
+    "jurisdiction": "Sugar Land",
+    "state": "TX",
+    "jurisdiction_type": "City",
+    "place_geoid": "4870808",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Map",
+    "dataset_url": "https://services1.arcgis.com/SVtsrBXEiBhI5L5n/arcgis/rest/services/311_Map/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Sugar Land 311 Map layer. (6,445 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Map",
+        "url": "https://services1.arcgis.com/SVtsrBXEiBhI5L5n/arcgis/rest/services/311_Map/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1210275",
+    "jurisdiction": "Cape Coral",
+    "state": "FL",
+    "jurisdiction_type": "City",
+    "place_geoid": "1210275",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "OD_311_Issues",
+    "dataset_url": "https://services1.arcgis.com/MZl3VrkZJOk1VhY4/arcgis/rest/services/OD_311_Issues/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Cape Coral OD_311_Issues. (286 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "OD_311_Issues",
+        "url": "https://services1.arcgis.com/MZl3VrkZJOk1VhY4/arcgis/rest/services/OD_311_Issues/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1349008",
+    "jurisdiction": "Macon-Bibb County",
+    "state": "GA",
+    "jurisdiction_type": "City-County",
+    "place_geoid": "1349008",
+    "county_fips": "13021",
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Updated SeeClickFix Requests_WFL1",
+    "dataset_url": "https://services2.arcgis.com/zPFLSOZ5HzUzzTQb/arcgis/rest/services/Updated_SeeClickFix_Requests_WFL1/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "SeeClickFix Requests layer. (91 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Updated SeeClickFix Requests_WFL1",
+        "url": "https://services2.arcgis.com/zPFLSOZ5HzUzzTQb/arcgis/rest/services/Updated_SeeClickFix_Requests_WFL1/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1724582",
+    "jurisdiction": "Evanston",
+    "state": "IL",
+    "jurisdiction_type": "City",
+    "place_geoid": "1724582",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_archived",
+    "dataset_name": "311 Channels Data (2019 to 2020)",
+    "dataset_url": "https://services3.arcgis.com/RVAJnWJd9M0xRdYG/arcgis/rest/services/311_Channels_Data_(2019_to_2020)/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "311 Channels Data (2019-2020 archived). (88 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Channels Data (2019 to 2020)",
+        "url": "https://services3.arcgis.com/RVAJnWJd9M0xRdYG/arcgis/rest/services/311_Channels_Data_(2019_to_2020)/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4269000",
+    "jurisdiction": "Scranton",
+    "state": "PA",
+    "jurisdiction_type": "City",
+    "place_geoid": "4269000",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Requests_public",
+    "dataset_url": "https://services7.arcgis.com/c8axx5qqzVWAC8iN/arcgis/rest/services/311_Requests_public/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Scranton 311 public requests. (3,263 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Requests_public",
+        "url": "https://services7.arcgis.com/c8axx5qqzVWAC8iN/arcgis/rest/services/311_Requests_public/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1301052",
+    "jurisdiction": "Albany",
+    "state": "GA",
+    "jurisdiction_type": "City",
+    "place_geoid": "1301052",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Service Requests",
+    "dataset_url": "https://services6.arcgis.com/VKHi8CC6pMIyYUIs/arcgis/rest/services/311_Service_Requests/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Albany 311 Service Requests. (6,542 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311 Service Requests",
+        "url": "https://services6.arcgis.com/VKHi8CC6pMIyYUIs/arcgis/rest/services/311_Service_Requests/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1301696",
+    "jurisdiction": "Alpharetta",
+    "state": "GA",
+    "jurisdiction_type": "City",
+    "place_geoid": "1301696",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "SeeClickFix requests in the last 30 days",
+    "dataset_url": "https://alphagis.alpharetta.ga.us/arcgis/rest/services/OpenData/OpenData_SRWO_Full/FeatureServer/2",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "SeeClickFix requests (rolling 30 days). (156 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "SeeClickFix requests in the last 30 days",
+        "url": "https://alphagis.alpharetta.ga.us/arcgis/rest/services/OpenData/OpenData_SRWO_Full/FeatureServer/2",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0816495",
+    "jurisdiction": "Commerce City",
+    "state": "CO",
+    "jurisdiction_type": "City",
+    "place_geoid": "0816495",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "partial_subset",
+    "dataset_name": "SeeClickFix Encampment Report",
+    "dataset_url": "https://services.arcgis.com/iyZLRarIZZa0GHya/arcgis/rest/services/SeeClickFix_Encampment_Report_(testing)/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "SeeClickFix Encampment Report subset. (497 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "SeeClickFix Encampment Report",
+        "url": "https://services.arcgis.com/iyZLRarIZZa0GHya/arcgis/rest/services/SeeClickFix_Encampment_Report_(testing)/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0668364",
+    "jurisdiction": "San Rafael",
+    "state": "CA",
+    "jurisdiction_type": "City",
+    "place_geoid": "0668364",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Service Requests: June 2022 - Present",
+    "dataset_url": "https://services5.arcgis.com/sruoiBDPu8SihcGN/arcgis/rest/services/seeclickfix_production_public_gdb/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "SeeClickFix Service Requests (June 2022 - Present). (15,462 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Service Requests: June 2022 - Present",
+        "url": "https://services5.arcgis.com/sruoiBDPu8SihcGN/arcgis/rest/services/seeclickfix_production_public_gdb/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0845255",
+    "jurisdiction": "Littleton",
+    "state": "CO",
+    "jurisdiction_type": "City",
+    "place_geoid": "0845255",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "SeeClickFix",
+    "dataset_url": "https://services6.arcgis.com/lJUBf9F1fZJRB4zT/arcgis/rest/services/SeeClickFix/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "SeeClickFix requests. (18,493 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "SeeClickFix",
+        "url": "https://services6.arcgis.com/lJUBf9F1fZJRB4zT/arcgis/rest/services/SeeClickFix/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_5101000",
+    "jurisdiction": "Alexandria",
+    "state": "VA",
+    "jurisdiction_type": "City",
+    "place_geoid": "5101000",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "partial_subset",
+    "dataset_name": "311_NoAirNoHeat_Residential",
+    "dataset_url": "https://services2.arcgis.com/ChYV69FhfjwkvRmy/arcgis/rest/services/311_NoAirNoHeat_Residential/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "311 residential no-air/no-heat subset. (123 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311_NoAirNoHeat_Residential",
+        "url": "https://services2.arcgis.com/ChYV69FhfjwkvRmy/arcgis/rest/services/311_NoAirNoHeat_Residential/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "county_04013",
+    "jurisdiction": "Maricopa County",
+    "state": "AZ",
+    "jurisdiction_type": "County",
+    "place_geoid": null,
+    "county_fips": "04013",
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "partial_subset",
+    "dataset_name": "311_ENV_View",
+    "dataset_url": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/311_ENV_View/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Maricopa County environmental 311 view. (96 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "311_ENV_View",
+        "url": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/311_ENV_View/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_3737680",
+    "jurisdiction": "Leland",
+    "state": "NC",
+    "jurisdiction_type": "Town",
+    "place_geoid": "3737680",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Leland 311",
+    "dataset_url": "https://services2.arcgis.com/sZjTywWOiftN1mBu/arcgis/rest/services/service_5e44f4a84a374dd184793e3597ea844a/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Leland 311 requests. (4,277 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Leland 311",
+        "url": "https://services2.arcgis.com/sZjTywWOiftN1mBu/arcgis/rest/services/service_5e44f4a84a374dd184793e3597ea844a/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_2881520",
+    "jurisdiction": "Yazoo City",
+    "state": "MS",
+    "jurisdiction_type": "City",
+    "place_geoid": "2881520",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Yazoo City 311 Citizen Reports",
+    "dataset_url": "https://services5.arcgis.com/6Qp6wyDp6qSjhd56/arcgis/rest/services/Yazoo_City_311_Citizen_Reports/FeatureServer",
+    "discovered_via": "bottom_up_harvest",
+    "parse_notes": "Yazoo City 311 Citizen Reports. (18 records verified via FeatureServer query).",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Yazoo City 311 Citizen Reports",
+        "url": "https://services5.arcgis.com/6Qp6wyDp6qSjhd56/arcgis/rest/services/Yazoo_City_311_Citizen_Reports/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0107000",
+    "jurisdiction": "Birmingham",
+    "state": "AL",
+    "jurisdiction_type": "City",
+    "place_geoid": "0107000",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "CKAN",
+    "access_method": "ckan",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "311 Cases - Yearly",
+    "dataset_url": "https://data.birminghamal.gov/dataset/311-cases-yearly",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "ckan_yearly",
+        "year": "yearly",
+        "name": "311 Cases - Yearly",
+        "url": "https://data.birminghamal.gov/api/3/action/package_show?id=311-cases-yearly",
+        "kind": "ckan"
+      },
+      {
+        "key": "scf_arcgis",
+        "year": "current",
+        "name": "Public Service Requests Birmingham AL",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Public_Service_Requests_Birmingham_AL/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0952000",
+    "jurisdiction": "New Haven",
+    "state": "CT",
+    "jurisdiction_type": "City",
+    "place_geoid": "0952000",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Public SeeClickFix Requests - New Haven, CT",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Public_SCF_Requests_New_Haven_CT/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Public SeeClickFix Requests - New Haven, CT",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Public_SCF_Requests_New_Haven_CT/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1224000",
+    "jurisdiction": "Fort Lauderdale",
+    "state": "FL",
+    "jurisdiction_type": "City",
+    "place_geoid": "1224000",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Service Requests - Fort Lauderdale, FL",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests(public_view)__Fort_Lauderdale_FL_view/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Service Requests - Fort Lauderdale, FL",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests(public_view)__Fort_Lauderdale_FL_view/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_2053775",
+    "jurisdiction": "Overland Park",
+    "state": "KS",
+    "jurisdiction_type": "City",
+    "place_geoid": "2053775",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Service Requests - Overland Park, KS",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests__Overland_Park_KS_Public_View/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Service Requests - Overland Park, KS",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests__Overland_Park_KS_Public_View/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4962470",
+    "jurisdiction": "Provo",
+    "state": "UT",
+    "jurisdiction_type": "City",
+    "place_geoid": "4962470",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Public Service Requests - Provo, UT",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Public_Service_Requests_Provo_UT_view/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Public Service Requests - Provo, UT",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Public_Service_Requests_Provo_UT_view/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0177256",
+    "jurisdiction": "Tuscaloosa",
+    "state": "AL",
+    "jurisdiction_type": "City",
+    "place_geoid": "0177256",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Public Service Requests - Tuscaloosa, AL",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Public_Service_Requests_Tuscaloosa_AL/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Public Service Requests - Tuscaloosa, AL",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Public_Service_Requests_Tuscaloosa_AL/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0616000",
+    "jurisdiction": "Concord",
+    "state": "CA",
+    "jurisdiction_type": "City",
+    "place_geoid": "0616000",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Service Requests - Concord, CA",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests_Concord_CA_Public_view/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Service Requests - Concord, CA",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests_Concord_CA_Public_view/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_0681666",
+    "jurisdiction": "Vallejo",
+    "state": "CA",
+    "jurisdiction_type": "City",
+    "place_geoid": "0681666",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Service Requests - Vallejo, CA",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests_City_of_Vallejo_view_(Public)/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Service Requests - Vallejo, CA",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests_City_of_Vallejo_view_(Public)/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4853388",
+    "jurisdiction": "Odessa",
+    "state": "TX",
+    "jurisdiction_type": "City",
+    "place_geoid": "4853388",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Service Requests - Odessa, TX",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests_Odessa_TX_Public_View/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Service Requests - Odessa, TX",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests_Odessa_TX_Public_View/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_5323515",
+    "jurisdiction": "Federal Way",
+    "state": "WA",
+    "jurisdiction_type": "City",
+    "place_geoid": "5323515",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Service Requests - Federal Way, WA",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Federal_Way_WA/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Service Requests - Federal Way, WA",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Federal_Way_WA/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_5308850",
+    "jurisdiction": "Burien",
+    "state": "WA",
+    "jurisdiction_type": "City",
+    "place_geoid": "5308850",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Service Requests - Burien, WA",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests__Burien_WA__(Public)/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Service Requests - Burien, WA",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests__Burien_WA__(Public)/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_5372625",
+    "jurisdiction": "Tukwila",
+    "state": "WA",
+    "jurisdiction_type": "City",
+    "place_geoid": "5372625",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Service Requests - Tukwila, WA",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/ServiceRequests_Tukwila_WA_PUBLIC_VIEW/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Service Requests - Tukwila, WA",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/ServiceRequests_Tukwila_WA_PUBLIC_VIEW/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_5347245",
+    "jurisdiction": "Moses Lake",
+    "state": "WA",
+    "jurisdiction_type": "City",
+    "place_geoid": "5347245",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Service Requests - Moses Lake, WA",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests_Moses_Lake_WA_view/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Service Requests - Moses Lake, WA",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests_Moses_Lake_WA_view/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_2559105",
+    "jurisdiction": "Salem",
+    "state": "MA",
+    "jurisdiction_type": "City",
+    "place_geoid": "2559105",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Service Requests - Salem, MA",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests_-_City_of_Salem_view/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Service Requests - Salem, MA",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests_-_City_of_Salem_view/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_4534045",
+    "jurisdiction": "Hilton Head Island",
+    "state": "SC",
+    "jurisdiction_type": "Town",
+    "place_geoid": "4534045",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Service Requests - Hilton Head Island, SC",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests_-_Town_of_Hilton_Head_Island_view/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Service Requests - Hilton Head Island, SC",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests_-_Town_of_Hilton_Head_Island_view/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1235875",
+    "jurisdiction": "Jupiter",
+    "state": "FL",
+    "jurisdiction_type": "Town",
+    "place_geoid": "1235875",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Service Requests - Jupiter, FL",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests_-_Town_of_Jupiter_view/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Service Requests - Jupiter, FL",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Service_Requests_-_Town_of_Jupiter_view/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "county_13063",
+    "jurisdiction": "Clayton County",
+    "state": "GA",
+    "jurisdiction_type": "County",
+    "place_geoid": null,
+    "county_fips": "13063",
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "SeeClickFix Requests - Clayton County, GA",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/SeeClickFix_Requests_[Public]_Clayton_County_GA/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "SeeClickFix Requests - Clayton County, GA",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/SeeClickFix_Requests_[Public]_Clayton_County_GA/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "county_26111",
+    "jurisdiction": "Midland County",
+    "state": "MI",
+    "jurisdiction_type": "County",
+    "place_geoid": null,
+    "county_fips": "26111",
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "partial_subset",
+    "dataset_name": "SeeClickFix Requests - Midland County Road Commission, MI",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/SCF_Requests_[PUBLIC]_Midland_County_Road_Commission_MI/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "SeeClickFix Requests - Midland County Road Commission, MI",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/SCF_Requests_[PUBLIC]_Midland_County_Road_Commission_MI/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_3711800",
+    "jurisdiction": "Chapel Hill",
+    "state": "NC",
+    "jurisdiction_type": "Town",
+    "place_geoid": "3711800",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "SeeClickFix Service Requests - Chapel Hill, NC",
+    "dataset_url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Chapel_Hill_NC/FeatureServer",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "SeeClickFix Service Requests - Chapel Hill, NC",
+        "url": "https://services8.arcgis.com/fz3KpsKgK9InMjh8/ArcGIS/rest/services/Chapel_Hill_NC/FeatureServer",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_1703012",
+    "jurisdiction": "Aurora",
+    "state": "IL",
+    "jurisdiction_type": "City",
+    "place_geoid": "1703012",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Aurora 311 Service Requests",
+    "dataset_url": "https://services1.arcgis.com/79UxTxnBeBW8JHY4/arcgis/rest/services/OneView_ServiceRequests_Points_Mapped_view/FeatureServer/0",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Aurora 311 Service Requests",
+        "url": "https://services1.arcgis.com/79UxTxnBeBW8JHY4/arcgis/rest/services/OneView_ServiceRequests_Points_Mapped_view/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_5010675",
+    "jurisdiction": "Burlington",
+    "state": "VT",
+    "jurisdiction_type": "City",
+    "place_geoid": "5010675",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Burlington SeeClickFix",
+    "dataset_url": "https://services1.arcgis.com/1bO0c7PxQdsGidPK/arcgis/rest/services/SeeClickFix/FeatureServer/0",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Burlington SeeClickFix",
+        "url": "https://services1.arcgis.com/1bO0c7PxQdsGidPK/arcgis/rest/services/SeeClickFix/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "county_37019",
+    "jurisdiction": "Brunswick County",
+    "state": "NC",
+    "jurisdiction_type": "County",
+    "place_geoid": null,
+    "county_fips": "37019",
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "ArcGIS REST",
+    "access_method": "arcgis",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "Brunswick County Citizen Request",
+    "dataset_url": "https://services1.arcgis.com/W6gamXPYQeLXrdAd/arcgis/rest/services/Citizen_Request/FeatureServer/0",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "main",
+        "year": "current",
+        "name": "Brunswick County Citizen Request",
+        "url": "https://services1.arcgis.com/W6gamXPYQeLXrdAd/arcgis/rest/services/Citizen_Request/FeatureServer/0",
+        "kind": "arcgis"
+      }
+    ]
+  },
+  {
+    "source_id": "city_2509210",
+    "jurisdiction": "Brookline",
+    "state": "MA",
+    "jurisdiction_type": "Town",
+    "place_geoid": "2509210",
+    "county_fips": null,
+    "voice_311": null,
+    "voice_311_scope": null,
+    "voice_311_url": null,
+    "portal_name": null,
+    "portal_url": null,
+    "platform": "Open311",
+    "access_method": "open311",
+    "dataset_scope": "comprehensive_active",
+    "dataset_name": "BrookONline Open311 GeoReport v2",
+    "dataset_url": "http://spot.brooklinema.gov/open311/v2/requests.json",
+    "discovered_via": "expanded_us_sweep",
+    "parse_notes": "",
+    "tables": [
+      {
+        "key": "open311",
+        "year": "current",
+        "name": "BrookONline Open311 GeoReport v2",
+        "url": "http://spot.brooklinema.gov/open311/v2/requests.json",
+        "kind": "open311"
+      }
+    ]
+  }
+]

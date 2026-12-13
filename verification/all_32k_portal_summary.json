@@ -1,0 +1,84 @@
+{
+  "audit_date": "2026-12-12",
+  "scope": "All 32,330 ACS-2024 US Census Places (19,512 incorporated + 12,818 unincorporated CDPs/PR areas) and 3,222 US Counties",
+  "total_places": 32330,
+  "incorporated_places": 19512,
+  "unincorporated_places": 12818,
+  "total_counties": 3222,
+  "counties_with_website": 3080,
+  "counties_http_200": 2232,
+  "counties_with_portal": 339,
+  "places_with_any_link": 31246,
+  "places_with_any_link_pct": 96.65,
+  "places_with_muni_url": 12520,
+  "places_http_200": 8871,
+  "places_http_403_waf": 1688,
+  "places_with_open_data_link": 246,
+  "places_voice_311_yes": 93,
+  "website_sources": {
+    "cisa_dotgov": 6834,
+    "wikidata_p774": 5673,
+    "wikidata_p590": 8,
+    "wikidata_p625": 5
+  },
+  "portal_tiers_all_32330": {
+    "row_level_dataset": 133,
+    "dashboard_or_aggregate": 6,
+    "dedicated_311_portal": 2708,
+    "county_311_covered": 3620,
+    "municipal_website_only": 8438,
+    "unincorporated_county_only": 9384,
+    "county_fallback_only": 6957,
+    "no_portal_found": 1084
+  },
+  "portal_tiers_incorporated_19512": {
+    "row_level_dataset": 131,
+    "dashboard_or_aggregate": 6,
+    "dedicated_311_portal": 2614,
+    "county_311_covered": 1780,
+    "municipal_website_only": 7714,
+    "county_fallback_only": 6957,
+    "no_portal_found": 310
+  },
+  "dedicated_portals_by_pop_split": {
+    "under_100k": 2472,
+    "100k_plus": 236
+  },
+  "vendors_among_2708_dedicated_portals": {
+    "Municipal subpage": 2132,
+    "CivicPlus RequestTracker": 284,
+    "SeeClickFix": 125,
+    "iWorQ": 41,
+    "QAlert": 35,
+    "MyCivic": 26,
+    "PublicStuff": 21,
+    "Tyler 311": 15,
+    "Comcate": 11,
+    "GovQA": 7,
+    "OpenGov": 3,
+    "Municipal 311": 3,
+    "Salesforce 311": 2,
+    "CitizenServe": 2,
+    "GOGov": 1
+  },
+  "population_coverage": {
+    "all_32330_places_pop": 254625306,
+    "incorporated_19512_pop": 211370371,
+    "muni_311_portal_or_data_pop": 144117007,
+    "muni_311_portal_or_data_pct_all_places": 56.60,
+    "muni_or_county_311_pop": 163127897,
+    "muni_or_county_311_pct_all_places": 64.07
+  },
+  "precision_audit_seed42_n30_under100k": {
+    "sample_n": 30,
+    "verified_resident_reporting_intake": 30,
+    "verified_intake_pct": 100.0,
+    "verified_intake_wilson_95ci": [88.6, 100.0],
+    "strict_dedicated_request_form_or_crm": 25,
+    "strict_dedicated_pct": 83.3,
+    "strict_dedicated_wilson_95ci": [66.4, 92.7],
+    "contact_us_redirect_count": 4,
+    "mobile_app_store_link_count": 1,
+    "non_civic_false_positives": 0
+  }
+}
