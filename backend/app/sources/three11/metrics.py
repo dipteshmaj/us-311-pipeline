@@ -7,6 +7,7 @@ municipal tables while preserving 100% of raw columns in Parquet archives and
 computing both cross-city normalized metrics and city-unique column profiles.
 """
 
+import array
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,6 +16,11 @@ import re
 import statistics
 
 from . import canonical
+
+try:
+    import numpy as _np
+except ImportError:  # pragma: no cover
+    _np = None
 
 try:
     import pyarrow as pa
@@ -145,9 +151,9 @@ DATE_FORMATS = (
     "%m-%d-%Y",
 )
 
-# Exact duration quantile buffer: covers all <=200k-row archives exactly
-# without reservoir sampling variance (~1.6 MB RAM at 200k floats).
-RESERVOIR_LIMIT = 200_000
+# Unbounded exact duration quantile storage using compact array('d')
+# (~8 bytes/float -> ~29 MB for NYC's 3.66M rows; zero reservoir variance).
+RESERVOIR_LIMIT = None
 DISTINCT_CAP = 10_000
 COUNTER_PRUNE_AT = 20_000
 NUM_RESERVOIR_LIMIT = 5_000
@@ -392,7 +398,7 @@ class MetricsAccumulator:  # pylint: disable=too-many-instance-attributes
         self.total_rows = 0
         self.status_closed = 0
         self.status_known = 0
-        self.days_samples = []
+        self.days_samples = array.array("d")
         self.days_seen = 0
         self.closed_30d = 0
         self.closed_90d = 0
@@ -415,7 +421,7 @@ class MetricsAccumulator:  # pylint: disable=too-many-instance-attributes
 
     def _add_days_sample(self, days: float) -> None:
         self.days_seen += 1
-        if len(self.days_samples) < RESERVOIR_LIMIT:
+        if RESERVOIR_LIMIT is None or len(self.days_samples) < RESERVOIR_LIMIT:
             self.days_samples.append(days)
         else:
             idx = self._rng.randint(0, self.days_seen - 1)
@@ -582,26 +588,41 @@ class MetricsAccumulator:  # pylint: disable=too-many-instance-attributes
                     sample_n=self.status_known,
                 )
             if len(self.days_samples) >= 10:
-                ordered = sorted(self.days_samples)
-                p90_idx = min(len(ordered) - 1, int(len(ordered) * 0.9))
+                cnt = len(self.days_samples)
+                p90_idx = min(cnt - 1, int(cnt * 0.9))
+                if _np is not None:
+                    arr = _np.frombuffer(self.days_samples, dtype=_np.float64)
+                    arr.sort()
+                    mid = cnt // 2
+                    med_v = (
+                        float(arr[mid]) if cnt % 2 == 1
+                        else float(arr[mid - 1] + arr[mid]) * 0.5
+                    )
+                    p90_v = float(arr[p90_idx])
+                    mean_v = float(arr.mean())
+                else:
+                    ordered = sorted(self.days_samples)
+                    med_v = statistics.median(ordered)
+                    p90_v = ordered[p90_idx]
+                    mean_v = sum(ordered) / cnt
                 _add(
                     "median_days_to_close",
                     "Median days to close a 311 request",
-                    statistics.median(ordered),
+                    med_v,
                     unit="days",
                     sample_n=self.days_seen,
                 )
                 _add(
                     "p90_days_to_close",
                     "90th-percentile days to close a 311 request",
-                    ordered[p90_idx],
+                    p90_v,
                     unit="days",
                     sample_n=self.days_seen,
                 )
                 _add(
                     "mean_days_to_close",
                     "Mean days to close a 311 request",
-                    sum(ordered) / len(ordered),
+                    mean_v,
                     unit="days",
                     sample_n=self.days_seen,
                 )

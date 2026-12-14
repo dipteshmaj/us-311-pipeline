@@ -284,13 +284,12 @@ _BENCHMARK_COHORT_EXCLUDED_GEOIDS = frozenset({"0666000", "4835000"})
 
 def _is_benchmark_cohort(scope: str, smode: str, year, rows_proc,
                          total_year, months_cov, geoid: str) -> int:
-    """1 iff city satisfies the screened lower-volume uncapped 2025 predicate."""
+    """1 iff city satisfies the screened uncapped 2025 benchmark predicate."""
     if geoid in _BENCHMARK_COHORT_EXCLUDED_GEOIDS:
         return 0
     if scope != "comprehensive_active" or smode != "Full" or year != 2025:
         return 0
-    tot = total_year or rows_proc or 0
-    if tot > 180_000 or (rows_proc or 0) < 500:
+    if (rows_proc or 0) < 500 or (total_year and (rows_proc or 0) < total_year):
         return 0
     if (months_cov or 0) < 10:
         return 0
@@ -338,7 +337,6 @@ def _national_percentiles(conn, metric_keys: list, city_vals: dict,
             "AND s.dataset_scope = 'comprehensive_active' "
             "AND m.year = ? AND mc.value_num >= 10 "
             "AND a.rows_archived >= 500 "
-            "AND COALESCE(a.total_year_rows, a.rows_archived) <= 180000 "
             "AND a.rows_archived >= COALESCE(a.total_year_rows, a.rows_archived) "
             f"AND m.place_geoid NOT IN ({placeholders}) "
             "ORDER BY m.place_geoid",

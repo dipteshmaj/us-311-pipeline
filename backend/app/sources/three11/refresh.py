@@ -64,7 +64,7 @@ def run_monthly_refresh(
     include_current_year: bool = True,
     refresh_portals: str = "auto",
     workers: int = 4,
-    max_rows: int = 200_000,
+    max_rows: int = None,
     dry_run: bool = False,
 ) -> dict:
     """Execute one atomic, history-preserving monthly 311 refresh."""
@@ -297,7 +297,7 @@ def main(argv=None) -> int:
         "--refresh-portals", choices=("auto", "full", "skip"), default="auto"
     )
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--max-rows", type=int, default=200_000)
+    parser.add_argument("--max-rows", type=int, default=0, help="0 = uncapped")
     parser.add_argument("--recompute-parquet", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
@@ -311,7 +311,7 @@ def main(argv=None) -> int:
             include_current_year=not args.no_current_year,
             refresh_portals=args.refresh_portals,
             workers=args.workers,
-            max_rows=args.max_rows,
+            max_rows=args.max_rows or None,
             dry_run=args.dry_run,
         )
     logger.info("311 refresh result: %s", res)

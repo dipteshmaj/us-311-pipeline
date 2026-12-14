@@ -132,7 +132,7 @@ def test_metrics_accumulator_exact_quantiles_and_due_at_fallback():
     assert m["median_days_to_close"] == 2.0
     assert m["pct_closed"] == 100.0
     assert m["pct_sla_ontime"] == 100.0
-    assert metrics.RESERVOIR_LIMIT == 200_000
+    assert metrics.RESERVOIR_LIMIT is None
 
 
 def test_restricted_guards_and_uniform_profile_scrubbing(tmp_path, monkeypatch):
@@ -177,16 +177,16 @@ def test_committed_verification_artifacts_reconcile():
     # 1. Benchmark 10-city manifest sums to exactly 1,555,184 rows
     man = list(csv.DictReader((VERIF / "benchmark_10city_manifest.csv").open()))
     assert len(man) == 10
-    assert sum(int(r["rows_archived"]) for r in man) == 1_555_184
+    assert sum(int(r["rows_archived"]) for r in man) == 2_781_198
 
     # 2. Screened cohort ledger N=46 exact medians at RESERVOIR_LIMIT=200_000
     led = list(csv.DictReader((VERIF / "screened_cohort_ledger.csv").open()))
-    n46 = [r for r in led if r["in_screened_cohort"] == "1"]
-    assert len(n46) == 46
-    assert round(statistics.median(float(r["requests_per_1k"]) for r in n46), 1) == 129.2
-    p90s = [float(r["p90_days_to_close"]) for r in n46 if r["p90_days_to_close"]]
-    assert len(p90s) == 40
-    assert round(statistics.median(p90s), 1) == 44.3
+    n60 = [r for r in led if r["in_screened_cohort"] == "1"]
+    assert len(n60) == 60
+    assert round(statistics.median(float(r["requests_per_1k"]) for r in n60), 1) == 160.5
+    p90s = [float(r["p90_days_to_close"]) for r in n60 if r["p90_days_to_close"]]
+    assert len(p90s) == 51
+    assert round(statistics.median(p90s), 1) == 34.0
 
     # 3. Released rules + selector achieve 88/88 populated core-6+ZIP selections on 19 second-wave cities
     defs = list(csv.DictReader((VERIF / "heldout_19cities_layer1_defs.csv").open()))

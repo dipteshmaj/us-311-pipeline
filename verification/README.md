@@ -5,8 +5,8 @@ All files in this directory are released under the MIT License (`LICENSE`) in `h
 ## Contents (17 CSV/JSON Audit Files + Datasheet)
 - `DATASHEET.md`: Gebru et al. (2021) Datasheet for Datasets documenting provenance tiers, direct-contact PII column removal, 26-column export sanitization, sensitive-category coordinate coarsening and `request_id` blanking, uniform 40-place restricted metadata scrubbing, standalone Share-Alike isolation, and takedown policy.
 - `source_license_matrix.csv`: Per-source upstream API and live Terms-of-Use / DCAT-US license audit across all 109 Tier-(i) portals (with exact `terms_evidence_url` citations; partitions the 89 served places [85 non-share-alike + 4 standalone share-alike] and documents the 5 newly restricted ToU feeds).
-- `screened_cohort_ledger.csv`: Complete 128-place cohort ledger synchronized at exact `RESERVOIR_LIMIT = 200_000` (reproduces Table 7 across $N=46$, Replay-28, Full25, All25, and All128).
-- `benchmark_10city_manifest.csv`: Exact 10-city 2025 row manifest (1,555,184 rows) for Table 10 server-side streaming benchmarks.
+- `screened_cohort_ledger.csv`: Complete 128-place uncapped cohort ledger computed with exact `array('d')` quantiles (`RESERVOIR_LIMIT = None`; reproduces Table 7 across Screened $N=60$, Replay-42, All25, and All128).
+- `benchmark_10city_manifest.csv`: Exact 10-city uncapped 2025 row manifest (2,781,198 rows) for Table 10 server-side streaming benchmarks.
 - `clean_portal_tier_audit_n60.csv`: Direct stratified precision audit (`seed=42`, $n=30$ $\ge 100\text{k}$ + $n=30$ $<100\text{k}$) of the cleaned 2,571-place `dedicated_311_portal` tier.
 - `all_32k_portal_precision_audit.csv` & `all_32k_portal_summary.json`: Nationwide 32,330-place discovery crawl summary and HTTP failure accounting.
 - `heldout_100_gold_layer1.csv` & `heldout_19cities_layer1_defs.csv`: Pre-expansion $n=100$ gold-labeled Layer-1 sample and all 590 non-OID definitions across the 19 second-wave jurisdictions (reproduces all unified-denominator lexical baselines and version-paired 78/81, 79/81, 88/88 end-to-end selection audits).

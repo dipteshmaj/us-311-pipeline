@@ -217,34 +217,59 @@ def _socrata_override_categories(client, res_base, cat_col, where_clause, acc):
         return
 
 
+def _get_with_retry(client, url: str, params: dict = None):
+    """GET with up to 3 attempts on transient network or 5xx errors."""
+    last = None
+    for attempt in range(3):
+        try:
+            last = client.get(url, params=params)
+            if last.status_code == 200 or (last.status_code < 500 or attempt == 2):
+                return last
+            time.sleep(2 ** attempt)
+        except httpx.HTTPError:
+            last = None
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+    return last
+
+
 def _socrata_stream_slice(client, res_base, where_clause, order_col, limit_n,
                           acc, writer) -> int:
-    page_size = 25_000
-    offset = 0
-    fetched = 0
-    while fetched < limit_n:
-        lim = min(page_size, limit_n - fetched)
+    page_size, offset, fetched = 50_000, 0, 0
+    while limit_n is None or fetched < limit_n:
+        lim = page_size if limit_n is None else min(page_size, limit_n - fetched)
         params = {"$limit": str(lim), "$offset": str(offset), "$order": order_col}
         if where_clause:
             params["$where"] = where_clause
-        with client.stream("GET", f"{res_base}.csv", params=params) as resp:
-            if resp.status_code != 200:
-                break
-            reader = csv.DictReader(_csv_lines_no_bom(resp))
-            chunk = []
-            page_n = 0
-            for row in reader:
-                chunk.append(row)
-                page_n += 1
-                fetched += 1
-                if len(chunk) >= CHUNK_SIZE:
-                    acc.add_rows(chunk)
-                    writer.write_rows(chunk)
+        page_n, got_ok = 0, False
+        for attempt in range(3):
+            try:
+                with client.stream("GET", f"{res_base}.csv", params=params) as resp:
+                    if resp.status_code != 200:
+                        if resp.status_code >= 500 and attempt < 2:
+                            time.sleep(2 ** attempt)
+                            continue
+                        break
                     chunk = []
-            if chunk:
-                acc.add_rows(chunk)
-                writer.write_rows(chunk)
-        if page_n < lim:
+                    for row in csv.DictReader(_csv_lines_no_bom(resp)):
+                        chunk.append(row)
+                        page_n += 1
+                        fetched += 1
+                        if len(chunk) >= CHUNK_SIZE:
+                            acc.add_rows(chunk)
+                            writer.write_rows(chunk)
+                            chunk = []
+                    if chunk:
+                        acc.add_rows(chunk)
+                        writer.write_rows(chunk)
+                    got_ok = True
+                    break
+            except httpx.HTTPError:
+                if page_n == 0 and attempt < 2:
+                    time.sleep(2 ** attempt)
+                    continue
+                break
+        if not got_ok or page_n < lim:
             break
         offset += page_n
     return fetched
@@ -296,8 +321,12 @@ def _extract_socrata(client, table, fields, acc, writer, max_rows,
         "calendar_date", "floating_timestamp", "date", "timestamp",
     )
     can_stratify = bool(chosen_year and created_col and is_dt)
-    if max_rows and exact_total and exact_total > max_rows and can_stratify:
-        per_month = max(1000, max_rows // 12)
+    use_monthly = bool(
+        exact_total and can_stratify
+        and ((max_rows and exact_total > max_rows) or (not max_rows and exact_total > 100_000))
+    )
+    if use_monthly:
+        per_month = max(1000, max_rows // 12) if max_rows else None
         rows_fetched = 0
         for mo in range(1, 13):
             y2, m2 = (chosen_year, mo + 1) if mo < 12 else (chosen_year + 1, 1)
@@ -309,9 +338,8 @@ def _extract_socrata(client, table, fields, acc, writer, max_rows,
                 client, res_base, mw, order_col, per_month, acc, writer
             )
     else:
-        lim_tot = max_rows if max_rows else (exact_total or 5_000_000)
         rows_fetched = _socrata_stream_slice(
-            client, res_base, where_clause, order_col, lim_tot, acc, writer
+            client, res_base, where_clause, order_col, max_rows, acc, writer
         )
 
     cat_col = acc.slots.get("category")
@@ -435,11 +463,12 @@ def _extract_arcgis(client, table, acc, writer, max_rows,
             "resultOffset": str(offset), "resultRecordCount": str(lim),
             "orderByFields": f"{oid_field} ASC",
         }
-        r = client.get(f"{layer_url}/query", params=q)
-        if r.status_code != 200:
+        r = _get_with_retry(client, f"{layer_url}/query", params=q)
+        if r is None or r.status_code != 200:
             if rows_fetched > 0:
                 break
-            return chosen_year, exact_total or 0, f"HTTP {r.status_code}"
+            code = r.status_code if r is not None else "network_error"
+            return chosen_year, exact_total or 0, f"HTTP {code}"
         data = r.json()
         if "error" in data and offset == 0:
             used_oid_fallback = True
@@ -781,8 +810,7 @@ def process_source(source_row: dict, tables: list, fields_by_table: dict,
                     client, tbl, acc, writer, max_rows, target_year=target_year)
             elif fmt in ("csv", "ckan", "ckan_csv"):
                 year, exact_total, err = _extract_csv_url(
-                    client, tbl["table_url"], tbl["year_label"], acc, writer, max_rows,
-                    target_year=target_year)
+                    client, tbl["table_url"], tbl["year_label"], acc, writer, max_rows, target_year=target_year)
             elif fmt == "csv_zip":
                 year, exact_total, err = _extract_csv_zip(client, tbl, acc, writer, max_rows)
             elif fmt in ("ods", "opendatasoft"):
@@ -804,11 +832,8 @@ def process_source(source_row: dict, tables: list, fields_by_table: dict,
     year = year or target_year or default_target_years()[0]
     if target_year and year != target_year:
         tmp_pq.unlink(missing_ok=True)
-        return {
-            "source_id": sid, "table_key": tkey, "year": year,
-            "status": "skipped", "error": f"extracted year {year} != {target_year}",
-            "rows": 0, "exact_total": exact_total,
-        }
+        return {"source_id": sid, "table_key": tkey, "year": year, "status": "skipped",
+                "error": f"extracted year {year} != {target_year}", "rows": 0, "exact_total": exact_total}
     final_pq = None
     if write_parquet and tmp_pq.exists():
         if acc.total_rows > 0:
@@ -818,32 +843,21 @@ def process_source(source_row: dict, tables: list, fields_by_table: dict,
         else:
             tmp_pq.unlink(missing_ok=True)
             file_bytes = 0
-
     if acc.total_rows == 0:
-        return {
-            "source_id": sid, "table_key": tkey, "year": year,
-            "status": "skipped" if strict_year else "error",
-            "error": err or "0 rows extracted",
-            "rows": 0, "exact_total": exact_total,
-        }
+        return {"source_id": sid, "table_key": tkey, "year": year,
+                "status": "skipped" if strict_year else "error",
+                "error": err or "0 rows extracted", "rows": 0, "exact_total": exact_total}
 
-    geo_key = (
-        source_row["place_geoid"]
-        or (f"county:{source_row['county_fips']}"
-            if source_row.get("county_fips") else sid)
-    )
+    geo_key = (source_row["place_geoid"]
+               or (f"county:{source_row['county_fips']}" if source_row.get("county_fips") else sid))
     metric_rows, cat_rows, prof_rows = acc.finalize(
-        place_geoid=geo_key,
-        source_url=source_row["dataset_url"],
-        population=population,
+        place_geoid=geo_key, source_url=source_row["dataset_url"], population=population,
         exact_total_rows=exact_total if exact_total >= acc.total_rows else None,
     )
     return {
-        "source_id": sid, "table_key": tkey, "year": year, "status": "ok",
-        "error": err, "rows": acc.total_rows,
-        "exact_total": max(exact_total or 0, acc.total_rows),
-        "parquet_path": str(final_pq) if final_pq else None,
-        "file_bytes": file_bytes,
+        "source_id": sid, "table_key": tkey, "year": year, "status": "ok", "error": err,
+        "rows": acc.total_rows, "exact_total": max(exact_total or 0, acc.total_rows),
+        "parquet_path": str(final_pq) if final_pq else None, "file_bytes": file_bytes,
         "is_complete_year": 1 if (not max_rows or acc.total_rows < max_rows) else 0,
         "metrics": metric_rows, "categories": cat_rows, "profiles": prof_rows,
     }
@@ -858,7 +872,7 @@ class _NullWriter:
 
 
 def run(db_path=None, us_db_path=None, parquet_dir=None, only_sources=None,
-        skip_existing=False, max_rows=250_000, workers=6,
+        skip_existing=False, max_rows=None, workers=6,
         write_parquet=True, target_year: int = None,
         strict_year: bool = False, preserve_frozen: bool = True) -> dict:
     """Run Phase 2 extraction & normalization across harvested sources."""
@@ -969,13 +983,14 @@ def main() -> None:
     ap.add_argument("--source", action="append")
     ap.add_argument("--skip-existing", action="store_true")
     ap.add_argument("--target-year", type=int, default=None)
-    ap.add_argument("--max-rows", type=int, default=250_000)
+    ap.add_argument("--max-rows", type=int, default=0, help="0 = uncapped")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--no-parquet", action="store_true")
     args = ap.parse_args()
     res = run(
         args.db, args.us_db, args.parquet_dir, args.source, args.skip_existing,
-        args.max_rows, args.workers, not args.no_parquet, target_year=args.target_year,
+        args.max_rows or None, args.workers, not args.no_parquet,
+        target_year=args.target_year,
     )
     print(json.dumps(res, indent=2))
 
