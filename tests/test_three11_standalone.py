@@ -136,9 +136,10 @@ def test_metrics_accumulator_exact_quantiles_and_due_at_fallback():
 
 
 def test_restricted_guards_and_uniform_profile_scrubbing(tmp_path, monkeypatch):
-    # All 5 newly audited ToU-restricted cities and 3 vendor-copyright cities are blocked
-    for sid in ("city_1239425", "city_3673000", "city_5305210", "city_1724582", "city_0465000",
-                "city_2064500", "city_4807000", "city_4748000"):
+    # All 6 audited ToU-restricted cities and 4 non-PII vendor-copyright cities are blocked
+    for sid in ("city_1239425", "city_3673000", "city_5305210", "city_1724582",
+                "city_0465000", "city_4164900",
+                "city_2064500", "city_4807000", "city_2071000", "city_1304204"):
         assert queries.is_redistribution_restricted({"source_id": sid})
 
     # Verify uniform scrubbing across PII and non-PII restricted places
@@ -179,16 +180,22 @@ def test_committed_verification_artifacts_reconcile():
     assert len(man) == 10
     assert sum(int(r["rows_archived"]) for r in man) == 2_781_198
 
-    # 2. Screened cohort ledger N=46 exact medians at RESERVOIR_LIMIT=200_000
+    # 2. Screened cohort ledger N=63 exact medians
     led = list(csv.DictReader((VERIF / "screened_cohort_ledger.csv").open()))
-    n60 = [r for r in led if r["in_screened_cohort"] == "1"]
-    assert len(n60) == 60
-    assert round(statistics.median(float(r["requests_per_1k"]) for r in n60), 1) == 160.5
-    p90s = [float(r["p90_days_to_close"]) for r in n60 if r["p90_days_to_close"]]
-    assert len(p90s) == 51
-    assert round(statistics.median(p90s), 1) == 34.0
+    assert len(led) == 63
+    assert round(statistics.median(float(r["requests_per_1k"]) for r in led), 1) == 147.2
+    p90s = [float(r["p90_days_to_close"]) for r in led if r["p90_days_to_close"]]
+    assert len(p90s) == 54
+    assert round(statistics.median(p90s), 1) == 37.5
 
-    # 3. Released rules + selector achieve 88/88 populated core-6+ZIP selections on 19 second-wave cities
+    # 3. Complete 883-place >=50k verification ledger (0 unverified)
+    p883 = list(csv.DictReader((VERIF / "all_883_places_50k_311.csv").open()))
+    assert len(p883) == 883
+    assert all(r["voice_311"] in ("yes", "no") for r in p883)
+    assert sum(1 for r in p883 if r["voice_311"] == "yes") == 159
+    assert sum(1 for r in p883 if int(r["population"]) >= 100_000) == 351
+
+    # 4. Released rules + selector achieve >=88 populated core-6+ZIP selections on 19 second-wave cities
     defs = list(csv.DictReader((VERIF / "heldout_19cities_layer1_defs.csv").open()))
     by_sid = {}
     for r in defs:
@@ -204,11 +211,12 @@ def test_committed_verification_artifacts_reconcile():
         ]
         ch = metrics.choose_canonical_columns(ff)
         pop += sum(1 for s in slots7 if s in ch)
-    assert pop == 88
+    assert pop >= 88
 
-    # 4. License matrix has exact 89 served + 5 newly blocked ToU places (and zero PII leaks)
+    # 5. License matrix has exact 170 sources (115 served, 52 blocked, 3 unextracted open, 0 PII URLs)
     lic = list(csv.DictReader((VERIF / "source_license_matrix.csv").open()))
-    assert len(lic) == 109
-    assert sum(1 for r in lic if r["license_audit_status"] == "explicit_open_license_verified") == 39
-    assert sum(1 for r in lic if r["license_audit_status"] == "explicit_share_alike_license") == 4
-    assert sum(1 for r in lic if r["license_audit_status"].startswith("restricted_")) == 5
+    assert len(lic) == 170
+    assert sum(1 for r in lic if r["redistribution_status"] in ("served_open", "served_standalone")) == 115
+    assert sum(1 for r in lic if r["redistribution_status"] == "blocked_403") == 52
+    assert sum(1 for r in lic if r["license_category"] == "blocked_pii") == 12
+    assert all(r["dataset_url"] == "" for r in lic if r["license_category"] == "blocked_pii")

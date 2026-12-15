@@ -342,7 +342,7 @@ class ColumnProfiler:  # pylint: disable=too-many-instance-attributes
 
     def to_dict(self, total_rows: int) -> dict:
         top_vals = []
-        if not self.high_card and self.non_null:
+        if not self.high_card and self.non_null and not is_pii_column(self.raw_name):
             for val, cnt in self.counts.most_common(5):
                 top_vals.append({
                     "value": val,
@@ -757,14 +757,40 @@ class MetricsAccumulator:  # pylint: disable=too-many-instance-attributes
         return metrics, categories, profiles
 
 
-PII_DROP_TOKENS = frozenset({
+# Unambiguous resident direct-contact PII column tokens (quarantine feed on
+# schema presence even if already stripped at ingestion).
+PII_FIELD_TOKENS = frozenset({
     "reporter_email", "reporter_phone", "reporter_name",
     "caller_email", "caller_phone", "caller_name",
-    "citizen_email", "citizen_phone", "customer_email", "customer_phone",
+    "caller_first_name", "caller_last_name", "caller_home_phone",
+    "caller_cell_phone", "caller_work_phone",
+    "citizen_email", "citizen_phone", "citizen_name",
+    "customer_email", "customer_phone", "customer_name",
+    "pocfirstname", "poclastname", "pocfullname", "pocphone", "pocemail",
+    "pocaddress", "poc_first_name", "poc_last_name", "poc_full_name",
+    "poc_phone", "poc_email", "requestcontact",
+    "first_name", "last_name", "firstname", "lastname",
+    "primaryfirstname", "primarylastname",
+    "email_address", "phone_number", "phone_numb", "phoneno", "phone_no",
+    "daytime_phone",
+    "cellphone", "workphone", "homephone",
+    "cell_phone", "work_phone", "home_phone",
+    "contact_name", "contact_email", "contact_phone",
+    "contact_first_name", "contact_last_name", "contact_fax", "account_name",
+    "submitter_name", "submitter_email", "submitter_phone",
+    "authorname", "authorna_1", "authoremai", "authortele",
+    "author_name", "author_email", "author_telephone",
+})
+
+# Generic contact tokens always dropped at Parquet ingestion and stripped from
+# top_values, but quarantined only when populated or tagged pii_restricted.
+PII_DROP_TOKENS = PII_FIELD_TOKENS | frozenset({
+    "email", "phone", "primary_person",
 })
 
 
-def _is_pii_column(col_name: str) -> bool:
+def is_pii_column(col_name: str) -> bool:
+    """True when a raw column name matches a direct-contact PII token."""
     tok = re.sub(r"[^a-z0-9]+", "_", (col_name or "").lower()).strip("_")
     return tok in PII_DROP_TOKENS
 
@@ -775,7 +801,7 @@ class ParquetStreamWriter:
     def __init__(self, path: Path, columns: list):
         self.path = Path(path)
         self.columns = [
-            c for c in dict.fromkeys(columns) if not _is_pii_column(c)
+            c for c in dict.fromkeys(columns) if not is_pii_column(c)
         ]
         self.writer = None
         self.rows_written = 0
@@ -788,7 +814,7 @@ class ParquetStreamWriter:
             # Capture extra synthetic columns (e.g. _geom_lat/_geom_lon) while
             # excluding known direct resident contact PII columns at ingestion.
             for k in rows[0]:
-                if k not in self.columns and not _is_pii_column(k):
+                if k not in self.columns and not is_pii_column(k):
                     self.columns.append(k)
             schema = pa.schema([(c, pa.string()) for c in self.columns])
             self.writer = pq.ParquetWriter(

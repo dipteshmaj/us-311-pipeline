@@ -33,11 +33,8 @@ def _is_safe_public_category(label: str, count: int) -> bool:
     return not _ADDRESS_LIKE_RE.search(label)
 
 
-PII_FIELD_TOKENS = frozenset({
-    "reporter_email", "reporter_phone", "reporter_name",
-    "caller_email", "caller_phone", "caller_name",
-    "citizen_email", "citizen_phone", "customer_email", "customer_phone",
-})
+PII_FIELD_TOKENS = metrics.PII_FIELD_TOKENS
+PII_DROP_TOKENS = metrics.PII_DROP_TOKENS
 
 # Official Tier-(i) places whose upstream API metadata or published Open Data
 # Terms of Use carry an explicit open-redistribution license (Public Domain,
@@ -45,27 +42,28 @@ PII_FIELD_TOKENS = frozenset({
 # in paper/311/verification/source_license_matrix.csv).
 VERIFIED_OPEN_LICENSE_GEOIDS = frozenset({
     "0107000", "0446000", "0455000", "0473000", "0622678", "0644000",
-    "0653000", "0666000", "0667000", "0668000", "0937000", "1150000",
-    "1225175", "1342425", "1703012", "1805860", "2148006", "2205000",
-    "2255000", "2404000", "2507000", "2511000", "2582000", "2743000",
-    "2938000", "3436000", "3611000", "3712000", "3915000", "4159000",
-    "4261000", "4263624", "4805000", "4819000", "4835000", "4841464",
-    "5157000", "5363000", "5553000",
+    "0653000", "0666000", "0667000", "0668000", "0807850", "0937000",
+    "1150000", "1225175", "1342425", "1703012", "1751622", "1805860",
+    "2148006", "2205000", "2255000", "2404000", "2507000", "2511000",
+    "2582000", "2743000", "2938000", "3436000", "3611000", "3712000",
+    "3915000", "4159000", "4261000", "4805000", "4819000", "4835000",
+    "4841464", "5157000", "5303180", "5363000", "5553000",
 })
 
 
 # Official Tier-(i) ArcGIS layers blocked from raw redistribution:
-#   - commercial vendor copyrightText: Shawnee KS, Beaumont TX, Memphis TN
+#   - commercial vendor copyrightText: Shawnee KS, Beaumont TX,
+#     Topeka KS, Augusta GA
 #   - explicit Terms-of-Use restrictions found in Dec. 2026 audit:
 #     Largo FL (internal use only), Syracuse NY (no derivatives),
 #     Bellevue WA (no commercial use), Evanston IL (no automated extraction),
-#     Scottsdale AZ (non-commercial + share-alike).
+#     Scottsdale AZ (non-commercial + share-alike), Salem OR (no copying/sale).
 _VENDOR_COPYRIGHT_SOURCE_IDS = frozenset({
-    "city_2064500", "city_4807000", "city_4748000",
+    "city_2064500", "city_4807000", "city_2071000", "city_1304204",
 })
 _TERMS_RESTRICTED_SOURCE_IDS = frozenset({
     "city_1239425", "city_3673000", "city_5305210",
-    "city_1724582", "city_0465000",
+    "city_1724582", "city_0465000", "city_4164900",
 })
 
 
@@ -666,6 +664,7 @@ def _load_city_311(place_geoid: str, full: bool = False):
                 raw = r["raw_name"]
                 active_lower.add(raw.lower())
                 prof = prof_by_name.get(raw)
+                pii_col = metrics.is_pii_column(raw)
                 active_fields.append({
                     "raw_name": raw,
                     "raw_type": r["raw_type"],
@@ -684,13 +683,17 @@ def _load_city_311(place_geoid: str, full: bool = False):
                         prof["distinct_capped"] if prof else 0
                     ),
                     "top_values": (
-                        _parse_json(prof["top_values_json"]) if prof else None
+                        None if pii_col or not prof
+                        else _parse_json(prof["top_values_json"])
                     ),
                     "numeric_stats": (
-                        _parse_json(prof["numeric_stats_json"])
-                        if prof else None
+                        None if pii_col or not prof
+                        else _parse_json(prof["numeric_stats_json"])
                     ),
-                    "sample_values": _parse_json(r["sample_values_json"]),
+                    "sample_values": (
+                        None if pii_col
+                        else _parse_json(r["sample_values_json"])
+                    ),
                 })
 
         hist_only = []

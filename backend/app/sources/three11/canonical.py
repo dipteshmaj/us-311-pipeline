@@ -35,28 +35,31 @@ FIELD_RULES = (
     ), "Municipality-assigned 311 service request identifier"),
     ("created_at", "timestamp", (
         r"^(created_date|created_at|createddate|created|createdate|open_dt|"
-        r"open_date|opened|opened_date|date_created|date_opened|"
-        r"date_time_opened|datetimeinit|date_received|received_date|"
+        r"open_date|opened|opened_date|date_created|date_opened|case_opened|"
+        r"date_time_opened|datetimeinit|date_time_init|datetimein|"
+        r"date_received|received_date|recordeddate|recorded_date|"
         r"reported_date|report_date|requested_datetime|requesteddatetime|"
         r"requested_date|request_date|creation_date|create_date|"
         r"create_date_et|create_date_utc|created_datetime|created_time|"
         r"createdtime|adddate|adddttm|date_added|submit_date|submitted_date|"
         r"submitdt|entry_date|entry_date_calc|call_date|calldttm|date_called|"
         r"service_request_date|initiated_date|open_datetime|start_date|"
-        r"startdate|date_start|sr_create_date|sr_created_date|srdate|"
+        r"startdate|started|date_start|sr_create_date|sr_created_date|srdate|"
         r"created_on|date_in|created_dt|date_open|date_time_received|"
         r"date_reported|datetime_opened|date_submitted|open_dttm|"
         r"case_created_date|case_created_dttm|ticket_created_date_time|"
         r"created_at_local|date_request_received|inc_date_create|probdttm|"
-        r"date_logged|datetime_initiated|user_opened_date|entered_da|date)$",
+        r"date_logged|datetime_initiated|user_opened_date|entered_da|"
+        r"entered_date|date_entered|date_entered_real|request_date_only|"
+        r"obsvddt|date)$",
         r"^(case_|sr_|ticket_)?(created|opened|open|received|reported|"
         r"submitted|requested|init)"
         r"(_?date|_?dt|_?time|_?datetime|_?date_time|_?dttm|_?on|_?at|_?timestamp)(_local|_et|_utc)?$",
     ), "Timestamp when the 311 request was created or received"),
     ("closed_at", "timestamp", (
         r"^(closed_date|closed_date_et|closed_date_utc|closed_at|closeddate|"
-        r"closed|closed_dt|close_date|close_date_calc|date_closed|"
-        r"date_time_closed|datetimeclosed|closeddatetime|completed_date|"
+        r"closed|closed_dt|close_date|close_date_calc|date_closed|case_closed|"
+        r"date_time_closed|datetimeclosed|datetimecl|closeddatetime|completed_date|"
         r"completion_date|resolved_date|resolved_at|resolution_date|"
         r"resolutiondate|sr_close_date|sr_closed_date|date_completed|"
         r"finish_date|end_date|enddate|date_end|actual_end_date|"
@@ -68,10 +71,10 @@ FIELD_RULES = (
     ), "Timestamp when the 311 request was closed or completed"),
     ("updated_at", "timestamp", (
         r"^(updated_date|updated_at|updateddate|updated|last_updated|"
-        r"last_modified|modified_date|mod_date|status_date|status_datetime|"
+        r"last_modified|modified_date|date_modified|mod_date|status_date|status_datetime|"
         r"last_modified_date|updated_datetime|updateddatetime|updated_on|"
         r"date_updated|status_change_date|acknowledged_at|acknowledged_at_local|"
-        r"last_activity_date|last_action_date|latestupdatedate|"
+        r"last_activity_date|last_action_date|latestupdatedate|lastupdated_date|"
         r"sr_updated_date|sr_status_date|ticket_last_updated_date_time)$",
         r"^(updated|modified|last_updated|last_modified|status_change)"
         r"(_?date|_?dt|_?time|_?datetime|_?on|_?at)$",
@@ -80,7 +83,8 @@ FIELD_RULES = (
         r"^(reopened_at|reopened_date|reopen_date|date_reopened)$",
     ), "Timestamp when a previously closed request was reopened"),
     ("due_at", "timestamp", (
-        r"^(due_date|due_at|duedate|sla_target_dt|target_date|expected_date|"
+        r"^(due_date|due_at|duedate|case_due_date|sla_target_dt|target_date|"
+        r"expected_date|expectedclosedate|expected_close_date|"
         r"sla_due_date|sla_expires_at|est_completion_date|prjcompletedate|"
         r"estimated_completion_date|service_due_date|serviceduedate|due_dt|"
         r"target_close_date|sla_date|resolution_action_updated_date)$",
@@ -122,10 +126,12 @@ FIELD_RULES = (
         r"^(complaint_type|service_name|servicename|service_type|sr_type|"
         r"request_type|requesttype|request_type_name|case_title|title|type|"
         r"typename|category|categories|category_name|category_id|issue_type|"
-        r"issue|subject|request_category|service_request_type|"
-        r"servicerequesttype|sr_short_code|type_of_service_request|problem|"
-        r"problem_type|probtype|problem_text|problem_code|problemcode|prob|"
-        r"case_type|casetype|call_type|call_type_description|reason|topic|"
+        r"issue|subject|request_category|report_category|issue_concern_type|"
+        r"service_request_type|servicerequesttype|sr_short_code|"
+        r"type_of_service_request|problem|problem_type|problemtype|"
+        r"probtype|probtypeshort|problem_text|problem_code|problemcode|"
+        r"problemcod|prob|case_type|casetype|case_type_desc|call_type|"
+        r"call_type_description|reason|topic|topicname|request_class|"
         r"work_group|service_code_description|servicecodedescription|"
         r"servicetypecodedescription|service_category|request_name|"
         r"issue_category|sr_type_desc|service_description|summary|"
@@ -164,7 +170,7 @@ FIELD_RULES = (
     ), "Responsible municipal agency, department or division"),
     ("channel", "intake", (
         r"^(source|case_source|method_received|methodreceivedname|"
-        r"source_of_request|"
+        r"source_of_request|howentered|entered_via|created_via|"
         r"sr_method_received_desc|intake_method|channel|origin|origination|"
         r"request_origin|creation_method|report_source|submission_source|"
         r"entry_method|input_source|reported_via|contact_method|"
@@ -173,14 +179,14 @@ FIELD_RULES = (
         r"src)$",
     ), "Intake channel (phone, mobile app, web portal, email, etc.)"),
     ("address", "location", (
-        r"^(address|incident_address|incident_address_1|location|"
-        r"street_address|streetaddress|full_address|case_address|"
+        r"^(address|incident_address|incident_address_1|location|locdesc|"
+        r"street_address|streetaddress|full_address|case_address|site_addr|"
         r"service_address|sr_location|request_address|site_address|"
-        r"probaddress|address_full|location_address|block_address|"
-        r"address_block|approx_address|reported_address|intersection|"
-        r"cross_street|cross_street_1|cross_street_2|location_description|"
-        r"location_text|nearest_address|match_addr|longlabel|"
-        r"property_address|csm_address|addressline1)$",
+        r"probaddress|problem_address|generallocation|address_full|"
+        r"location_address|block_address|address_block|approx_address|"
+        r"reported_address|intersection|cross_street|cross_street_1|"
+        r"cross_street_2|location_description|location_text|nearest_address|"
+        r"match_addr|longlabel|property_address|csm_address|addressline1)$",
     ), "Street address, block address or intersection"),
     ("street", "location", (
         r"^(street|street_name|streetname|st_name|road_name|street_number|"
@@ -196,9 +202,9 @@ FIELD_RULES = (
         r"^(state|state_code|state_abbr|st)$",
     ), "State name or abbreviation"),
     ("zip_code", "location", (
-        r"^(zip|zip_code|zipcode|incident_zip|incident_zip_code|"
+        r"^(zip|zip_code|zipcode|incident_zip|incident_zip_code|site_zip|"
         r"customer_zip_code|postal_code|postal|location_zip|sr_zip|"
-        r"sr_location_zip_code|probzip|zip5|zip_5)$",
+        r"sr_location_zip_code|probzip|prob_zip_code_number|zip5|zip_5)$",
     ), "5-digit ZIP / postal code"),
     ("county", "location", (
         r"^(county|county_name|parish|borough|sr_location_county)$",
@@ -221,13 +227,13 @@ FIELD_RULES = (
         r"(council|supervisor|commission|police|aldermanic|senate|house)_?district$",
     ), "Administrative, electoral, police or census district"),
     ("latitude", "coordinates", (
-        r"^(lat|latitude|lat_1|y|y_coord|y_coordinate|point_y|lat_y|"
+        r"^(lat|latitude|lat_1|lat_degree|y|y_coord|y_coordinate|point_y|lat_y|"
         r"sr_latitude|sr_location_lat|location_latitude|geocoded_lat|"
         r"ycoord|northing|displayy)$",
     ), "Latitude or Y coordinate"),
     ("longitude", "coordinates", (
-        r"^(lon|lng|long|long_1|longitude|x|x_coord|x_coordinate|point_x|"
-        r"lon_x|sr_longitude|sr_location_long|location_longitude|"
+        r"^(lon|lng|long|long_1|longitude|long_degree|x|x_coord|x_coordinate|"
+        r"point_x|lon_x|sr_longitude|sr_location_long|location_longitude|"
         r"geocoded_lon|geocoded_lng|xcoord|easting|displayx)$",
     ), "Longitude or X coordinate"),
     ("geometry", "coordinates", (

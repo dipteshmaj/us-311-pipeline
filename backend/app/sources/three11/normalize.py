@@ -4,6 +4,7 @@ import argparse
 import concurrent.futures
 import csv
 import datetime
+import gzip
 import io
 import json
 import logging
@@ -554,42 +555,45 @@ def _stream_csv_reader(reader, created_col, target_year, acc, writer, max_rows):
 
 
 def _extract_csv_url(client, url, year_label, acc, writer, max_rows,
-                     target_year: int = None):
+                     target_year: int = None, fields=None):
     created_col = acc.slots.get("created_at")
     default_yr = target_year or default_target_years()[0]
-    explicit_yr = (
-        int(year_label) if re.fullmatch(r"20\d{2}", (year_label or "").strip())
-        else None
-    )
+    yl = (year_label or "").strip()
+    explicit_yr = int(yl) if re.fullmatch(r"20\d{2}", yl) else None
     if target_year and explicit_yr is not None and explicit_yr != target_year:
         return explicit_yr, 0, f"table year {explicit_yr} != {target_year}"
-    filter_yr = None if explicit_yr is not None else (
-        default_yr if created_col else None
-    )
+    filter_yr = None if explicit_yr is not None else (default_yr if created_col else None)
+    is_pipe_gz = url.lower().endswith(".txt.gz")
+    col_names = [f["raw_name"] for f in (fields or [])]
 
     def _run_once(yr_filter):
+        if is_pipe_gz:
+            resp = _get_with_retry(client, url)
+            if resp.status_code != 200:
+                return 0, {}, f"HTTP {resp.status_code}"
+            with gzip.GzipFile(fileobj=io.BytesIO(resp.content)) as gz:
+                rdr = csv.DictReader(
+                    io.TextIOWrapper(gz, encoding="utf-8", errors="replace"),
+                    fieldnames=col_names, delimiter="|",
+                )
+                return (*_stream_csv_reader(rdr, created_col, yr_filter, acc, writer, max_rows), None)
         with client.stream("GET", url) as resp:
             if resp.status_code != 200:
                 return 0, {}, f"HTTP {resp.status_code}"
-            reader = csv.DictReader(_csv_lines_no_bom(resp))
-            kept, seen = _stream_csv_reader(
-                reader, created_col, yr_filter, acc, writer, max_rows
-            )
-            return kept, seen, None
+            rdr = csv.DictReader(_csv_lines_no_bom(resp))
+            return (*_stream_csv_reader(rdr, created_col, yr_filter, acc, writer, max_rows), None)
 
     kept, seen, err = _run_once(filter_yr)
     if err:
         return explicit_yr, 0, err
     if target_year and kept < MIN_YEAR_ROWS:
         return target_year, 0, f"no rows for {target_year}"
-    # If multi-year CSV has no default-year rows, fall back to its latest year.
     if (not target_year) and filter_yr == default_yr and kept < MIN_YEAR_ROWS and seen:
         best_yr = max(seen.keys())
         if best_yr != default_yr:
             kept, _, err = _run_once(best_yr)
             return best_yr, kept, err
-    year = explicit_yr or filter_yr or acc.modal_year(default_yr)
-    return year, kept, None
+    return explicit_yr or filter_yr or acc.modal_year(default_yr), kept, None
 
 
 def _extract_csv_zip(client, table, acc, writer, max_rows):
@@ -808,9 +812,10 @@ def process_source(source_row: dict, tables: list, fields_by_table: dict,
             elif fmt == "arcgis":
                 year, exact_total, err = _extract_arcgis(
                     client, tbl, acc, writer, max_rows, target_year=target_year)
-            elif fmt in ("csv", "ckan", "ckan_csv"):
+            elif fmt in ("csv", "ckan", "ckan_csv", "pipe_gz"):
                 year, exact_total, err = _extract_csv_url(
-                    client, tbl["table_url"], tbl["year_label"], acc, writer, max_rows, target_year=target_year)
+                    client, tbl["table_url"], tbl["year_label"], acc, writer,
+                    max_rows, target_year=target_year, fields=fields)
             elif fmt == "csv_zip":
                 year, exact_total, err = _extract_csv_zip(client, tbl, acc, writer, max_rows)
             elif fmt in ("ods", "opendatasoft"):
@@ -964,12 +969,12 @@ def run(db_path=None, us_db_path=None, parquet_dir=None, only_sources=None,
                 conn.commit()
                 logger.warning("FAIL %-16s %-22s %s", sid, src["jurisdiction"][:22], res.get("error"))
 
-    out = db.summary(conn)
-    out.update({
+    out = {
+        **db.summary(conn),
         "processed_ok": ok_n, "processed_err": err_n,
         "processed_skipped": skipped_n, "frozen_skipped": frozen_skipped,
         "rows_archived": total_rows, "parquet_mb": round(total_bytes / 1e6, 2),
-    })
+    }
     conn.close()
     return out
 
@@ -977,22 +982,18 @@ def run(db_path=None, us_db_path=None, parquet_dir=None, only_sources=None,
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
     ap = argparse.ArgumentParser(description="Extract & normalize US 311 metrics + Parquet archives.")
-    ap.add_argument("--db", default=None)
-    ap.add_argument("--us-db", default=None)
-    ap.add_argument("--parquet-dir", default=None)
+    for flg in ("--db", "--us-db", "--parquet-dir"):
+        ap.add_argument(flg, default=None)
+    for flg in ("--skip-existing", "--no-parquet"):
+        ap.add_argument(flg, action="store_true")
     ap.add_argument("--source", action="append")
-    ap.add_argument("--skip-existing", action="store_true")
     ap.add_argument("--target-year", type=int, default=None)
     ap.add_argument("--max-rows", type=int, default=0, help="0 = uncapped")
     ap.add_argument("--workers", type=int, default=6)
-    ap.add_argument("--no-parquet", action="store_true")
-    args = ap.parse_args()
-    res = run(
-        args.db, args.us_db, args.parquet_dir, args.source, args.skip_existing,
-        args.max_rows or None, args.workers, not args.no_parquet,
-        target_year=args.target_year,
-    )
-    print(json.dumps(res, indent=2))
+    a = ap.parse_args()
+    print(json.dumps(run(a.db, a.us_db, a.parquet_dir, a.source, a.skip_existing,
+                         a.max_rows or None, a.workers, not a.no_parquet,
+                         target_year=a.target_year), indent=2))
 
 
 if __name__ == "__main__":

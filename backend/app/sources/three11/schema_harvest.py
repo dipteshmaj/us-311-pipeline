@@ -15,6 +15,7 @@ Usage:
 import argparse
 import concurrent.futures
 import csv
+import gzip
 import io
 import json
 import logging
@@ -396,6 +397,38 @@ def _harvest_single_csv(client: httpx.Client, tbl: dict) -> list:
     )]
 
 
+def _harvest_pipe_gz(client: httpx.Client, tbl: dict) -> list:
+    """Inspect a gzipped pipe-delimited file (optional explicit columns)."""
+    resp = client.get(tbl["url"])
+    if resp.status_code != 200:
+        return [(
+            {"table_key": tbl["key"], "year_label": tbl["year"],
+             "table_name": tbl["name"], "table_url": tbl["url"],
+             "format": "pipe_gz", "field_count": 0,
+             "http_status": str(resp.status_code)},
+            [],
+        )]
+    cols = tbl.get("columns") or []
+    records = []
+    with gzip.GzipFile(fileobj=io.BytesIO(resp.content)) as gz:
+        text = io.TextIOWrapper(gz, encoding="utf-8", errors="replace")
+        reader = csv.reader(text, delimiter="|")
+        if not cols:
+            cols = next(reader, [])
+        for row in reader:
+            if len(records) >= 500:
+                break
+            records.append(dict(zip(cols, row)))
+    fields = _summarize_records(cols, records)
+    return [(
+        {"table_key": tbl["key"], "year_label": tbl["year"],
+         "table_name": tbl["name"], "table_url": tbl["url"],
+         "format": "pipe_gz", "field_count": len(fields),
+         "http_status": "200"},
+        fields,
+    )]
+
+
 HARVESTERS = {
     "socrata": _harvest_socrata,
     "arcgis": _harvest_arcgis,
@@ -403,6 +436,7 @@ HARVESTERS = {
     "ods": _harvest_ods,
     "csv": _harvest_single_csv,
     "csv_zip": _harvest_csv_zip,
+    "pipe_gz": _harvest_pipe_gz,
     "carto": _harvest_generic_json,
     "seeclickfix": _harvest_generic_json,
     "open311": _harvest_generic_json,
