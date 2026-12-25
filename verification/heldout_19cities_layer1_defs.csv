@@ -1,0 +1,591 @@
+source_id,jurisdiction,raw_name,tau_token,open311_crm_baseline,frozen_canonical,post_expansion_canonical
+city_2582000,Worcester,Service_Request_ID,service_request_id,request_id,request_id,request_id
+city_2582000,Worcester,Date_Logged,date_logged,,,created_at
+city_2582000,Worcester,Time_Logged,time_logged,,,
+city_2582000,Worcester,Street,street,,street,street
+city_2582000,Worcester,Intersecting_at,intersecting_at,,,
+city_2582000,Worcester,Request_Type,request_type,category,category,category
+city_2582000,Worcester,Priority,priority,priority,priority,priority
+city_2582000,Worcester,Status,status,status,status,status
+city_2582000,Worcester,Source_of_Request,source_of_request,,,channel
+city_2582000,Worcester,Division,division,,agency,agency
+city_2582000,Worcester,X_Coordinate,x_coordinate,,longitude,longitude
+city_2582000,Worcester,Y_coordinate,y_coordinate,,latitude,latitude
+city_2582000,Worcester,Closed,closed,,closed_at,closed_at
+city_2582000,Worcester,Closed_Date,closed_date,closed_at,closed_at,closed_at
+city_3710740,Cary,Reason,reason,,category,category
+city_3710740,Cary,Priority,priority,priority,priority,priority
+city_3710740,Cary,Status,status,status,status,status
+city_3710740,Cary,Scenario__c,scenario,,,
+city_3710740,Cary,Category__c,category,category,category,category
+city_3710740,Cary,Subcategory__c,subcategory,,subcategory,subcategory
+city_3710740,Cary,CreatedDate,created_date,created_at,created_at,created_at
+city_3710740,Cary,ClosedDate,closed_date,closed_at,closed_at,closed_at
+city_3710740,Cary,LastModifiedDate,last_modified_date,,updated_at,updated_at
+city_2240735,Lafayette,REQUESTID,requestid,,request_id,request_id
+city_2240735,Lafayette,PROBLEM_DESCRIPTION,problem_description,,description,description
+city_2240735,Lafayette,PROBLEM_ADDRESS,problem_address,,,
+city_2240735,Lafayette,PROBLEM_CITY,problem_city,,,
+city_2240735,Lafayette,PROBLEM_ZIP,problem_zip,,,
+city_2240735,Lafayette,APARTMENT,apartment,,,
+city_2240735,Lafayette,DATETIME_INITIATED,datetime_initiated,,,created_at
+city_2240735,Lafayette,DATETIME_CLOSED,datetime_closed,,,closed_at
+city_2240735,Lafayette,SRX,srx,,,
+city_2240735,Lafayette,SRY,sry,,,
+city_2240735,Lafayette,COUNCIL_PERSON,council_person,,,
+city_2240735,Lafayette,STATUS,status,status,status,status
+city_2240735,Lafayette,COUNCIL_DISTRICT,council_district,,ward_district,ward_district
+city_2240735,Lafayette,CANCEL_REASON,cancel_reason,,,
+city_2240735,Lafayette,NO_SERVICES_RESOLUTION,no_services_resolution,,,
+city_0937000,Hartford,Status,status,status,status,status
+city_0937000,Hartford,Score,score,,,
+city_0937000,Hartford,Match_type,match_type,,,
+city_0937000,Hartford,Match_addr,match_addr,,address,address
+city_0937000,Hartford,LongLabel,long_label,,,
+city_0937000,Hartford,ShortLabel,short_label,,,
+city_0937000,Hartford,Addr_type,addr_type,,,
+city_0937000,Hartford,Type,type,,category,category
+city_0937000,Hartford,PlaceName,place_name,,,
+city_0937000,Hartford,Place_addr,place_addr,,,
+city_0937000,Hartford,Phone,phone,,,
+city_0937000,Hartford,URL,url,,request_url,request_url
+city_0937000,Hartford,Rank,rank,,,
+city_0937000,Hartford,AddBldg,add_bldg,,,
+city_0937000,Hartford,AddNum,add_num,,,
+city_0937000,Hartford,AddNumFrom,add_num_from,,,
+city_0937000,Hartford,AddNumTo,add_num_to,,,
+city_0937000,Hartford,AddRange,add_range,,,
+city_0937000,Hartford,Side,side,,,
+city_0937000,Hartford,StPreDir,st_pre_dir,,,
+city_0937000,Hartford,StPreType,st_pre_type,,,
+city_0937000,Hartford,StName,st_name,,street,street
+city_0937000,Hartford,StType,st_type,,,
+city_0937000,Hartford,StDir,st_dir,,,
+city_0937000,Hartford,BldgType,bldg_type,,,
+city_0937000,Hartford,BldgName,bldg_name,,,
+city_0937000,Hartford,LevelType,level_type,,,
+city_0937000,Hartford,LevelName,level_name,,,
+city_0937000,Hartford,UnitType,unit_type,,,
+city_0937000,Hartford,UnitName,unit_name,,,
+city_0937000,Hartford,SubAddr,sub_addr,,,
+city_0937000,Hartford,StAddr,st_addr,,,
+city_0937000,Hartford,Block,block,,street,street
+city_0937000,Hartford,Sector,sector,,ward_district,ward_district
+city_0937000,Hartford,Nbrhd,nbrhd,,neighborhood,neighborhood
+city_0937000,Hartford,District,district,,ward_district,ward_district
+city_0937000,Hartford,City,city,,city,city
+city_0937000,Hartford,MetroArea,metro_area,,,
+city_0937000,Hartford,Subregion,subregion,,,
+city_0937000,Hartford,Region,region,,,
+city_0937000,Hartford,RegionAbbr,region_abbr,,,
+city_0937000,Hartford,Territory,territory,,,
+city_0937000,Hartford,Zone,zone,,ward_district,ward_district
+city_0937000,Hartford,Postal,postal,,zip_code,zip_code
+city_0937000,Hartford,PostalExt,postal_ext,,,
+city_0937000,Hartford,Country,country,,,
+city_0937000,Hartford,CntryName,cntry_name,,,
+city_0937000,Hartford,LangCode,lang_code,,,
+city_0937000,Hartford,Distance,distance,,,
+city_0937000,Hartford,X,x,,longitude,longitude
+city_0937000,Hartford,Y,y,,latitude,latitude
+city_0937000,Hartford,DisplayX,display_x,,,
+city_0937000,Hartford,DisplayY,display_y,,,
+city_0937000,Hartford,Xmin,xmin,,,
+city_0937000,Hartford,Xmax,xmax,,,
+city_0937000,Hartford,Ymin,ymin,,,
+city_0937000,Hartford,Ymax,ymax,,,
+city_0937000,Hartford,ExInfo,ex_info,,,
+city_0937000,Hartford,IN_Address,in_address,,,
+city_0937000,Hartford,IN_Address2,in_address2,,,
+city_0937000,Hartford,IN_Address3,in_address3,,,
+city_0937000,Hartford,IN_Neighborhood,in_neighborhood,,,
+city_0937000,Hartford,IN_City,in_city,,,
+city_0937000,Hartford,IN_Subregion,in_subregion,,,
+city_0937000,Hartford,IN_Region,in_region,,,
+city_0937000,Hartford,IN_Postal,in_postal,,,
+city_0937000,Hartford,IN_PostalExt,in_postal_ext,,,
+city_0937000,Hartford,IN_CountryCode,in_country_code,,,
+city_0937000,Hartford,USER_Record_Number,user_record_number,,,
+city_0937000,Hartford,USER_Record_Type,user_record_type,,,category
+city_0937000,Hartford,USER_Application_Name,user_application_name,,,
+city_0937000,Hartford,USER_Record_Status,user_record_status,,,status
+city_0937000,Hartford,USER_Opened_Date,user_opened_date,,,created_at
+city_0937000,Hartford,USER_Closed_Date,user_closed_date,,,closed_at
+city_0937000,Hartford,USER_Address,user_address,,,
+city_0937000,Hartford,USER_Unit__,user_unit,,,
+city_0937000,Hartford,USER_ParcelID,user_parcel_id,,,
+city_0937000,Hartford,USER_Record_Module,user_record_module,,,
+city_0937000,Hartford,USER_Dept_Division,user_dept_division,,,agency
+city_4105800,Bend,id,id,request_id,request_id,request_id
+city_4105800,Bend,summary,summary,,category,category
+city_4105800,Bend,description,description,description,description,description
+city_4105800,Bend,category,category,category,category,category
+city_4105800,Bend,source,source,channel,channel,channel
+city_4105800,Bend,created_at,created_at,created_at,created_at,created_at
+city_4105800,Bend,acknowledged_at,acknowledged_at,,updated_at,updated_at
+city_4105800,Bend,closed_at,closed_at,closed_at,closed_at,closed_at
+city_4105800,Bend,reopened_at,reopened_at,,reopened_at,reopened_at
+city_4105800,Bend,due_at,due_at,,due_at,due_at
+city_4105800,Bend,sla_expires_at,sla_expires_at,,due_at,due_at
+city_1342425,Johns Creek,ReportID,report_id,,request_id,request_id
+city_1342425,Johns Creek,Status,status,status,status,status
+city_1342425,Johns Creek,OpenDate,open_date,created_at,created_at,created_at
+city_1342425,Johns Creek,ResolvedDate,resolved_date,closed_at,closed_at,closed_at
+city_1342425,Johns Creek,Type,type,,category,category
+city_1342425,Johns Creek,SubType,sub_type,,subcategory,subcategory
+city_1342425,Johns Creek,Department,department,agency,agency,agency
+city_1342425,Johns Creek,AssignedStaff,assigned_staff,,,
+city_1342425,Johns Creek,LocationDesc,location_desc,,,
+city_1342425,Johns Creek,Latitude_Y,latitude_y,,,
+city_1342425,Johns Creek,Longitude_X,longitude_x,,,
+city_5460028,Oak Hill,CreationDate,creation_date,,created_at,created_at
+city_5460028,Oak Hill,EditDate,edit_date,,gis_edit_meta,gis_edit_meta
+city_5460028,Oak Hill,Type_,type,,category,category
+city_5460028,Oak Hill,Status,status,status,status,status
+county_12081,Manatee County,REQUESTID,requestid,,request_id,request_id
+county_12081,Manatee County,PROBLEMCODE,problemcode,,category,category
+county_12081,Manatee County,PRIORITY,priority,priority,priority,priority
+county_12081,Manatee County,DATETIMEINIT,datetimeinit,,created_at,created_at
+county_12081,Manatee County,PROJECTNAME,projectname,,,
+county_12081,Manatee County,SRX,srx,,,
+county_12081,Manatee County,SRY,sry,,,
+county_12081,Manatee County,SHOP,shop,,,
+county_12081,Manatee County,STATUS,status,status,status,status
+county_12081,Manatee County,PROBDISTRICT,probdistrict,,,
+county_12081,Manatee County,INITIATEDBYAPP,initiatedbyapp,,,
+county_12081,Manatee County,FACILITY_ID,facility_id,,,
+county_12081,Manatee County,LEVEL_ID,level_id,,,
+county_12081,Manatee County,CON_STATUS,con_status,,,
+county_12081,Manatee County,CON_LINEITEM,con_lineitem,,,
+county_12081,Manatee County,CON_NOTES,con_notes,,,
+county_12081,Manatee County,ADDRESS,address,address,address,address
+county_12081,Manatee County,NEIGHBORHOOD,neighborhood,,neighborhood,neighborhood
+county_12081,Manatee County,CITY,city,,city,city
+county_12081,Manatee County,COMPLETE_DTG,complete_dtg,,,
+county_12081,Manatee County,GRID,grid,,,
+county_12081,Manatee County,CreationDate,creation_date,,created_at,created_at
+county_12081,Manatee County,Creator,creator,,gis_edit_meta,gis_edit_meta
+county_12081,Manatee County,EditDate,edit_date,,gis_edit_meta,gis_edit_meta
+county_12081,Manatee County,Editor,editor,,gis_edit_meta,gis_edit_meta
+county_06071,San Bernardino County,OBJECTID_1,objectid_1,,,
+county_06071,San Bernardino County,Record_ID,record_id,,request_id,request_id
+county_06071,San Bernardino County,Date,date,,created_at,created_at
+county_06071,San Bernardino County,Employee_Assigned,employee_assigned,,,
+county_06071,San Bernardino County,Employee_Title,employee_title,,,
+county_06071,San Bernardino County,PE,pe,,,
+county_06071,San Bernardino County,PE_Desc,pe_desc,,,category
+county_06071,San Bernardino County,Vector_Property_Name,vector_property_name,,,
+county_06071,San Bernardino County,Address,address,address,address,address
+county_06071,San Bernardino County,City,city,,city,city
+county_06071,San Bernardino County,APN,apn,,parcel_id,parcel_id
+county_06071,San Bernardino County,Complaint_Notes,complaint_notes,,,
+county_06071,San Bernardino County,Latitude,latitude,latitude,latitude,latitude
+county_06071,San Bernardino County,Longitude,longitude,longitude,longitude,longitude
+county_06071,San Bernardino County,Complaint_Min_1819,complaint_min_1819,,,
+county_06071,San Bernardino County,Record_ID_1,record_id_1,,,
+county_06071,San Bernardino County,Description,description,description,description,description
+county_06071,San Bernardino County,Secondary_Type,secondary_type,,,
+county_06071,San Bernardino County,Complaint_Description,complaint_description,,,
+county_06039,Madera County,Request,request,,,
+county_06039,Madera County,Long,long,longitude,longitude,longitude
+county_06039,Madera County,Lat,lat,latitude,latitude,latitude
+county_06039,Madera County,Topic,topic,,category,category
+county_06039,Madera County,Status,status,status,status,status
+county_06039,Madera County,Entered_da,entered_da,,,created_at
+county_06039,Madera County,Expected_c,expected,,,
+county_06039,Madera County,Assigned_t,assigned_t,,,
+county_06039,Madera County,Descriptio,descriptio,,,
+county_06039,Madera County,Location,location,,address,address
+county_06039,Madera County,S_DISTRICT,s_district,,,
+restricted_A,restricted,Match_addr,match_addr,,address,address
+restricted_A,restricted,(withheld),(withheld),,,
+restricted_A,restricted,Created_On,created_on,,created_at,created_at
+restricted_A,restricted,(withheld),(withheld),,,
+restricted_A,restricted,(withheld),(withheld),,,
+restricted_A,restricted,(withheld),(withheld),,,
+restricted_A,restricted,Zip_Code,zip_code,zip_code,zip_code,zip_code
+restricted_D,restricted,Id,id,request_id,request_id,request_id
+restricted_D,restricted,Summary,summary,,category,category
+restricted_D,restricted,Rating,rating,,comments_count,comments_count
+restricted_D,restricted,Address,address,address,address,address
+restricted_D,restricted,Description,description,description,description,description
+restricted_D,restricted,Agency_Name,agency_name,,agency,agency
+restricted_D,restricted,Request_type,request_type,category,category,category
+restricted_D,restricted,Lat,lat,latitude,latitude,latitude
+restricted_D,restricted,Lng,lng,longitude,longitude,longitude
+restricted_D,restricted,Created_at_local,created_at_local,,created_at,created_at
+restricted_D,restricted,Acknowledged_at_local,acknowledged_at_local,,updated_at,updated_at
+restricted_D,restricted,Closed_at_local,closed_at_local,,closed_at,closed_at
+restricted_D,restricted,(withheld),(withheld),,,
+restricted_D,restricted,(withheld),(withheld),,,
+restricted_D,restricted,Assignee_name,assignee_name,,agency,agency
+restricted_D,restricted,Category,category,category,category,category
+restricted_D,restricted,(withheld),(withheld),,,
+restricted_D,restricted,Report_Source,report_source,,channel,channel
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,id,id,request_id,request_id,request_id
+restricted_G,restricted,status,status,status,status,status
+restricted_G,restricted,summary,summary,,category,category
+restricted_G,restricted,description,description,description,description,description
+restricted_G,restricted,rating,rating,,comments_count,comments_count
+restricted_G,restricted,lat,lat,latitude,latitude,latitude
+restricted_G,restricted,lng,lng,longitude,longitude,longitude
+restricted_G,restricted,address,address,address,address,address
+restricted_G,restricted,source,source,channel,channel,channel
+restricted_G,restricted,created_at,created_at,created_at,created_at,created_at
+restricted_G,restricted,acknowledged_at,acknowledged_at,,updated_at,updated_at
+restricted_G,restricted,closed_at,closed_at,closed_at,closed_at,closed_at
+restricted_G,restricted,reopened_at,reopened_at,,reopened_at,reopened_at
+restricted_G,restricted,updated_at,updated_at,updated_at,updated_at,updated_at
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,comments_count,comments_count,,comments_count,comments_count
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,url,url,,request_url,request_url
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,html_url,html_url,,request_url,request_url
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,sla_expires_at,sla_expires_at,,due_at,due_at
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,active_service_request_id,active_service_request_id,,request_id,request_id
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,ZIPCODE,zipcode,zip_code,zip_code,zip_code
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,created_user,created_user,,gis_edit_meta,gis_edit_meta
+restricted_G,restricted,created_date,created_date,created_at,created_at,created_at
+restricted_G,restricted,last_edited_user,last_edited_user,,gis_edit_meta,gis_edit_meta
+restricted_G,restricted,last_edited_date,last_edited_date,,gis_edit_meta,gis_edit_meta
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,(withheld),(withheld),,,
+restricted_G,restricted,CreationDate,creation_date,,created_at,created_at
+restricted_G,restricted,Creator,creator,,gis_edit_meta,gis_edit_meta
+restricted_G,restricted,EditDate,edit_date,,gis_edit_meta,gis_edit_meta
+restricted_G,restricted,Editor,editor,,gis_edit_meta,gis_edit_meta
+restricted_H,restricted,REQUESTID,requestid,,request_id,request_id
+restricted_H,restricted,ProblemCode,problem_code,,category,category
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,Description,description,description,description,description
+restricted_H,restricted,Priority,priority,priority,priority,priority
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,WorkOrderId,work_order_id,,request_id,request_id
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,DateTimeClosed,date_time_closed,,closed_at,closed_at
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,Status,status,status,status,status
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,Details,details,,subcategory,subcategory
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,StreetName,street_name,,street,street
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,Resolution,resolution,,status_notes,status_notes
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,Comments,comments,,description,description
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_H,restricted,(withheld),(withheld),,,
+restricted_B,restricted,ID,id,request_id,request_id,request_id
+restricted_B,restricted,Location,location,,address,address
+restricted_B,restricted,Description,description,description,description,description
+restricted_B,restricted,House_Number,house_number,,street,street
+restricted_B,restricted,(withheld),(withheld),,,
+restricted_B,restricted,Latitude,latitude,latitude,latitude,latitude
+restricted_B,restricted,Longitude,longitude,longitude,longitude,longitude
+restricted_B,restricted,(withheld),(withheld),,,
+restricted_B,restricted,CreationDate,creation_date,,created_at,created_at
+restricted_B,restricted,Creator,creator,,gis_edit_meta,gis_edit_meta
+restricted_B,restricted,EditDate,edit_date,,gis_edit_meta,gis_edit_meta
+restricted_B,restricted,Editor,editor,,gis_edit_meta,gis_edit_meta
+restricted_I,restricted,REQUESTID,requestid,,request_id,request_id
+restricted_I,restricted,ProblemCode,problem_code,,category,category
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,Description,description,description,description,description
+restricted_I,restricted,Priority,priority,priority,priority,priority
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,WorkOrderId,work_order_id,,request_id,request_id
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,DateTimeClosed,date_time_closed,,closed_at,closed_at
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,Status,status,status,status,status
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,Details,details,,subcategory,subcategory
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,StreetName,street_name,,street,street
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,Resolution,resolution,,status_notes,status_notes
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,Comments,comments,,description,description
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_I,restricted,(withheld),(withheld),,,
+restricted_C,restricted,Request_Number,request_number,,request_id,request_id
+restricted_C,restricted,Status,status,status,status,status
+restricted_C,restricted,Request_Type,request_type,category,category,category
+restricted_C,restricted,Category,category,category,category,category
+restricted_C,restricted,(withheld),(withheld),,,
+restricted_C,restricted,Create_Date,create_date,,created_at,created_at
+restricted_C,restricted,Resolved_Date,resolved_date,closed_at,closed_at,closed_at
+restricted_C,restricted,Last_Updated_Date,last_updated_date,,updated_at,updated_at
+restricted_C,restricted,Priority,priority,priority,priority,priority
+restricted_C,restricted,(withheld),(withheld),,,
+restricted_C,restricted,Description,description,description,description,description
+restricted_C,restricted,Address,address,address,address,address
+restricted_C,restricted,City,city,,city,city
+restricted_C,restricted,(withheld),(withheld),,,
+restricted_C,restricted,ZipCode,zip_code,zip_code,zip_code,zip_code
+restricted_C,restricted,District,district,,ward_district,ward_district
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,Id,id,request_id,request_id,request_id
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,Status,status,status,status,status
+restricted_F,restricted,Summary,summary,,category,category
+restricted_F,restricted,Rating,rating,,comments_count,comments_count
+restricted_F,restricted,Address,address,address,address,address
+restricted_F,restricted,Description,description,description,description,description
+restricted_F,restricted,Agency_Name,agency_name,,agency,agency
+restricted_F,restricted,Agency_ID,agency_id,,agency,agency
+restricted_F,restricted,Request_type,request_type,category,category,category
+restricted_F,restricted,URL,url,,request_url,request_url
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,Lat,lat,latitude,latitude,latitude
+restricted_F,restricted,Lng,lng,longitude,longitude,longitude
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,Acknowledged_at_local,acknowledged_at_local,,updated_at,updated_at
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,Closed_at_local,closed_at_local,,closed_at,closed_at
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,Assignee_name,assignee_name,,agency,agency
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,Category,category,category,category,category
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_F,restricted,Report_Source,report_source,,channel,channel
+restricted_F,restricted,(withheld),(withheld),,,
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,Id,id,request_id,request_id,request_id
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,Status,status,status,status,status
+restricted_E,restricted,Summary,summary,,category,category
+restricted_E,restricted,Rating,rating,,comments_count,comments_count
+restricted_E,restricted,Address,address,address,address,address
+restricted_E,restricted,Description,description,description,description,description
+restricted_E,restricted,Agency_Name,agency_name,,agency,agency
+restricted_E,restricted,Agency_ID,agency_id,,agency,agency
+restricted_E,restricted,Request_type,request_type,category,category,category
+restricted_E,restricted,URL,url,,request_url,request_url
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,Lat,lat,latitude,latitude,latitude
+restricted_E,restricted,Lng,lng,longitude,longitude,longitude
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,Created_at_local,created_at_local,,created_at,created_at
+restricted_E,restricted,Acknowledged_at_local,acknowledged_at_local,,updated_at,updated_at
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,Closed_at_local,closed_at_local,,closed_at,closed_at
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,Assignee_name,assignee_name,,agency,agency
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,Category,category,category,category,category
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,(withheld),(withheld),,,
+restricted_E,restricted,Report_Source,report_source,,channel,channel
+restricted_E,restricted,(withheld),(withheld),,,

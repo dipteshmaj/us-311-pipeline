@@ -1,0 +1,170 @@
+source_id,jurisdiction,state,jurisdiction_type,place_geoid,county_fips,dataset_scope,access_method,extracted,redistribution_status,license_group,dataset_url
+city_0107000,Birmingham,AL,City,0107000,,comprehensive_active,ckan,1,served,explicit_open,https://data.birminghamal.gov/dataset/311-cases-yearly
+city_0151000,Montgomery,AL,City,0151000,,comprehensive_active,arcgis,1,served,no_license_stated,https://gis.montgomeryal.gov/server/rest/services/HostedDatasets/Received_311_Service_Request/MapServer/0
+city_0427400,Gilbert,AZ,City,0427400,,comprehensive_archived,arcgis,1,served,no_license_stated,https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/Gilbert_311/FeatureServer/0
+city_0427820,Glendale,AZ,City,0427820,,comprehensive_active,arcgis,1,served,no_license_stated,https://services1.arcgis.com/9fVTQQSiODPjLUTa/arcgis/rest/services/GlendaleOne_External_Requests/FeatureServer/0
+city_0446000,Mesa,AZ,City,0446000,,partial_subset,socrata,1,served,explicit_open,https://data.mesaaz.gov/Solid-Waste/Solid-Waste-Service-Requests-PUBLIC-/2apm-bzfx
+city_0455000,Phoenix,AZ,City,0455000,,partial_subset,arcgis,1,served,explicit_open,https://maps.phoenix.gov/pub/rest/services/Public/NSD_Property_Maintenance/MapServer/0
+city_0473000,Tempe,AZ,City,0473000,,partial_subset,arcgis,1,served,explicit_open,https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/survey123_61c1f0f749d54ed1ab834d310e81d5c8/FeatureServer
+city_0603526,Bakersfield,CA,City,0603526,,comprehensive_archived,arcgis,1,served,california_open_data_law,https://services3.arcgis.com/OKildAHLkXjQX8Ca/arcgis/rest/services/Service_Requests/FeatureServer/0
+city_0606000,Berkeley,CA,City,0606000,,comprehensive_active,socrata,1,served,california_open_data_law,https://data.cityofberkeley.info/resource/p88g-6gs2.json
+city_0622678,Encinitas,CA,City,0622678,,comprehensive_active,socrata,1,served,explicit_open,https://datainsights.encinitasca.gov/resource/62v4-sf7z.json
+city_0633434,Hesperia,CA,City,0633434,,partial_subset,arcgis,1,served,no_license_stated,https://gis.hesperiaca.gov/server/rest/services/Hosted/StormRelatedServiceRequestsDecember2026/FeatureServer/0
+city_0643000,Long Beach,CA,City,0643000,,comprehensive_active,ods,1,served,california_open_data_law,https://data.longbeach.gov/explore/assets/service-requests/
+city_0644000,Los Angeles,CA,City,0644000,,comprehensive_active,socrata,1,served,explicit_open,https://data.lacity.org/resource/2cy6-i7zn.json
+city_0644574,Lynwood,CA,City,0644574,,partial_subset,arcgis,1,served,no_license_stated,https://www.arcgis.com/home/item.html?id=402a9f32dc7c4c4788284f5f88fa138a
+city_0653000,Oakland,CA,City,0653000,,comprehensive_active,socrata,1,served,explicit_open,https://data.oaklandca.gov/d/quth-gb8e
+city_0654652,Oxnard,CA,City,0654652,,comprehensive_active,arcgis,1,served,california_open_data_law,https://services3.arcgis.com/PWexKTkN39Lf339y/arcgis/rest/services/Requests/FeatureServer
+city_0656000,Pasadena,CA,City,0656000,,comprehensive_archived,arcgis,1,served,california_open_data_law,https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/CSC_Requests_(for_Open_Data)/FeatureServer/0
+city_0660620,Richmond,CA,City,0660620,,comprehensive_archived,socrata,1,served,california_open_data_law,https://www.transparentrichmond.org/dataset/CRM-Trak/ynr8-5izn
+city_0662000,Riverside,CA,City,0662000,,comprehensive_archived,arcgis,1,served,california_open_data_law,https://services.arcgis.com/Fu2oOWg1Aw7azh41/arcgis/rest/services/AGOLTop10_June2016/FeatureServer/0
+city_0664000,Sacramento,CA,City,0664000,,comprehensive_active,arcgis,1,served,permissive_terms,https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/SalesForce311_View/FeatureServer/0
+city_0666000,San Diego,CA,City,0666000,,comprehensive_active,csv,1,served,explicit_open,https://data.sandiego.gov/datasets/get-it-done-reports/
+city_0667000,San Francisco,CA,City,0667000,,comprehensive_active,socrata,1,served,explicit_open,https://data.sf.gov/resource/vw6y-z8j6.json
+city_0668000,San Jose,CA,City,0668000,,comprehensive_active,ckan,1,served,explicit_open,https://data.sanjoseca.gov/dataset/311-service-request-data
+city_0668364,San Rafael,CA,City,0668364,,comprehensive_active,arcgis,1,served,california_open_data_law,https://services5.arcgis.com/sruoiBDPu8SihcGN/arcgis/rest/services/seeclickfix_production_public_gdb/FeatureServer
+city_0673262,South San Francisco,CA,City,0673262,,partial_subset,arcgis,1,served,california_open_data_law,https://data-southcity.opendata.arcgis.com/
+city_0675000,Stockton,CA,City,0675000,,partial_subset,socrata,1,served,california_open_data_law,https://data.stocktonca.gov/Thriving-and-Healthy-Neighborhoods/Public-Works-Service-Requests/9mya-qyzf
+city_0807850,Boulder,CO,City,0807850,,comprehensive_archived,arcgis,1,served,explicit_open,https://services.arcgis.com/ePKBjXrBZ2vEEgWd/arcgis/rest/services/Inquire_Boulder_Customer_Service_Portal_Requests_by_Topic/FeatureServer/0
+city_0820000,Denver,CO,City,0820000,,comprehensive_active,arcgis,1,served,permissive_terms,https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_service_requests_311/FeatureServer/53
+city_0827425,Fort Collins,CO,City,0827425,,comprehensive_archived,socrata,0,not_extracted,open_not_extracted,https://opendata.fcgov.com/d/ckbp-tcy4
+city_0831660,Grand Junction,CO,City,0831660,,partial_subset,arcgis,1,served,no_license_stated,https://external-gis.gjcity.org/arcgis/rest/services/RAC/ReportAConcern_Reporter_Display/MapServer/0
+city_0937000,Hartford,CT,City,0937000,,comprehensive_active,arcgis,1,served,explicit_open,https://www.arcgis.com/home/item.html?id=2185af186dda46caa1e59323407d1daf
+city_1150000,Washington,DC,City,1150000,,comprehensive_active,arcgis,1,served,explicit_open,https://opendata.dc.gov/datasets/DCGIS::all-311-city-service-requests-last-30-days/about
+city_1225175,Gainesville,FL,City,1225175,,comprehensive_archived,socrata,1,served,explicit_open,https://data.cityofgainesville.org/resource/78uv-94ar.json
+city_1230000,Hialeah,FL,City,1230000,,partial_subset,arcgis,1,served,permissive_terms,https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2026/FeatureServer/0
+city_1238250,Lakeland,FL,City,1238250,,partial_subset,arcgis,1,served,no_license_stated,https://services1.arcgis.com/mcbQY5xNGGGM1vBX/arcgis/rest/services/IMS_Enforcement_Cases/FeatureServer/0
+city_1245000,Miami,FL,City,1245000,,comprehensive_archived,arcgis,1,served_standalone,share_alike_CC BY-SA 4.0,https://www.arcgis.com/sharing/rest/content/items/7cc10915ede14bb58be312413842a4ce?f=json
+city_1301052,Albany,GA,City,1301052,,comprehensive_active,arcgis,1,served,no_license_stated,https://services6.arcgis.com/VKHi8CC6pMIyYUIs/arcgis/rest/services/311_Service_Requests/FeatureServer
+city_1342425,Johns Creek,GA,City,1342425,,comprehensive_archived,arcgis,1,served,explicit_open,https://www.arcgis.com/home/item.html?id=7d092880120f473c808d8e00d912725d
+city_1571550,Honolulu (City & County),HI,City-County,1571550,,comprehensive_active,socrata,1,served,permissive_terms,https://data.honolulu.gov/resource/jdy7-ftwe.json
+city_1703012,Aurora,IL,City,1703012,,comprehensive_active,arcgis,1,served,explicit_open,https://services1.arcgis.com/79UxTxnBeBW8JHY4/arcgis/rest/services/OneView_ServiceRequests_Points_Mapped_view/FeatureServer/0
+city_1714000,Chicago,IL,City,1714000,,comprehensive_active,socrata,1,served,permissive_terms,https://data.cityofchicago.org/resource/v6vf-nfxy.json
+city_1723074,Elgin,IL,City,1723074,,comprehensive_active,arcgis,1,served,no_license_stated,https://services5.arcgis.com/tsDpkyNqjjzAB8LP/arcgis/rest/services/Requests_311_View_Layer/FeatureServer
+city_1751622,Naperville,IL,City,1751622,,comprehensive_active,arcgis,1,served,explicit_open,https://services1.arcgis.com/rXJ6QApc2sOtl1Pd/arcgis/rest/services/Service_Request/FeatureServer/0
+city_1805860,Bloomington,IN,City,1805860,,comprehensive_active,socrata,1,served,explicit_open,https://data.bloomington.in.gov/resource/aw6y-t4ix.json
+city_1836003,Indianapolis (balance),IN,City,1836003,,comprehensive_active,arcgis,1,served,permissive_terms,https://gis.indy.gov/server/rest/services/OpenData/ODP_RIMACServiceRequests/FeatureServer/0
+city_1871000,South Bend,IN,City,1871000,,comprehensive_archived,arcgis,1,served,no_license_stated,https://services1.arcgis.com/0n2NelSAfR7gTkr1/arcgis/rest/services/311_Contact_Management_Cases/FeatureServer
+city_1916860,Council Bluffs,IA,City,1916860,,comprehensive_active,arcgis,1,served,permissive_terms,https://mayors-311-cbpw.hub.arcgis.com/
+city_2146027,Lexington-Fayette,KY,City,2146027,,comprehensive_active,arcgis,1,served,permissive_terms,https://services1.arcgis.com/Mg7DLdfYcSWIaDnu/arcgis/rest/services/CitizenRequests_public/FeatureServer/0
+city_2148006,Louisville/Jefferson County (balance),KY,City,2148006,,comprehensive_active,arcgis,1,served,explicit_open,https://data.louisvilleky.gov/datasets/LOJIC::louisville-metro-ky-metro-311-service-requests-2026/explore
+city_2205000,Baton Rouge / East Baton Rouge Parish,LA,City-Parish,2205000,,comprehensive_active,socrata,1,served,explicit_open,https://data.brla.gov/resource/7ixm-mnvx.json
+city_2240735,Lafayette,LA,City,2240735,,comprehensive_archived,arcgis,1,served,no_license_stated,https://www.arcgis.com/home/item.html?id=8421676336934b949f3f983d416d3453
+city_2255000,New Orleans,LA,City,2255000,,comprehensive_active,socrata,1,served,explicit_open,https://data.nola.gov/City-Administration/311-OPCD-Calls-2012-Present-/2jgv-pqrq
+city_2404000,Baltimore,MD,City,2404000,,comprehensive_active,arcgis,1,served,explicit_open,https://data.baltimorecity.gov/datasets/311-customer-service-requests-2026/about
+city_2507000,Boston,MA,City,2507000,,comprehensive_active,ckan,1,served,explicit_open,https://data.boston.gov/dataset/311-service-requests
+city_2509210,Brookline,MA,Town,2509210,,comprehensive_active,open311,1,served,no_license_stated,http://spot.brooklinema.gov/open311/v2/requests.json
+city_2511000,Cambridge,MA,City,2511000,,comprehensive_active,socrata,1,served,explicit_open,https://data.cambridgema.gov/resource/2z9k-mv9g.json
+city_2562535,Somerville,MA,City,2562535,,comprehensive_active,socrata,1,served_standalone,share_alike_ODbL 1.0,https://data.somervillema.gov/resource/4pyi-uqq6.json
+city_2582000,Worcester,MA,City,2582000,,comprehensive_active,arcgis,1,served,explicit_open,https://www.arcgis.com/home/item.html?id=c2eaace475d943c4aa6069c2a9bdf9f3
+city_2603000,Ann Arbor,MI,City,2603000,,partial_subset,arcgis,1,served,no_license_stated,https://data.a2gov.org/city-of-ann-arbor/pothole-dispatch-performance
+city_2622000,Detroit,MI,City,2622000,,comprehensive_active,arcgis,1,served,permissive_terms,https://data.detroitmi.gov/datasets/9f6987d3fd1b4b7a9d1689ab86ef29e8_0/about
+city_2707966,Brooklyn Park,MN,City,2707966,,partial_subset,arcgis,1,served,no_license_stated,https://experience.arcgis.com/experience/eca250e0758f4623a9c2171460d5b380/
+city_2743000,Minneapolis,MN,City,2743000,,comprehensive_active,arcgis,1,served,explicit_open,https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Public_311_2026/FeatureServer/0
+city_2758000,St. Paul,MN,City,2758000,,comprehensive_archived,arcgis,0,not_extracted,open_not_extracted,https://information.stpaul.gov/datasets/stpaul::resident-service-requests/about
+city_2906652,Blue Springs,MO,City,2906652,,partial_subset,arcgis,1,served,no_license_stated,https://services6.arcgis.com/gZ3VxPnluEA1r99L/arcgis/rest/services/Requests_public_d5bf2ceb039b4f8c95b74ca1844ca1c8/FeatureServer/0
+city_2938000,Kansas City,MO,City,2938000,,comprehensive_active,socrata,1,served,explicit_open,https://data.kcmo.org/311/311-Call-Center-Reported-Issues/d4px-6rwg
+city_2965000,St. Louis,MO,City,2965000,,comprehensive_active,csv_zip,1,served,no_license_stated,https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=5
+city_3137000,Omaha,NE,City,3137000,,comprehensive_active,arcgis,1,served,no_license_stated,https://services1.arcgis.com/tIBLyYZX96jUntYm/arcgis/rest/services/Omahahotline_2.0_PROD_read_only_view/FeatureServer/0
+city_3240000,Las Vegas,NV,City,3240000,,comprehensive_active,arcgis,1,served,permissive_terms,https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/City_of_Las_Vegas_Service_Requests_Open_Data/FeatureServer/0
+city_3436000,Jersey City,NJ,City,3436000,,comprehensive_archived,csv,1,served,explicit_open,https://data.jerseycitynj.gov/api/explore/v2.1/catalog/datasets/see-click-fix-data/attachments/seeclickfixdata_csv
+city_3570500,Santa Fe,NM,City,3570500,,partial_subset,arcgis,1,served,no_license_stated,https://thecitydifferent.maps.arcgis.com/apps/dashboards/41650fab1f2e4c5c984fc75cac8906a2
+city_3611000,Buffalo,NY,City,3611000,,comprehensive_active,socrata,1,served,explicit_open,https://data.buffalony.gov/Quality-of-Life/311-Service-Requests-May-2024-Present-/3tj7-3tdz
+city_3651000,New York,NY,City,3651000,,comprehensive_active,socrata,1,served,permissive_terms,https://data.cityofnewyork.us/resource/erm2-nwe9.json
+city_3663000,Rochester,NY,City,3663000,,comprehensive_active,arcgis,1,served,permissive_terms,https://services2.arcgis.com/yoz1ZtATTCokO9nU/arcgis/rest/services/311_Case_Data/FeatureServer
+city_3710740,Cary,NC,City,3710740,,comprehensive_active,arcgis,1,served_standalone,share_alike_ODbL 1.0,https://www.arcgis.com/home/item.html?id=5168271e7d3a4b4f8154cdde3eb1da2e
+city_3712000,Charlotte,NC,City,3712000,,comprehensive_active,arcgis,1,served,explicit_open,https://gis.charlottenc.gov/arcgis/rest/services/ODP/ServiceRequests311/MapServer/0
+city_3719000,Durham,NC,City,3719000,,partial_subset,xlsx,0,not_extracted,open_not_extracted,https://www.arcgis.com/sharing/rest/content/items/122ddcc6b49a4c7c9d0823fd4d31a8f4/data
+city_3755000,Raleigh,NC,City,3755000,,comprehensive_active,arcgis,1,served,permissive_terms,https://data.raleighnc.gov/datasets/ask-raleigh-requests/explore
+city_3901000,Akron,OH,City,3901000,,partial_subset,arcgis,1,served,no_license_stated,https://services1.arcgis.com/8roChjXOF0iBhNoB/arcgis/rest/services/CityworksGrassParcelsSRs/FeatureServer/0
+city_3915000,Cincinnati,OH,City,3915000,,comprehensive_active,socrata,1,served,explicit_open,https://data.cincinnati-oh.gov/efficient-service-delivery/Cincinnati-311-Non-Emergency-Service-Requests/gcej-gmiw
+city_3916000,Cleveland,OH,City,3916000,,comprehensive_active,arcgis,1,served_standalone,share_alike_ODbL 1.0,https://services3.arcgis.com/dty2kHktVXHrqO8i/arcgis/rest/services/Data_311/FeatureServer
+city_3918000,Columbus,OH,City,3918000,,comprehensive_active,arcgis,1,served,portal_default_license,https://maps2.columbus.gov/arcgis/rest/services/Applications/ServiceRequests/MapServer/0
+city_3977000,Toledo,OH,City,3977000,,comprehensive_active,arcgis,1,served,no_license_stated,https://gis.toledo.oh.gov/arcgis/rest/services/Public/CityWorks_ServiceRequest_2022/MapServer/0
+city_4075000,Tulsa,OK,City,4075000,,comprehensive_active,arcgis,1,served,permissive_terms,https://utility.arcgis.com/usrsvcs/servers/b89eb865b02c4b55a1ce64b80dc99bff/rest/services/CustomerCare/Verint_Cases/MapServer/0
+city_4105800,Bend,OR,City,4105800,,comprehensive_active,arcgis,1,served,no_license_stated,https://www.arcgis.com/home/item.html?id=8d5c74c958a8481cbf146ec0de957d6a
+city_4159000,Portland,OR,City,4159000,,partial_subset,arcgis,1,served,explicit_open,https://www.portlandmaps.com/od/rest/services/COP_OpenData_Miscellaneous/MapServer/1396
+city_4173650,Tigard,OR,City,4173650,,partial_subset,arcgis,1,served,no_license_stated,https://dev.tigardmaps.com/arcgis/rest/services/Framework/tig_311_traffic_safety_concerns/MapServer/0
+city_4202000,Allentown,PA,City,4202000,,comprehensive_active,arcgis,1,served,no_license_stated,https://services1.arcgis.com/WUqVDRuvIiIiH2Pl/arcgis/rest/services/311_Submission_Dashboard_View/FeatureServer
+city_4260000,Philadelphia,PA,City,4260000,,comprehensive_active,carto,1,served,permissive_terms,https://opendataphilly.org/datasets/311-service-and-information-requests/
+city_4261000,Pittsburgh,PA,City,4261000,,comprehensive_active,ckan,1,served,explicit_open,https://data.wprdc.org/en/dataset/pittsburgh-311-data
+city_4269000,Scranton,PA,City,4269000,,comprehensive_active,arcgis,1,served,portal_default_license,https://services7.arcgis.com/c8axx5qqzVWAC8iN/arcgis/rest/services/311_Requests_public/FeatureServer
+city_4714000,Chattanooga,TN,City,4714000,,comprehensive_active,csv,1,served,permissive_terms,https://data.chattanooga.gov/datasets/311-service-requests
+city_4752006,Nashville-Davidson (balance),TN,City,4752006,,comprehensive_active,arcgis,1,served,permissive_terms,https://data.nashville.gov/datasets/Nashville::hubnashville-311-service-requests-current-year/about
+city_4804000,Arlington,TX,City,4804000,,partial_subset,arcgis,1,served,portal_default_license,https://opendata.arlingtontx.gov/datasets/health-requests-for-service
+city_4805000,Austin,TX,City,4805000,,comprehensive_active,socrata,1,served,explicit_open,https://data.austintexas.gov/resource/xwdj-i9he.json
+city_4819000,Dallas,TX,City,4819000,,comprehensive_active,socrata,1,served,explicit_open,https://www.dallasopendata.com/resource/d7e7-envw.json
+city_4824000,El Paso,TX,City,4824000,,comprehensive_active,arcgis,0,not_extracted,open_not_extracted,https://gis.elpasotexas.gov/accela/rest/services/311/Requests/FeatureServer/0
+city_4835000,Houston,TX,City,4835000,,comprehensive_active,arcgis,1,served,explicit_open,https://mycity2.houstontx.gov/gisweb01/rest/services/311/HOUSTON311_RECENT_SR_SNOW/FeatureServer/0
+city_4841464,Laredo,TX,City,4841464,,comprehensive_archived,ckan,1,served,explicit_open,https://data.openlaredo.com/dataset/311-service-requests
+city_4865000,San Antonio,TX,City,4865000,,comprehensive_active,arcgis,1,served,permissive_terms,https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/311_All_Service_Calls/FeatureServer/0
+city_4870808,Sugar Land,TX,City,4870808,,partial_subset,csv,1,served,no_license_stated,https://data.sugarlandtx.gov/dataset/311-service-requests
+city_4967000,Salt Lake City,UT,City,4967000,,partial_subset,arcgis,1,served,no_license_stated,https://services.arcgis.com/mMBpeYj0vPFotzbe/arcgis/rest/services/Requests_ENG_Curb_and_Gutter/FeatureServer/0
+city_4982950,West Jordan,UT,City,4982950,,comprehensive_archived,arcgis,1,served,no_license_stated,https://services1.arcgis.com/yznraL2FyB2Sm732/ArcGIS/rest/services/Citizen_Service_Requests__APP/FeatureServer/0
+city_5101000,Alexandria,VA,City,5101000,,partial_subset,arcgis,1,served,no_license_stated,https://services2.arcgis.com/ChYV69FhfjwkvRmy/arcgis/rest/services/311_NoAirNoHeat_Residential/FeatureServer
+city_5116000,Chesapeake,VA,City,5116000,,partial_subset,arcgis,1,served,no_license_stated,https://services1.arcgis.com/OAphVRUvJVpBRovs/arcgis/rest/services/Week_43_SR_Geocoded/FeatureServer/677
+city_5157000,Norfolk,VA,City,5157000,,comprehensive_active,socrata,1,served,explicit_open,https://data.norfolk.gov/Government/MyNorfolk/nbyu-xjez
+city_5167000,Richmond,VA,City,5167000,,partial_subset,arcgis,1,served,no_license_stated,https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/311_Standing_Water_by_Census_Tract_WFL1/FeatureServer/0
+city_5303180,Auburn,WA,City,5303180,,comprehensive_active,arcgis,1,served,explicit_open,https://data.auburnwa.gov/
+city_5363000,Seattle,WA,City,5363000,,comprehensive_active,socrata,1,served,explicit_open,https://cos-data.seattle.gov/resource/5ngg-rpne.json
+city_5460028,Oak Hill,WV,City,5460028,,comprehensive_archived,arcgis,1,served,no_license_stated,https://www.arcgis.com/home/item.html?id=19271f30e60c41a7933c852716d710b9
+city_5553000,Milwaukee,WI,City,5553000,,comprehensive_active,ckan,1,served,explicit_open,https://data.milwaukee.gov/dataset/callcenterdatacurrent
+county_06037,Los Angeles County,CA,County,,06037,partial_subset,arcgis,1,served,county_not_grouped,https://data.lacounty.gov/
+county_06039,Madera County,CA,County,,06039,partial_subset,arcgis,1,served,county_not_grouped,https://www.arcgis.com/home/item.html?id=d9d5a5aa336c45acb952796c1f989740
+county_06071,San Bernardino County,CA,County,,06071,partial_subset,arcgis,1,served,county_not_grouped,https://www.arcgis.com/home/item.html?id=2e7f28b8dcb440f7af374551293400d9
+county_12081,Manatee County,FL,County,,12081,partial_subset,arcgis,1,served,county_not_grouped,https://www.arcgis.com/home/item.html?id=62661f63a4bb4d34852f7419b6bf5e47
+county_12086,Miami-Dade County,FL,County,,12086,comprehensive_active,arcgis,1,served,county_not_grouped,https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2023/FeatureServer
+county_24005,Baltimore County,MD,County,,24005,partial_subset,arcgis,1,served,county_not_grouped,https://gis-resource-center-bc-gis.hub.arcgis.com/
+county_24031,Montgomery County,MD,County,,24031,comprehensive_active,socrata,1,served,county_not_grouped,https://data.montgomerycountymd.gov/resource/5diu-yj9e.json
+county_24033,Prince George's County,MD,County,,24033,comprehensive_active,socrata,1,served,county_not_grouped,https://data.princegeorgescountymd.gov/resource/8nyi-qgn7.json
+county_51013,Arlington County,VA,County,,51013,comprehensive_active,pipe_gz,1,served,county_not_grouped,https://data.arlingtonva.us/dataset/100
+restricted_01,,,,,,,,,blocked,,
+restricted_02,,,,,,,,,blocked,,
+restricted_03,,,,,,,,,blocked,,
+restricted_04,,,,,,,,,blocked,,
+restricted_05,,,,,,,,,blocked,,
+restricted_06,,,,,,,,,blocked,,
+restricted_07,,,,,,,,,blocked,,
+restricted_08,,,,,,,,,blocked,,
+restricted_09,,,,,,,,,blocked,,
+restricted_10,,,,,,,,,blocked,,
+restricted_11,,,,,,,,,blocked,,
+restricted_12,,,,,,,,,blocked,,
+restricted_13,,,,,,,,,blocked,,
+restricted_14,,,,,,,,,blocked,,
+restricted_15,,,,,,,,,blocked,,
+restricted_16,,,,,,,,,blocked,,
+restricted_17,,,,,,,,,blocked,,
+restricted_18,,,,,,,,,blocked,,
+restricted_19,,,,,,,,,blocked,,
+restricted_20,,,,,,,,,blocked,,
+restricted_21,,,,,,,,,blocked,,
+restricted_22,,,,,,,,,blocked,,
+restricted_23,,,,,,,,,blocked,,
+restricted_24,,,,,,,,,blocked,,
+restricted_25,,,,,,,,,blocked,,
+restricted_26,,,,,,,,,blocked,,
+restricted_27,,,,,,,,,blocked,,
+restricted_28,,,,,,,,,blocked,,
+restricted_29,,,,,,,,,blocked,,
+restricted_30,,,,,,,,,blocked,,
+restricted_31,,,,,,,,,blocked,,
+restricted_32,,,,,,,,,blocked,,
+restricted_33,,,,,,,,,blocked,,
+restricted_34,,,,,,,,,blocked,,
+restricted_35,,,,,,,,,blocked,,
+restricted_36,,,,,,,,,blocked,,
+restricted_37,,,,,,,,,blocked,,
+restricted_38,,,,,,,,,blocked,,
+restricted_39,,,,,,,,,blocked,,
+restricted_40,,,,,,,,,blocked,,
+restricted_41,,,,,,,,,blocked,,
+restricted_42,,,,,,,,,blocked,,
+restricted_43,,,,,,,,,blocked,,
+restricted_44,,,,,,,,,blocked,,
+restricted_45,,,,,,,,,blocked,,
+restricted_46,,,,,,,,,blocked,,
+restricted_47,,,,,,,,,blocked,,
+restricted_48,,,,,,,,,blocked,,
+restricted_49,,,,,,,,,blocked,,
+restricted_50,,,,,,,,,blocked,,

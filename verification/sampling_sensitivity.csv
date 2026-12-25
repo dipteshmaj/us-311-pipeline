@@ -1,0 +1,14 @@
+city,platform,rows_2025,metric,full_year_pct,newest_or_lowest_id_200k_pct,monthly_quota_pct
+New York,socrata,3655760,Illegal Parking share,15.79,14.22,16.23
+New York,socrata,3655760,HEAT/HOT WATER share,8.64,19.15,7.82
+New York,socrata,3655760,ONLINE channel share,42.8,48.79,42.15
+New York,socrata,3655760,closed share,98.59,98.47,98.63
+Chicago,socrata,1960595,311 INFORMATION ONLY CALL share,35.26,,35.29
+Chicago,socrata,1960595,Aircraft Noise Complaint share,18.61,,18.46
+Chicago,socrata,1960595,closed share,98.54,,98.41
+Chicago,socrata,1960595,coordinates available,99.94,,99.96
+Austin,socrata,298932,ARR - Garbage share,8.4,,8.45
+Austin,socrata,298932,DSD - Request Code Officer share,7.77,,7.86
+Austin,socrata,298932,coordinates available,99.78,,99.8
+Baltimore,arcgis,931325,closed share,97.53,97.66,
+Baltimore,arcgis,931325,SW-Rat Rubout Proactive share,12.64,16.68,

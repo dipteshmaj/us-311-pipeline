@@ -1,0 +1,64 @@
+{
+  "captured": "December 11-15 and 25, 2026",
+  "feeds": {
+    "cataloged": 169,
+    "with_schema": 166,
+    "archived": 164,
+    "served": 115,
+    "restricted": 50
+  },
+  "archive": {
+    "rows_shown": 18004055,
+    "rows_all_years": 19221358,
+    "yearly_files": 233,
+    "bytes": 1315618981,
+    "feeds_by_year": {
+      "2015": 1,
+      "2016": 3,
+      "2017": 3,
+      "2019": 3,
+      "2020": 2,
+      "2021": 1,
+      "2022": 7,
+      "2023": 6,
+      "2024": 5,
+      "2025": 105,
+      "2026": 28
+    },
+    "served_place_rows": 17103216,
+    "served_county_rows": 425951
+  },
+  "columns": {
+    "definitions": 8215,
+    "without_object_ids": 7949,
+    "mapped": 4753,
+    "working_tables": 164,
+    "working_columns": 4005,
+    "working_mapped": 2024
+  },
+  "schema_drift": {
+    "series": 21,
+    "series_with_change": 14,
+    "transitions": 154,
+    "changed_transitions": 24,
+    "mean_change_rate_pct": 32.0,
+    "median_change_rate_pct": 21.4
+  },
+  "values": {
+    "status_values": 16499298,
+    "status_recognized_pct": 98.2,
+    "channel_values": 12697827
+  },
+  "categories": {
+    "category_rows": 17638747,
+    "assigned_pct": 93.5,
+    "assigned_pct_without_general_inquiry": 92.4
+  },
+  "free_text_contact_scan": {
+    "cities": 59,
+    "non_empty_rows": 287434,
+    "email_patterns": 294,
+    "phone_patterns": 2403,
+    "scanned": "December 11-12, 2026"
+  }
+}

@@ -1,0 +1,19 @@
+city,state,rule,year
+Auburn,WA,closed_at <= due_at,2025
+Baltimore,MD,closed_at <= due_at,2025
+Bend,OR,closed_at <= due_at,2025
+Birmingham,AL,closed_at <= due_at,2025
+Boston,MA,publisher's on-time flag,2025
+Chattanooga,TN,closed_at <= due_at,2025
+Cleveland,OH,closed_at <= due_at,2025
+New York,NY,closed_at <= due_at,2025
+Richmond,CA,closed_at <= due_at,2023
+San Antonio,TX,closed_at <= due_at,2025
+St. Louis,MO,closed_at <= due_at,2025
+Tulsa,OK,closed_at <= due_at,2025
+Washington,DC,closed_at <= due_at,2025
+restricted,,closed_at <= due_at,
+restricted,,closed_at <= due_at,
+restricted,,closed_at <= due_at,
+restricted,,closed_at <= due_at,
+restricted,,closed_at <= due_at,

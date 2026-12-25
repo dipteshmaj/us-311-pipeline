@@ -1,0 +1,20 @@
+{
+  "places": 32330,
+  "places_by_tier": {
+    "municipal_website_only": 9361,
+    "online_reporting_portal": 2942,
+    "row_level_dataset": 156,
+    "dashboard_or_aggregate_only": 24,
+    "countywide_311_portal": 2517,
+    "county_homepage_only": 16252,
+    "no_website_found": 1078
+  },
+  "place_websites": 12578,
+  "incorporated_place_websites": 11598,
+  "place_websites_crawled": 12520,
+  "http_200_pct": 70.9,
+  "http_403_pct": 13.5,
+  "counties": 3222,
+  "county_websites": 3080,
+  "county_portals": 336
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.db
+*.db-journal
+*.db.staging
+
+# Kept private: names feeds that are withheld to protect residents.
+private_rules.json

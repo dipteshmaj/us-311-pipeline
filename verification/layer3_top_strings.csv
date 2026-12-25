@@ -1,0 +1,61 @@
+field,rank,value,class,rows,share_pct
+status,1,closed,closed,12634893,76.58
+status,2,completed,closed,1976691,11.98
+status,3,open,open,359761,2.18
+status,4,resolved,closed,174552,1.06
+status,5,3,unrecognized,144006,0.87
+status,6,reported,open,116955,0.71
+status,7,cancelled,closed,92458,0.56
+status,8,in progress,open,84065,0.51
+status,9,active,open,83144,0.5
+status,10,1,unrecognized,74779,0.45
+status,11,workorder created,open,67985,0.41
+status,12,closed (duplicate),closed,59085,0.36
+status,13,canceled,closed,52137,0.32
+status,14,new,open,44864,0.27
+status,15,closed (transferred),closed,43334,0.26
+status,16,cancel,closed,40576,0.25
+status,17,referred,open,33666,0.2
+status,18,assigned to contractor,open,31963,0.19
+status,19,pending,open,21415,0.13
+status,20,archived,closed,21260,0.13
+status,21,cl,unrecognized,17439,0.11
+status,22,closed - answer provided,closed,17431,0.11
+status,23,in process,open,14509,0.09
+status,24,closed referred,closed,12454,0.08
+status,25,processed,unrecognized,12441,0.08
+status,26,transferred to other dept,unrecognized,12321,0.07
+status,27,duplicate (closed),closed,12051,0.07
+status,28,clos-no,closed,11022,0.07
+status,29,closed compliance,closed,9641,0.06
+status,30,abat-own,closed,9256,0.06
+channel,1,phone,phone,2106530,16.59
+channel,2,online,digital,1565252,12.33
+channel,3,mobile,digital,1390584,10.95
+channel,4,phone call,phone,1079603,8.5
+channel,5,call,phone,1043493,8.22
+channel,6,self service,digital,867878,6.83
+channel,7,internet,digital,663770,5.23
+channel,8,phone - agent,phone,360660,2.84
+channel,9,find it fix it apps,digital,268094,2.11
+channel,10,unknown,other,264132,2.08
+channel,11,api,digital,258166,2.03
+channel,12,web,digital,235437,1.85
+channel,13,vbcs web,digital,211956,1.67
+channel,14,mobile device,digital,184898,1.46
+channel,15,mobile app,digital,142835,1.12
+channel,16,call center,phone,134648,1.06
+channel,17,employee generated,internal,128381,1.01
+channel,18,system,internal,124729,0.98
+channel,19,api - web,digital,114481,0.9
+channel,20,seeclickfix,digital,101183,0.8
+channel,21,driver self report,internal,84782,0.67
+channel,22,citizens connect app,digital,80664,0.64
+channel,23,spot311 interface,digital,79841,0.63
+channel,24,mass entry,other,76193,0.6
+channel,25,phone answered,phone,73347,0.58
+channel,26,agent desktop,phone,63365,0.5
+channel,27,311 call,phone,61436,0.48
+channel,28,alderman's office,other,60340,0.48
+channel,29,request form,other,57871,0.46
+channel,30,iphone,digital,52776,0.42

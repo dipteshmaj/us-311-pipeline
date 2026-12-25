@@ -1,0 +1,7 @@
+city,state,platform,archived_rows,geocoded_rows,exact_unbuffered_pct,buffered_0005deg_pct,request_id_populated,request_id_unique_pct
+Baltimore,MD,arcgis,200000,139164,97.80,98.11,200000,100.00
+Washington,DC,arcgis,200000,200000,99.66,100.00,200000,100.00
+Sacramento,CA,arcgis,200000,164182,94.89,96.10,200000,100.00
+Charlotte,NC,arcgis,200000,194969,99.16,99.52,200000,100.00
+Cary,NC,arcgis,22148,22148,92.32,97.54,0,
+New York,NY,socrata,199992,197263,99.98,100.00,199992,100.00

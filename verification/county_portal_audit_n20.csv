@@ -1,0 +1,21 @@
+county_fips,county_name,state,portal_vendor,portal_name,portal_url,is_reporting_portal
+55133,Waukesha County,WI,,Report an Issue,https://webforms.waukeshacounty.gov/Contact-Us,yes
+13055,Chattooga County,GA,CivicPlus RequestTracker,Report a Concern,https://www.chattoogacounty.gov/requesttracker.aspx,yes
+06033,Lake County,CA,,Special Districts Budget,https://www.lakecountyca.gov/311/Special-Districts-Budgets,no
+21239,Woodford County,KY,CivicPlus RequestTracker,Report a Concern,https://www.woodfordcountyky.gov/RequestTracker.aspx,yes
+20119,Meade County,KS,CivicPlus RequestTracker,Report a Concern,https://www.meadeco.org/requesttracker.aspx,yes
+20015,Butler County,KS,CivicPlus RequestTracker,We Listen,https://www.bucoks.gov/requesttracker.aspx,yes
+13177,Lee County,GA,,Report a Concern,https://www.leecountyga.gov/report-a-concern,yes
+13023,Bleckley County,GA,,Report an Issue,https://bleckley.org/report-an-issue/,yes
+51017,Bath County,VA,,Resident Service Requests,https://bathcountyva.citizenactioncenter.com/,yes
+12101,Pasco County,FL,QAlert,Report a Violation,https://pascocountyfl.qscend.com/311,yes
+51670,Hopewell city,VA,,Report a Concern,https://hopewellva.gov/481/Report-a-Concern,yes
+36033,Franklin County,NY,,Contact Us,https://franklincountyny.gov/citizen_request_form/index.php,yes
+06077,San Joaquin County,CA,,Report a Problem,https://www.sjgov.org/department/pwk/request,yes
+06067,Sacramento County,CA,Municipal 311,Graffiti,https://311.saccounty.gov,yes
+12131,Walton County,FL,,Public Works Service Request,https://waltongis.maps.arcgis.com/apps/instant/reporter/index.html?appid=320d3381da284c64ade62a52f3f4ca6a,yes
+19169,Story County,IA,CivicPlus RequestTracker,Citizen Request Tracker,https://storycountyiowa.gov/requesttracker.aspx,yes
+20073,Greenwood County,KS,,Report An Issue,https://www.greenwoodcounty.org/report-issue/,yes
+47009,Blount County,TN,CivicPlus RequestTracker,here.,http://tn-blountcounty.civicplus.com/requesttracker.aspx,yes
+51775,Salem city,VA,,Report a Problem,https://www.salemva.gov/formcenter/community-development-6/report-a-problem-47,yes
+06043,Mariposa County,CA,CivicPlus RequestTracker,Concerns & Requests,https://mariposacounty.gov/RequestTracker.aspx,yes
