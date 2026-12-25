@@ -52,6 +52,15 @@ def test_closing_date_without_a_time_counts_as_same_day():
     assert metrics.days_between(created, parse("2025-12-21 03:00:00")) < 0.0
 
 
+def test_bare_name_is_dropped_only_beside_other_contact_columns(tmp_path):
+    def stored(name, **row):
+        path = _write_rows(tmp_path / name, [row])
+        return metrics.pq.read_schema(str(path)).names
+
+    assert stored("a.parquet", Name="Jane Doe", Phone="555", type="Mosquito") == ["type"]
+    assert stored("b.parquet", Name="Main St", type="Pothole") == ["Name", "type"]
+
+
 def _write_rows(path, rows):
     writer = metrics.ParquetStreamWriter(path, list(rows[0]))
     writer.write_rows(rows)

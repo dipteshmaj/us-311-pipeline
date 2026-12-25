@@ -23,7 +23,7 @@ This follows Gebru et al. (2021), *Datasheets for Datasets*. Numbers are from De
 - **Housing and homelessness:** a request can point to one household or person. Any exported row about them, by category, raw label or agency, loses its request ID and time of day, and its coordinates are rounded to three decimals (about 111 m of latitude).
 - **Never exported:** free text, street addresses, photos, employee names and columns we do not standardize. A scan of 287,434 free-text rows in 59 cities found email patterns in 0.102% and phone patterns in 0.836%.
 - **What remains possible:** the exports are privacy-minimized, not anonymous. A date, category and district can still match a record in the publisher's own file.
-- **Ethics:** the study uses only public government records, with no contact with residents and no linkage to private records. A formal determination by an Institutional Review Board is pending. 25 public endpoints were found to expose residents' contact details: 12 in the catalog, all blocked, and 13 that were never archived. Their publishers are to be notified before final publication, and we name none of them.
+- **Ethics:** the study uses only public government records, with no contact with residents and no linkage to private records. A formal determination by an Institutional Review Board is pending. Public endpoints of 29 local governments were found to expose residents' contact details: 13 feeds in the catalog, all blocked, and 16 others that were never archived. Their publishers are to be notified before final publication, and we name none of them.
 
 ## Uses
 - **Good for:** comparing cities, studying how schemas change, checking the quality of civic data, and studying open-data policy.

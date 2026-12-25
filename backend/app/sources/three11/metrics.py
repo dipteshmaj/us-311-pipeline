@@ -845,14 +845,23 @@ def is_pii_column(col_name: str) -> bool:
     return tok in PII_DROP_TOKENS
 
 
+def contact_columns(columns) -> set:
+    """
+    Columns that hold a resident's contact details. A bare "name" is a
+    person's name when it sits beside a phone or email column.
+    """
+    found = {c for c in columns if is_pii_column(c)}
+    if found:
+        found |= {c for c in columns if c.strip().lower() == "name"}
+    return found
+
+
 class ParquetStreamWriter:
     """PII-minimizing string-safe streaming Zstandard Parquet writer."""
 
     def __init__(self, path: Path, columns: list):
         self.path = Path(path)
-        self.columns = [
-            c for c in dict.fromkeys(columns) if not is_pii_column(c)
-        ]
+        self.columns = list(dict.fromkeys(columns))
         self.writer = None
         self.rows_written = 0
 
@@ -863,9 +872,9 @@ class ParquetStreamWriter:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             # Capture extra synthetic columns (e.g. _geom_lat/_geom_lon) while
             # excluding known direct resident contact PII columns at ingestion.
-            for k in rows[0]:
-                if k not in self.columns and not is_pii_column(k):
-                    self.columns.append(k)
+            names = dict.fromkeys([*self.columns, *rows[0]])
+            hidden = contact_columns(names)
+            self.columns = [c for c in names if c not in hidden]
             schema = pa.schema([(c, pa.string()) for c in self.columns])
             self.writer = pq.ParquetWriter(
                 str(self.path), schema, compression="zstd"

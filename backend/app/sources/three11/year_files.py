@@ -160,7 +160,8 @@ def drop_contact_columns(path) -> list:
     """Rewrite a file without resident contact columns; returns those removed."""
     parquet = pq.ParquetFile(str(path))
     names = parquet.schema_arrow.names
-    drop = [c for c in names if metrics.is_pii_column(c)]
+    hidden = metrics.contact_columns(names)
+    drop = [c for c in names if c in hidden]
     if drop:
         keep = [c for c in names if c not in drop]
         tmp = Path(path).with_suffix(".tmp")
