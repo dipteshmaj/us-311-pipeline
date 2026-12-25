@@ -8,6 +8,14 @@ python scripts/reproduce_tables.py verification
 
 This prints the cohort medians with their intervals (both the 65-city and the downloadable 46-city columns), the column-mapping scores, the schema-drift totals, the license groups and the discovery counts.
 
+To rebuild the 46-city column from the records themselves, download those cities' 2025 rows from <https://kripon.com/us> as Parquet (free account) into a folder and run:
+
+```bash
+python scripts/replay_downloads.py verification/screened_cohort_ledger.csv downloads/*.parquet
+```
+
+It needs no other data and takes under two minutes for all 46 cities. Every median comes within 0.2 of the ledger's. The share of requests with photos cannot be rebuilt, because downloads leave photo links out.
+
 **Restricted feeds.** We catalog 169 feeds and do not redistribute 50 of them, because of vendor hosting or copyright, terms that forbid reuse, or residents' contact details. All 50 appear in the same way in every file: `restricted`, with no name, identifier, address or reason. Saying which reason applies would point to the feeds that expose residents.
 
 ## Discovery

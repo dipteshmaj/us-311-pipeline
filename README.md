@@ -13,6 +13,7 @@ Live portal: <https://kripon.com/us>
 | `backend/app/sources/three11/` | The pipeline: finding feeds, reading ten kinds of data portals, matching columns, checking dates, sorting categories, one file per year, and privacy-minimized downloads. `catalog_sources.json` lists the 119 open feeds. |
 | `verification/` | The files behind the paper's tables. Its README explains each one. |
 | `scripts/reproduce_tables.py` | Recomputes the paper's main tables from those files. |
+| `scripts/replay_downloads.py` | Rebuilds the paper's 46-city medians from rows you download from the portal. |
 | `scripts/build_public_files.py` | How we built the files from our full database. |
 | `tests/` | Tests for the rules, the downloads and the verification files. |
 

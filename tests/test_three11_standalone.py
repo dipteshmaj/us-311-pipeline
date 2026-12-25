@@ -8,12 +8,14 @@ from statistics import median
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "backend"))
+sys.path[:0] = [str(ROOT / "backend"), str(ROOT / "scripts")]
 
 from app.sources.three11 import (  # noqa: E402
     canonical, db, export_rows, metrics, portal_discovery, private_rules,
     queries, restrictions,
 )
+
+import replay_downloads  # noqa: E402
 
 FILES = ROOT / "verification"
 ROW_LEVEL = ("comprehensive_active", "comprehensive_archived", "partial_subset")
@@ -65,6 +67,48 @@ def test_downloads_drop_contacts_and_coarsen_sensitive_rows(tmp_path):
     rows = list(csv.reader(text.splitlines()))
     assert tuple(rows[0]) == export_rows.CANONICAL_ROW_COLUMNS
     assert len(rows) == 3
+
+
+def test_replay_script_rebuilds_metrics_from_a_download(tmp_path, capsys, monkeypatch):
+    names = ("unique_key", "created_date", "closed_date", "due_date", "status",
+             "complaint_type", "open_data_channel_type", "latitude", "longitude")
+    rows = [
+        (str(i), "2025-03-01T08:00:00", f"2025-03-{1 + i:02d}T08:00:00",
+         "2025-03-06T08:00:00", "Closed", "Pothole",
+         "ONLINE" if i % 2 else "PHONE", "40.71", "-73.98")
+        for i in range(1, 11)
+    ] + [
+        (str(i), "2025-03-01T08:00:00", None, None, "Open", "Pothole",
+         "OTHER", None, None) for i in (11, 12)
+    ]
+    raw = tmp_path / "raw.parquet"
+    writer = metrics.ParquetStreamWriter(raw, list(names))
+    writer.write_rows([dict(zip(names, r)) for r in rows])
+    writer.close()
+    fields = [
+        {"raw_name": n, "canonical_field": canonical.normalize_field_name(n)[0],
+         "field_index": i} for i, n in enumerate(names)
+    ]
+    spec = {"parquet_path": raw, "fields": fields, "place_geoid": "3651000",
+            "city": "New York", "state": "NY"}
+    download = tmp_path / "download.parquet"
+    download.write_bytes(b"".join(export_rows.stream_multi_city_parquet(
+        [spec | {"year": 2025}, spec | {"year": 2024}])))
+
+    # Only the 2025 rows count; ten requests closed after 1 to 10 days.
+    found = replay_downloads.read_cities([download])["3651000"].metrics(4000)
+    assert {k: round(v, 2) for k, v in found.items()} == {
+        "rows_archived": 12, "requests_per_1k": 3.0, "pct_closed": 83.33,
+        "median_days_to_close": 5.5, "p90_days_to_close": 10.0,
+        "pct_closed_30d": 83.33, "pct_closed_90d": 83.33,
+        "pct_geocoded": 83.33, "pct_digital_channel": 50.0,
+        "pct_sla_ontime": 50.0, "cat_taxonomy_coverage": 100.0,
+        "distinct_categories": 1, "net_non_inquiry_per_1k": 3.0,
+    }
+    monkeypatch.setattr(sys, "argv", [
+        "replay", str(FILES / "screened_cohort_ledger.csv"), str(download)])
+    replay_downloads.main()
+    assert "1 of 46 downloadable cohort cities" in capsys.readouterr().out
 
 
 def test_every_restricted_feed_looks_the_same(tmp_path, monkeypatch):
