@@ -1,57 +1,56 @@
 {
-  "captured": "December 11-15 and 25, 2026",
+  "captured": "December 11-15 and 25-26, 2026",
   "feeds": {
     "cataloged": 169,
     "with_schema": 166,
-    "archived": 164,
-    "served": 115,
+    "archived": 165,
+    "served": 116,
     "restricted": 50
   },
   "archive": {
-    "rows_shown": 18004055,
-    "rows_all_years": 19221358,
-    "yearly_files": 233,
-    "bytes": 1315618981,
+    "rows_shown": 18394511,
+    "rows_all_years": 20366936,
+    "yearly_files": 246,
+    "bytes": 1347139570,
     "feeds_by_year": {
       "2015": 1,
       "2016": 3,
       "2017": 3,
       "2019": 3,
-      "2020": 2,
-      "2021": 1,
+      "2021": 2,
       "2022": 7,
-      "2023": 6,
-      "2024": 5,
-      "2025": 105,
+      "2023": 7,
+      "2024": 4,
+      "2025": 107,
       "2026": 28
     },
-    "served_place_rows": 17103216,
-    "served_county_rows": 425951
+    "served_place_rows": 17354338,
+    "served_county_rows": 524060
   },
   "columns": {
-    "definitions": 8215,
-    "without_object_ids": 7949,
-    "mapped": 4753,
-    "working_tables": 164,
-    "working_columns": 4005,
-    "working_mapped": 2024
+    "definitions": 8279,
+    "without_object_ids": 8012,
+    "mapped": 4808,
+    "working_tables": 165,
+    "working_columns": 4009,
+    "working_mapped": 2030
   },
   "schema_drift": {
     "series": 21,
-    "series_with_change": 14,
-    "transitions": 154,
-    "changed_transitions": 24,
-    "mean_change_rate_pct": 32.0,
+    "series_with_change": 15,
+    "transitions": 155,
+    "changed_transitions": 25,
+    "mean_change_rate_pct": 32.3,
     "median_change_rate_pct": 21.4
   },
   "values": {
-    "status_values": 16499298,
+    "status_values": 16854112,
     "status_recognized_pct": 98.2,
-    "channel_values": 12697827
+    "channel_values": 12904718
   },
   "categories": {
-    "category_rows": 17638747,
-    "assigned_pct": 93.5,
+    "category_rows": 17613913,
+    "assigned_pct": 93.4,
     "assigned_pct_without_general_inquiry": 92.4
   },
   "free_text_contact_scan": {

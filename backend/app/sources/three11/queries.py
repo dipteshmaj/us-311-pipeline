@@ -9,6 +9,7 @@ Read-only query layer over `us_311.db` for the US Data Portal API:
 """
 
 import bisect
+from collections import Counter
 from datetime import datetime, timezone
 import json
 import os
@@ -114,9 +115,6 @@ MAP_311_METRICS = (
      "Share of 311 requests logged as general information or referral inquiries."),
 )
 
-# Synthetic cross-city reference year shown in the Map/Browse year selector.
-REFERENCE_YEAR = datetime.now(timezone.utc).year - 1
-
 
 def latest_complete_year(ref_year: int = None) -> int:
     """Latest completed calendar year (prefers complete annual snapshots over YTD)."""
@@ -143,12 +141,31 @@ def preferred_years(conn) -> dict:
     return out
 
 
+def benchmark_year(conn) -> int:
+    """The year cities are compared in: the one most feeds are shown with."""
+    years = Counter(preferred_years(conn).values()).most_common(1)
+    return years[0][0] if years else latest_complete_year()
+
+
+def shown_year() -> int:
+    """`benchmark_year` of the live database, for pages that name one year."""
+    conn = open_readonly()
+    if conn is None:
+        return latest_complete_year()
+    try:
+        return benchmark_year(conn)
+    except sqlite3.Error:
+        return latest_complete_year()
+    finally:
+        conn.close()
+
+
 def db_path() -> Path:
     override = os.environ.get("US_311_DB_PATH")
     return Path(override) if override else db.DB_311_PATH
 
 
-def _open_readonly():
+def open_readonly():
     path = db_path()
     if not path.exists():
         return None
@@ -168,7 +185,7 @@ def db_version() -> str:
 
 def available_metric_keys() -> set:
     """Metric keys present for at least one 7-digit Census Place."""
-    conn = _open_readonly()
+    conn = open_readonly()
     if conn is None:
         return set()
     try:
@@ -188,7 +205,7 @@ def metric_values(metric_key: str) -> dict:
     {place_geoid: value_num} across all US cities with data for `metric_key`.
     Uses each city's latest complete annual dataset (falling back to YTD).
     """
-    conn = _open_readonly()
+    conn = open_readonly()
     if conn is None:
         return {}
     try:
@@ -212,7 +229,7 @@ def metric_values(metric_key: str) -> dict:
 
 def city_geoids() -> list:
     """Sorted list of 7-digit place_geoids having extracted 311 metrics."""
-    conn = _open_readonly()
+    conn = open_readonly()
     if conn is None:
         return []
     try:
@@ -233,10 +250,10 @@ def city_geoids() -> list:
 _MAX_TOP3_MONTH_SHARE = 50.0
 
 
-def _is_benchmark_cohort(scope: str, smode: str, year, rows_proc,
-                         total_year, vals: dict) -> int:
-    """1 iff a city's archive is a complete, uncapped, steady 2025."""
-    if scope != "comprehensive_active" or smode != "Full" or year != 2025:
+def _is_benchmark_cohort(scope: str, smode: str, rows_proc, total_year,
+                         vals: dict) -> int:
+    """1 iff a city's archive is a complete, uncapped, steady year."""
+    if scope != "comprehensive_active" or smode != "Full":
         return 0
     if (rows_proc or 0) < 500 or (total_year and (rows_proc or 0) < total_year):
         return 0
@@ -256,28 +273,27 @@ _DURATION_METRIC_KEYS = frozenset({
 _MIN_PERCENTILE_REF_N = 15
 
 
-def benchmark_cohort(conn) -> dict:
+def benchmark_cohort(conn, year: int = None) -> dict:
     """{place_geoid: {metric_key: value}} for the screened comparison group."""
-    vals = {}
+    vals, year = {}, year or benchmark_year(conn)
     for sid, key, value in conn.execute(
         "SELECT source_id, metric_key, value_num FROM city_metrics_311 "
-        "WHERE year = 2025 AND value_num IS NOT NULL"
+        "WHERE year = ? AND value_num IS NOT NULL", (year,)
     ):
         vals.setdefault(sid, {})[key] = value
     return {
         r["place_geoid"]: vals[r["source_id"]] for r in conn.execute(
             "SELECT s.source_id, s.place_geoid, s.dataset_scope, "
-            "s.access_method, a.year, a.rows_archived, a.total_year_rows "
+            "s.access_method, a.rows_archived, a.total_year_rows "
             "FROM sources_311 s JOIN archives_311 a "
             "  ON a.source_id = s.source_id AND a.extract_status = 'ok' "
-            "WHERE a.year = 2025 AND LENGTH(s.place_geoid) = 7 "
-            "ORDER BY s.place_geoid"
+            "WHERE a.year = ? AND LENGTH(s.place_geoid) = 7 "
+            "ORDER BY s.place_geoid", (year,)
         ) if r["source_id"] in vals and _is_benchmark_cohort(
             r["dataset_scope"],
             _sampling_mode(r["access_method"], r["rows_archived"],
                            r["total_year_rows"]),
-            r["year"], r["rows_archived"], r["total_year_rows"],
-            vals[r["source_id"]],
+            r["rows_archived"], r["total_year_rows"], vals[r["source_id"]],
         )
     }
 
@@ -358,7 +374,7 @@ def _load_city_311(place_geoid: str, full: bool = False):
     When `full=True` (research download), returns only curated `sources_311`
     bundles (with every raw attribute, profile, drift & category).
     """
-    conn = _open_readonly()
+    conn = open_readonly()
     if conn is None:
         return None
     try:
@@ -470,13 +486,13 @@ def _load_city_311(place_geoid: str, full: bool = False):
         )
         pct_eligible = bool(
             arch
+            and year == benchmark_year(conn)
             and _is_benchmark_cohort(
-                src["dataset_scope"], smode_cur, year,
+                src["dataset_scope"], smode_cur,
                 arch["rows_archived"], arch["total_year_rows"], val_map,
             )
         )
         pcts = _national_percentiles(conn, val_map) if pct_eligible else {}
-        restricted = is_redistribution_restricted(dict(src), field_names)
         map_lookup = {m[1]: f"three11_{m[0]}" for m in MAP_311_METRICS}
         for r in metric_rows:
             r["pct"] = pcts.get(r["metric_key"])
@@ -662,6 +678,9 @@ def _load_city_311(place_geoid: str, full: bool = False):
                     "years": r["years"],
                 })
 
+        # The names and addresses above are already hidden for a restricted
+        # feed, so whoever offers this bundle must not judge from them.
+        result["download_blocked"] = restricted
         result["tables"] = tables
         result["attributes"] = active_fields
         result["historical_only_attributes"] = hist_only
@@ -706,84 +725,6 @@ def city_research_bundle(place_geoid: str):
     return _load_city_311(place_geoid, full=True)
 
 
-def city_archive_fields(place_geoid: str, year: int = None) -> list:
-    """Return `schema_fields_311` for the exact table_key backing a city's archive."""
-    conn = _open_readonly()
-    if conn is None:
-        return []
-    try:
-        if year is not None:
-            row = conn.execute(
-                "SELECT a.source_id, a.table_key FROM archives_311 a "
-                "JOIN sources_311 s ON s.source_id = a.source_id "
-                "WHERE s.place_geoid = ? AND a.year = ? "
-                "AND a.extract_status = 'ok' ORDER BY a.archived_at DESC LIMIT 1",
-                (place_geoid, year),
-            ).fetchone()
-        else:
-            lcy = latest_complete_year()
-            row = conn.execute(
-                "SELECT a.source_id, a.table_key FROM archives_311 a "
-                "JOIN sources_311 s ON s.source_id = a.source_id "
-                "WHERE s.place_geoid = ? AND a.extract_status = 'ok' "
-                f"ORDER BY {ARCHIVE_ORDER} LIMIT 1",
-                (place_geoid, lcy),
-            ).fetchone()
-        if row is None:
-            return []
-        return [
-            dict(r) for r in conn.execute(
-                "SELECT raw_name, raw_type, canonical_field, field_index "
-                "FROM schema_fields_311 "
-                "WHERE source_id = ? AND table_key = ? ORDER BY field_index",
-                (row["source_id"], row["table_key"]),
-            ).fetchall()
-        ]
-    except sqlite3.Error:
-        return []
-    finally:
-        conn.close()
-
-
-def city_parquet_archive(place_geoid: str, year: int = None):
-    """(Path, jurisdiction, year) of a city's raw Parquet archive, or None."""
-    conn = _open_readonly()
-    if conn is None:
-        return None
-    try:
-        if year is not None:
-            row = conn.execute(
-                "SELECT a.parquet_path, a.year, s.jurisdiction "
-                "FROM archives_311 a "
-                "JOIN sources_311 s ON s.source_id = a.source_id "
-                "WHERE s.place_geoid = ? AND a.year = ? "
-                "AND a.extract_status = 'ok' AND a.parquet_path IS NOT NULL "
-                "ORDER BY a.archived_at DESC LIMIT 1",
-                (place_geoid, year),
-            ).fetchone()
-        else:
-            lcy = latest_complete_year()
-            row = conn.execute(
-                "SELECT a.parquet_path, a.year, s.jurisdiction "
-                "FROM archives_311 a "
-                "JOIN sources_311 s ON s.source_id = a.source_id "
-                "WHERE s.place_geoid = ? AND a.extract_status = 'ok' "
-                "AND a.parquet_path IS NOT NULL "
-                f"ORDER BY {ARCHIVE_ORDER} LIMIT 1",
-                (place_geoid, lcy),
-            ).fetchone()
-        if row is None:
-            return None
-        path = Path(row["parquet_path"])
-        if not path.exists():
-            return None
-        return path, row["jurisdiction"], row["year"]
-    except sqlite3.Error:
-        return None
-    finally:
-        conn.close()
-
-
 _SCOPE_TO_STATUS = {
     "comprehensive_active": "row_level_comprehensive",
     "comprehensive_archived": "row_level_archived",
@@ -798,7 +739,7 @@ def city_export_columns() -> tuple:
     (headers, {place_geoid: [values]}) for appending normalized 311 data,
     availability status, and extraction provenance to `/api/export/cities`.
     """
-    conn = _open_readonly()
+    conn = open_readonly()
     if conn is None:
         return [], {}
     try:
@@ -815,9 +756,8 @@ def city_export_columns() -> tuple:
 
         src_by_geoid = {}
         for r in conn.execute(
-            "SELECT source_id, place_geoid, platform, access_method, "
-            "dataset_scope, voice_311, portal_url, dataset_url, parse_notes "
-            "FROM sources_311 WHERE LENGTH(place_geoid) = 7"
+            # Every column: the restriction check below reads names and addresses.
+            "SELECT * FROM sources_311 WHERE LENGTH(place_geoid) = 7"
         ).fetchall():
             gid = r["place_geoid"]
             prev = src_by_geoid.get(gid)
@@ -848,7 +788,7 @@ def city_export_columns() -> tuple:
         ).fetchall():
             arch_by_sid.setdefault(r["source_id"], dict(r))
 
-        years = preferred_years(conn)
+        years, group_year = preferred_years(conn), benchmark_year(conn)
         by_city = {}
         for r in conn.execute(
             "SELECT place_geoid, source_id, year, metric_key, value_num, "
@@ -923,9 +863,9 @@ def city_export_columns() -> tuple:
                 mcov = int(mcov_raw) if mcov_raw is not None else None
                 rows_proc = arch["rows_archived"] if arch else None
                 tot_yr = (arch["total_year_rows"] or arch["rows_archived"]) if arch else None
-                in_cohort = _is_benchmark_cohort(
-                    scope, smode, entry["year"], rows_proc, tot_yr,
-                    {k: v[0] for k, v in vals.items()})
+                in_cohort = int(entry["year"] == group_year and _is_benchmark_cohort(
+                    scope, smode, rows_proc, tot_yr,
+                    {k: v[0] for k, v in vals.items()}))
                 out[gid] = [
                     status, voice, portal, entry["year"], platform, smode,
                     mcov, in_cohort, rows_proc, tot_yr, st_recog, p30, p90,

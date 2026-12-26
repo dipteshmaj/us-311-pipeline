@@ -45,10 +45,13 @@ LEDGER_METRICS = (
     "pct_digital_channel", "pct_with_photo", "distinct_categories",
     "cat_taxonomy_coverage",
 )
-SERIES_SKIP = {  # overlapping or non-request tables, by a part of the label
-    "city_2507000": ("2011-present",),
+SERIES_SKIP = {  # overlapping or non-request tables, by label
     "city_0644000": ("2013-2014",),
     "city_0666000": ("current",),
+    # Added on December 26, 2026, after the columns of all tables were compared.
+    "city_0820000": ("2025",),
+    "city_2148006": ("2025", "2026"),
+    "county_24033": ("2021-present",),
 }
 
 
@@ -193,7 +196,7 @@ def places_50k(data: Corpus) -> None:
 
 
 def cohort_ledger(data: Corpus) -> None:
-    cohort = queries.benchmark_cohort(data.conn)
+    cohort = queries.benchmark_cohort(data.conn, 2025)
     rows = []
     for sid, src in data.sources.items():
         if src["place_geoid"] not in cohort:
@@ -557,7 +560,7 @@ def corpus_summary(data: Corpus, **parts) -> None:
         "FROM archives_311 WHERE extract_status = 'ok'"
     ).fetchone()
     write_json("corpus_summary.json", {
-        "captured": "December 11-15 and 25, 2026",
+        "captured": "December 11-15 and 25-26, 2026",
         "feeds": {
             "cataloged": len(data.sources), "with_schema": len(data.fields),
             "archived": len(data.archives), "served": len(served),

@@ -9,10 +9,15 @@ import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import metrics
+
 DB_311_PATH = (
     Path(__file__).resolve().parent.parent.parent.parent / "data" / "us_311.db"
 )
 PARQUET_DIR = DB_311_PATH.parent / "parquet_311"
+# Marks a table record that only describes files archived before a publisher
+# changed its columns. It is never read from the portal again.
+ARCHIVED_COLUMNS = "_until_"
 
 SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS sources_311 (
@@ -129,6 +134,7 @@ CREATE TABLE IF NOT EXISTS archives_311 (
     total_year_rows    INTEGER,
     file_bytes         INTEGER,
     is_complete_year   INTEGER DEFAULT 1,
+    monthly_loss       REAL,
     extract_status     TEXT NOT NULL,
     notes              TEXT,
     archived_at        TEXT NOT NULL,
@@ -220,6 +226,10 @@ def connect(path: Path = None) -> sqlite3.Connection:
     conn = sqlite3.connect(str(target))
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA_SQL)
+    columns = {r["name"] for r in conn.execute("PRAGMA table_info(archives_311)")}
+    if "monthly_loss" not in columns:
+        conn.execute("ALTER TABLE archives_311 ADD COLUMN monthly_loss REAL")
+        conn.commit()
     return conn
 
 
@@ -273,8 +283,10 @@ def replace_table_fields(conn: sqlite3.Connection, source_id: str,
         (source_id, table_key),
     )
     rows = []
+    hidden = metrics.contact_columns([f["raw_name"] for f in fields])
     for idx, f in enumerate(fields):
-        samples = f.get("sample_values")
+        # Samples of a contact column are residents' names, phones and emails.
+        samples = None if f["raw_name"] in hidden else f.get("sample_values")
         rows.append((
             source_id, table_key, year_label, idx, f["raw_name"],
             f.get("raw_type"), f.get("description"), f.get("canonical_field"),
@@ -378,8 +390,8 @@ def delete_other_tables(conn: sqlite3.Connection, source_id: str,
 def upsert_archive(conn: sqlite3.Connection, rec: dict) -> None:
     cols = [
         "source_id", "table_key", "year", "parquet_path", "rows_archived",
-        "total_year_rows", "file_bytes", "is_complete_year", "extract_status",
-        "notes", "archived_at",
+        "total_year_rows", "file_bytes", "is_complete_year", "monthly_loss",
+        "extract_status", "notes", "archived_at",
     ]
     data = {c: rec.get(c) for c in cols}
     data["archived_at"] = data["archived_at"] or now_iso()

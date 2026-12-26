@@ -6,15 +6,15 @@ These files let anyone check the paper's numbers without our database. They are 
 python scripts/reproduce_tables.py verification
 ```
 
-This prints the cohort medians with their intervals (both the 65-city and the downloadable 46-city columns), the column-mapping scores, the schema-drift totals, the license groups and the discovery counts.
+This prints the cohort medians with their intervals (both the 67-city and the downloadable 48-city columns), the column-mapping scores, the schema-drift totals, the license groups and the discovery counts.
 
-To rebuild the 46-city column from the records themselves, download those cities' 2025 rows from <https://kripon.com/us> as Parquet (free account) into a folder and run:
+To rebuild the 48-city column from the records themselves, download those cities with all years from <https://kripon.com/us> as Parquet (free account) into a folder and run:
 
 ```bash
 python scripts/replay_downloads.py verification/screened_cohort_ledger.csv downloads/*.parquet
 ```
 
-It needs no other data and takes under two minutes for all 46 cities. Every median comes within 0.2 of the ledger's. The share of requests with photos cannot be rebuilt, because downloads leave photo links out.
+It counts only 2025, needs no other data and takes under two minutes for all 46 cities. All medians but two come within 0.2 of the ledger's. The share of requests with photos cannot be rebuilt, because downloads leave photo links out. The share with a ZIP code comes out 0.9 points higher, because a download cannot show that a city's ZIP code column is empty.
 
 **Restricted feeds.** We catalog 169 feeds and do not redistribute 50 of them, because of vendor hosting or copyright, terms that forbid reuse, or residents' contact details. All 50 appear in the same way in every file: `restricted`, with no name, identifier, address or reason. Saying which reason applies would point to the feeds that expose residents.
 
@@ -34,7 +34,7 @@ It needs no other data and takes under two minutes for all 46 cities. Every medi
 | File | What it holds |
 |---|---|
 | `canonical_field_prevalence.csv` | How many of the 166 harvested jurisdictions have each of the 33 standard fields. |
-| `schema_drift_series.csv` | The 21 multi-year series: tables, transitions, and the overlap of the worst consecutive pair. |
+| `schema_drift_series.csv` | The 21 multi-year series: tables, transitions, and the overlap of the worst consecutive pair. Tables added on December 26, 2026 (Denver, Louisville, Prince George's County) are left out. |
 | `heldout_100_gold_layer1.csv` | 100 hand-labeled columns from 19 cities and counties added after the rules were written, with the prediction of our rules and three baselines. |
 | `heldout_19cities_layer1_defs.csv` | All 590 columns of those 19 sources. Column names that no method maps are withheld for restricted feeds. |
 | `lexical_baselines.json` | The 41-term synonym dictionary and the thresholds of the two similarity baselines. |
@@ -45,7 +45,7 @@ It needs no other data and takes under two minutes for all 46 cities. Every medi
 ## Comparison, sampling and downloads
 | File | What it holds |
 |---|---|
-| `screened_cohort_ledger.csv` | The 65 cities compared for 2025, with every metric. 46 are downloadable. |
+| `screened_cohort_ledger.csv` | The 67 cities compared for 2025, with every metric. 48 are downloadable. |
 | `sla_definitions.csv` | How each city's on-time share is computed. |
 | `sampling_sensitivity.csv` | Full-year values against the first 200,000 rows and against a monthly quota. |
 | `spatial_id_audit_expanded.csv` | Share of coordinates inside the city boundary for six cities (up to 200,000 rows each). |

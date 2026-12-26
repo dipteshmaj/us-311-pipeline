@@ -11,11 +11,8 @@ Supports all 3,222 US counties:
     publish their own municipal row-level 311 dataset.
 """
 
-from pathlib import Path
 import re
 import sqlite3
-
-from fastapi import HTTPException
 
 from . import metrics, queries
 
@@ -432,6 +429,9 @@ def county_export_columns() -> tuple:
                 base[6] if (restricted and _is_unsafe_url(raw_portal))
                 else raw_portal
             )
+            status = src["dataset_scope"]
+            if restricted:
+                arch, status = None, f"{status}_restricted"
             year = arch["year"] if arch else None
             mvals = {}
             if year is not None:
@@ -448,149 +448,12 @@ def county_export_columns() -> tuple:
                 if arch else None
             )
             by_fips[fips] = [
-                src["dataset_scope"], year, smode,
+                status, year, smode,
                 arch["rows_archived"] if arch else None,
                 src["platform"], safe_portal, base[6],
             ] + [mvals.get(k) for k in _COUNTY_EXPORT_METRIC_KEYS]
         return headers, by_fips
     except sqlite3.Error:
         return headers, {}
-    finally:
-        conn.close()
-
-
-def downloadable_counties() -> list:
-    """List every non-restricted county with a downloadable per-call 311 archive."""
-    conn = _open_readonly()
-    if conn is None:
-        return []
-    try:
-        lcy = queries.latest_complete_year()
-        rows = conn.execute(
-            "SELECT s.source_id, s.county_fips, s.jurisdiction, s.state, "
-            "s.access_method, s.api_url, s.dataset_url, s.dataset_name, "
-            "s.parse_notes, a.year, a.table_key, a.parquet_path, "
-            "a.rows_archived, a.total_year_rows "
-            "FROM archives_311 a "
-            "JOIN sources_311 s ON s.source_id = a.source_id "
-            "WHERE s.place_geoid IS NULL "
-            "  AND LENGTH(COALESCE(s.county_fips, '')) = 5 "
-            "  AND a.extract_status = 'ok' AND a.parquet_path IS NOT NULL "
-            "ORDER BY s.county_fips, "
-            f"{queries.ARCHIVE_ORDER}",
-            (lcy,),
-        ).fetchall()
-        picked = {}
-        for r in rows:
-            fips = r["county_fips"]
-            if fips in picked:
-                continue
-            fields = [
-                f[0] for f in conn.execute(
-                    "SELECT raw_name FROM schema_fields_311 WHERE source_id = ?",
-                    (r["source_id"],),
-                ).fetchall()
-            ]
-            if queries.is_redistribution_restricted(dict(r), fields):
-                continue
-            pqp = Path(r["parquet_path"])
-            if not pqp.is_file():
-                continue
-            picked[fips] = {
-                "county_fips": fips,
-                "county": r["jurisdiction"],
-                "state": r["state"],
-                "year": r["year"],
-                "rows_archived": r["rows_archived"],
-                "total_year_rows": r["total_year_rows"],
-                "sampling_mode": _sampling_mode(
-                    r["rows_archived"], r["total_year_rows"],
-                ),
-            }
-        return sorted(
-            picked.values(),
-            key=lambda c: (c["state"] or "", c["county"] or ""),
-        )
-    except sqlite3.Error:
-        return []
-    finally:
-        conn.close()
-
-
-def resolve_county_311_spec(county_fips: str, year: int = None) -> dict:
-    """Resolve streaming export spec for one open-data county (or raise 400/403/404)."""
-    if not (county_fips.isdigit() and len(county_fips) == 5):
-        raise HTTPException(400, "a county FIPS code is 5 digits")
-    conn = _open_readonly()
-    if conn is None:
-        raise HTTPException(404, f"no per-call 311 archive for county {county_fips}")
-    try:
-        src = conn.execute(
-            "SELECT * FROM sources_311 "
-            "WHERE county_fips = ? AND place_geoid IS NULL "
-            "ORDER BY COALESCE(total_rows, 0) DESC LIMIT 1",
-            (county_fips,),
-        ).fetchone()
-        if src is None:
-            raise HTTPException(
-                404, f"no per-call 311 archive for county {county_fips}"
-            )
-        sid = src["source_id"]
-        all_fields = [
-            r[0] for r in conn.execute(
-                "SELECT raw_name FROM schema_fields_311 WHERE source_id = ?",
-                (sid,),
-            ).fetchall()
-        ]
-        if queries.is_redistribution_restricted(dict(src), all_fields):
-            raise HTTPException(
-                403,
-                "per-call 311 download disabled for this county pending "
-                "upstream publisher redistribution or PII clearance",
-            )
-        if year is not None:
-            arch = conn.execute(
-                "SELECT * FROM archives_311 WHERE source_id = ? AND year = ? "
-                "AND extract_status = 'ok' AND parquet_path IS NOT NULL "
-                "ORDER BY archived_at DESC LIMIT 1",
-                (sid, year),
-            ).fetchone()
-        else:
-            lcy = queries.latest_complete_year()
-            arch = conn.execute(
-                "SELECT * FROM archives_311 WHERE source_id = ? "
-                "AND extract_status = 'ok' AND parquet_path IS NOT NULL "
-                f"ORDER BY {queries.ARCHIVE_ORDER} "
-                "LIMIT 1",
-                (sid, lcy),
-            ).fetchone()
-        if arch is None or not Path(arch["parquet_path"]).is_file():
-            raise HTTPException(
-                404, f"no per-call 311 archive for county {county_fips}"
-            )
-        fields = [
-            dict(r) for r in conn.execute(
-                "SELECT raw_name, raw_type, canonical_field, field_index "
-                "FROM schema_fields_311 "
-                "WHERE source_id = ? AND table_key = ? ORDER BY field_index",
-                (sid, arch["table_key"]),
-            ).fetchall()
-        ]
-        src_dict = dict(src)
-        src_url = src_dict.get("dataset_url") or ""
-        attr_val = (
-            f"{src_dict['jurisdiction']}, {src_dict.get('state', '')} ({src_url})"
-            if src_url else f"{src_dict['jurisdiction']}, {src_dict.get('state', '')}"
-        )
-        return {
-            "parquet_path": Path(arch["parquet_path"]),
-            "fields": fields,
-            "place_geoid": county_fips,
-            "city": src_dict["jurisdiction"],
-            "state": src_dict.get("state") or "",
-            "year": arch["year"],
-            "source_attribution": attr_val[:300],
-            "source_meta": src_dict,
-        }
     finally:
         conn.close()

@@ -77,15 +77,15 @@
   "platform": "ArcGIS REST",
   "access_method": "arcgis",
   "dataset_scope": "comprehensive_archived",
-  "dataset_name": "Gilbert 311 Open311",
-  "dataset_url": "https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/Gilbert_311/FeatureServer/0",
-  "parse_notes": "Historical 100-row snapshot through Nov 2020 only.",
+  "dataset_name": "311 Map Data (2025)",
+  "dataset_url": "https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/311_Map_Data_(2025)/FeatureServer",
+  "parse_notes": "One file for 2025 with date, category and place; no request ID or status.",
   "tables": [
    {
-    "key": "main",
-    "year": "current",
-    "name": "Gilbert 311 Open311",
-    "url": "https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/Gilbert_311/FeatureServer/0",
+    "key": "2025",
+    "year": "2025",
+    "name": "311 Map Data (2025)",
+    "url": "https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/311_Map_Data_(2025)/FeatureServer/0",
     "kind": "arcgis"
    }
   ]
@@ -189,15 +189,15 @@
   "platform": "ArcGIS REST",
   "access_method": "arcgis",
   "dataset_scope": "partial_subset",
-  "dataset_name": "311 Data Report",
-  "dataset_url": "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/survey123_61c1f0f749d54ed1ab834d310e81d5c8/FeatureServer",
-  "parse_notes": "Tempe 311 Data Report layer. (242 records verified via FeatureServer query).",
+  "dataset_name": "Alleys - 311",
+  "dataset_url": "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/311/FeatureServer",
+  "parse_notes": "311 incidents in or near alleys, January 2021 to February 2024.",
   "tables": [
    {
-    "key": "main",
-    "year": "current",
-    "name": "311 Data Report",
-    "url": "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/survey123_61c1f0f749d54ed1ab834d310e81d5c8/FeatureServer",
+    "key": "2021_2024",
+    "year": "2021-2024",
+    "name": "Alleys - 311",
+    "url": "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/311/FeatureServer/37",
     "kind": "arcgis"
    }
   ]
@@ -948,6 +948,13 @@
     "name": "311 Service Requests",
     "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_service_requests_311/FeatureServer",
     "kind": "arcgis"
+   },
+   {
+    "key": "2025_5bdb9b",
+    "year": "2025",
+    "name": "311 Service Requests 2025",
+    "url": "https://www.arcgis.com/sharing/rest/content/items/5bdb9b3033d74782a4c410e548887ede/data",
+    "kind": "csv"
    }
   ]
  },
@@ -1238,7 +1245,7 @@
   "tables": [
    {
     "key": "main",
-    "year": "current",
+    "year": "2026",
     "name": "311 Service Requests - Miami-Dade County - 2026",
     "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2026/FeatureServer/0",
     "kind": "arcgis"
@@ -1767,6 +1774,20 @@
     "name": "Louisville Metro KY - Metro  311 Service Requests 2024",
     "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/Louisville_Metro_KY_Metro_311_Service_Requets_2024/FeatureServer",
     "kind": "arcgis"
+   },
+   {
+    "key": "2025_0aa01f",
+    "year": "2025",
+    "name": "Louisville Metro KY - Metro 311 Service Requests 2025",
+    "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/metro_311_2025/FeatureServer",
+    "kind": "arcgis"
+   },
+   {
+    "key": "2026_8b181a",
+    "year": "2026",
+    "name": "Louisville Metro KY - Metro 311 Service Requests 2026",
+    "url": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/metro_311_2026/FeatureServer",
+    "kind": "arcgis"
    }
   ]
  },
@@ -2015,7 +2036,7 @@
   "tables": [
    {
     "key": "ckan_all",
-    "year": "2011-present",
+    "year": "current",
     "name": "311 Service Requests",
     "url": "https://data.boston.gov/api/3/action/package_show?id=311-service-requests",
     "kind": "ckan"
@@ -2428,10 +2449,10 @@
   "portal_url": "https://www.lasvegasnevada.gov/Government/Departments/Public-Works/Frequently-Requested-Services/Report-A-Problem",
   "platform": "ArcGIS REST",
   "access_method": "arcgis",
-  "dataset_scope": "comprehensive_active",
+  "dataset_scope": "partial_subset",
   "dataset_name": "CLV Service Requests",
   "dataset_url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/City_of_Las_Vegas_Service_Requests_Open_Data/FeatureServer/0",
-  "parse_notes": "City-services requests (not LVMPD police 311); live query returned Dec 2026.",
+  "parse_notes": "Graffiti reports only: 99.96% of its rows carry problem code 1067.",
   "tables": [
    {
     "key": "main",
@@ -4060,15 +4081,22 @@
   "platform": "Socrata",
   "access_method": "socrata",
   "dataset_scope": "comprehensive_active",
-  "dataset_name": "County Click 311 - Motorola",
-  "dataset_url": "https://data.princegeorgescountymd.gov/resource/8nyi-qgn7.json",
-  "parse_notes": "County Click 311 (Socrata updatedAt 2026-12-07).",
+  "dataset_name": "Prince George's County 311",
+  "dataset_url": "https://data.princegeorgescountymd.gov/resource/2ywx-ipcd.json",
+  "parse_notes": "New system since September 2021; the old one (County Click 311 - Motorola) still lists a few requests.",
   "tables": [
    {
     "key": "main",
     "year": "current",
     "name": "County Click 311 - Motorola",
     "url": "https://data.princegeorgescountymd.gov/api/views/8nyi-qgn7.json",
+    "kind": "socrata"
+   },
+   {
+    "key": "2021_present",
+    "year": "2021-present",
+    "name": "Prince George's County 311",
+    "url": "https://data.princegeorgescountymd.gov/api/views/2ywx-ipcd.json",
     "kind": "socrata"
    }
   ]

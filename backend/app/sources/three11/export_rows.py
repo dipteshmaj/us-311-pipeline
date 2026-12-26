@@ -11,10 +11,10 @@ unmapped columns are never read from the Parquet archive.
 import csv
 from datetime import datetime
 import io
+import itertools
 from pathlib import Path
 import re
 import sqlite3
-import tempfile
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -282,7 +282,7 @@ def iter_normalized_batches(
     source_attribution: str = None,
 ):
     """Yield columnar dicts matching `CANONICAL_ROW_COLUMNS` in bounded batches."""
-    pf = pq.ParquetFile(str(parquet_path))
+    pf = metrics.open_parquet(parquet_path)
     pq_names = set(pf.schema_arrow.names)
     slots = _select_slot_map(fields, pq_names)
     read_cols = sorted(set(slots.values()))
@@ -468,228 +468,206 @@ def iter_normalized_batches(
         }
 
 
-def stream_normalized_csv(
-    parquet_path: Path,
-    fields: list,
-    place_geoid: str,
-    city: str,
-    state: str,
-    year: int,
-    source_attribution: str = None,
-):
-    """Yield UTF-8 CSV chunks of constant-schema normalized per-call 311 rows."""
-    buf = io.StringIO()
-    writer = csv.writer(buf)
-    writer.writerow(CANONICAL_ROW_COLUMNS)
-    yield buf.getvalue().encode("utf-8")
-
-    for col_batch in iter_normalized_batches(
-        parquet_path, fields, place_geoid, city, state, year,
-        source_attribution=source_attribution,
-    ):
+def stream_csv(specs: list):
+    """Yield one CSV with the rows of every spec, one city and year at a time."""
+    def _lines(rows):
         buf = io.StringIO()
-        writer = csv.writer(buf)
-        n = len(col_batch["place_geoid"])
-        cols = [col_batch[c] for c in CANONICAL_ROW_COLUMNS]
-        for i in range(n):
-            writer.writerow(
-                "" if cols[j][i] is None else cols[j][i]
-                for j in range(len(CANONICAL_ROW_COLUMNS))
+        csv.writer(buf).writerows(rows)
+        return buf.getvalue().encode("utf-8")
+
+    yield _lines([CANONICAL_ROW_COLUMNS])
+    for spec in specs:
+        for batch in _spec_batches(spec):
+            yield _lines(
+                ["" if v is None else v for v in row]
+                for row in zip(*(batch[c] for c in CANONICAL_ROW_COLUMNS))
             )
-        yield buf.getvalue().encode("utf-8")
 
 
-def build_normalized_parquet_bytes(
-    parquet_path: Path,
-    fields: list,
-    place_geoid: str,
-    city: str,
-    state: str,
-    year: int,
-    source_meta: dict = None,
-) -> bytes:
-    """Build Zstandard Parquet of constant-schema normalized 311 rows + attribution."""
-    meta = {
-        b"portal": b"https://kripon.com/us",
-        b"schema_version": b"kripon-311-canonical-v1",
-        b"place_geoid": str(place_geoid).encode("utf-8"),
-        b"city": str(city).encode("utf-8"),
-        b"state": str(state).encode("utf-8"),
-        b"dataset_year": str(year).encode("utf-8"),
-    }
-    if source_meta:
-        if source_meta.get("dataset_name"):
-            meta[b"source_dataset"] = str(source_meta["dataset_name"]).encode("utf-8")
-        if source_meta.get("dataset_url"):
-            meta[b"source_url"] = str(source_meta["dataset_url"]).encode("utf-8")
-        if source_meta.get("platform"):
-            meta[b"source_platform"] = str(source_meta["platform"]).encode("utf-8")
-
-    schema = _PARQUET_SCHEMA.with_metadata(meta)
-    src_url = (source_meta or {}).get("dataset_url") or ""
-    attr_val = f"{city}, {state} ({src_url})" if src_url else f"{city}, {state}"
-    buf = io.BytesIO()
-    with pq.ParquetWriter(buf, schema, compression="zstd") as writer:
-        wrote_any = False
-        for col_batch in iter_normalized_batches(
-            parquet_path, fields, place_geoid, city, state, year,
-            source_attribution=attr_val,
-        ):
-            arrays = [
-                pa.array(col_batch[f.name], type=f.type) for f in _PARQUET_SCHEMA
-            ]
-            writer.write_table(pa.Table.from_arrays(arrays, schema=schema))
-            wrote_any = True
-        if not wrote_any:
-            empty = [pa.array([], type=f.type) for f in _PARQUET_SCHEMA]
-            writer.write_table(pa.Table.from_arrays(empty, schema=schema))
-    return buf.getvalue()
+def _spec_batches(spec: dict):
+    return iter_normalized_batches(
+        spec["parquet_path"], spec["fields"], spec["place_geoid"],
+        spec["city"], spec["state"], spec["year"],
+        source_attribution=spec.get("source_attribution"),
+    )
 
 
-def stream_multi_city_csv(city_specs: list):
-    """Stream one combined 26-column normalized CSV across multiple cities."""
-    buf = io.StringIO()
-    writer = csv.writer(buf)
-    writer.writerow(CANONICAL_ROW_COLUMNS)
-    yield buf.getvalue().encode("utf-8")
+class _Outbox(io.RawIOBase):
+    """A write-only file whose bytes are handed on as soon as they are written."""
 
-    ncols = len(CANONICAL_ROW_COLUMNS)
-    for spec in city_specs:
-        for col_batch in iter_normalized_batches(
-            spec["parquet_path"],
-            spec["fields"],
-            spec["place_geoid"],
-            spec["city"],
-            spec["state"],
-            spec["year"],
-            source_attribution=spec.get("source_attribution"),
-        ):
-            buf = io.StringIO()
-            writer = csv.writer(buf)
-            n = len(col_batch["place_geoid"])
-            cols = [col_batch[c] for c in CANONICAL_ROW_COLUMNS]
-            for i in range(n):
-                writer.writerow(
-                    "" if cols[j][i] is None else cols[j][i]
-                    for j in range(ncols)
-                )
-            yield buf.getvalue().encode("utf-8")
+    def __init__(self):
+        super().__init__()
+        self.parts = []
 
+    def writable(self):
+        return True
 
-def stream_multi_city_parquet(city_specs: list, chunk_size: int = 262_144):
-    """Build and stream a single Zstandard Parquet file across multiple cities."""
-    meta = {
-        b"portal": b"https://kripon.com/us",
-        b"schema_version": b"kripon-311-canonical-v1",
-        b"city_count": str(len(city_specs)).encode("utf-8"),
-    }
-    if len(city_specs) == 1:
-        only = city_specs[0]
-        meta[b"place_geoid"] = str(only["place_geoid"]).encode("utf-8")
-        meta[b"city"] = str(only["city"]).encode("utf-8")
-        meta[b"state"] = str(only["state"]).encode("utf-8")
-        meta[b"dataset_year"] = str(only["year"]).encode("utf-8")
-        src_meta = only.get("source_meta") or {}
-        if src_meta.get("dataset_name"):
-            meta[b"source_dataset"] = str(src_meta["dataset_name"]).encode("utf-8")
-        if src_meta.get("dataset_url"):
-            meta[b"source_url"] = str(src_meta["dataset_url"]).encode("utf-8")
-        if src_meta.get("platform"):
-            meta[b"source_platform"] = str(src_meta["platform"]).encode("utf-8")
+    def write(self, data):
+        self.parts.append(bytes(data))
+        return len(self.parts[-1])
 
-    schema = _PARQUET_SCHEMA.with_metadata(meta)
-    with tempfile.SpooledTemporaryFile(max_size=16 * 1024 * 1024) as tmp:
-        with pq.ParquetWriter(tmp, schema, compression="zstd") as writer:
-            wrote_any = False
-            for spec in city_specs:
-                for col_batch in iter_normalized_batches(
-                    spec["parquet_path"],
-                    spec["fields"],
-                    spec["place_geoid"],
-                    spec["city"],
-                    spec["state"],
-                    spec["year"],
-                    source_attribution=spec.get("source_attribution"),
-                ):
-                    arrays = [
-                        pa.array(col_batch[f.name], type=f.type)
-                        for f in _PARQUET_SCHEMA
-                    ]
-                    writer.write_table(
-                        pa.Table.from_arrays(arrays, schema=schema)
-                    )
-                    wrote_any = True
-            if not wrote_any:
-                empty = [pa.array([], type=f.type) for f in _PARQUET_SCHEMA]
-                writer.write_table(pa.Table.from_arrays(empty, schema=schema))
-        tmp.seek(0)
-        while True:
-            chunk = tmp.read(chunk_size)
-            if not chunk:
-                break
-            yield chunk
-
-
-def downloadable_cities() -> list:
-    """List every non-restricted city with a downloadable per-call 311 archive."""
-    path = queries.db_path()
-    if not path.exists():
-        return []
-    conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
-    conn.row_factory = sqlite3.Row
-    try:
-        lcy = queries.latest_complete_year()
-        rows = conn.execute(
-            "SELECT s.source_id, s.place_geoid, s.jurisdiction, s.state, "
-            "s.access_method, s.api_url, s.dataset_url, s.dataset_name, "
-            "s.parse_notes, a.year, a.table_key, a.parquet_path, "
-            "a.rows_archived, a.total_year_rows "
-            "FROM archives_311 a "
-            "JOIN sources_311 s ON s.source_id = a.source_id "
-            "WHERE LENGTH(s.place_geoid) = 7 AND a.extract_status = 'ok' "
-            "AND a.parquet_path IS NOT NULL "
-            "ORDER BY s.place_geoid, "
-            f"{queries.ARCHIVE_ORDER}",
-            (lcy,),
-        ).fetchall()
-        picked = {}
-        for r in rows:
-            picked.setdefault(r["place_geoid"], dict(r))
-
-        fields_by_key = {}
-        for r in conn.execute(
-            "SELECT source_id, table_key, raw_name FROM schema_fields_311"
-        ).fetchall():
-            fields_by_key.setdefault(
-                (r["source_id"], r["table_key"]), []
-            ).append({"raw_name": r["raw_name"]})
-
-        out = []
-        for gid, rec in picked.items():
-            attrs = fields_by_key.get((rec["source_id"], rec["table_key"]), ())
-            if queries.is_redistribution_restricted(rec, attrs):
-                continue
-            if not Path(rec["parquet_path"]).exists():
-                continue
-            sa = SHARE_ALIKE_LICENSES.get(gid)
-            out.append({
-                "place_geoid": gid,
-                "city": rec["jurisdiction"],
-                "state": rec["state"] or "",
-                "year": rec["year"],
-                "rows_archived": rec["rows_archived"],
-                "total_year_rows": rec["total_year_rows"],
-                "sampling_mode": queries.sampling_mode(
-                    rec["access_method"], rec["rows_archived"],
-                    rec["total_year_rows"],
-                ),
-                "odbl": sa is not None,
-                "share_alike": sa is not None,
-                "license_label": sa[0] if sa else None,
-            })
-        out.sort(key=lambda item: (item["city"].lower(), item["state"]))
+    def take(self) -> bytes:
+        """Everything written since the last call."""
+        out = b"".join(self.parts)
+        self.parts.clear()
         return out
+
+
+def stream_parquet(specs: list):
+    """
+    Yield one Zstandard Parquet file with the rows of every spec. Bytes leave
+    as each batch is written: building a large city in full first would keep
+    the browser waiting until the connection times out.
+    """
+    geoids = {str(s["place_geoid"]) for s in specs}
+    meta = {
+        "portal": "https://kripon.com/us",
+        "schema_version": "kripon-311-canonical-v1",
+        "city_count": str(len(geoids)),
+        "dataset_year": ",".join(str(y) for y in sorted({s["year"] for s in specs})),
+    }
+    if len(geoids) == 1:
+        only = specs[0]
+        source = only.get("source_meta") or {}
+        meta.update({
+            "place_geoid": str(only["place_geoid"]), "city": str(only["city"]),
+            "state": str(only["state"]),
+            **{f"source_{name}": str(source[key]) for name, key in (
+                ("dataset", "dataset_name"), ("url", "dataset_url"),
+                ("platform", "platform")) if source.get(key)},
+        })
+    schema = _PARQUET_SCHEMA.with_metadata(meta)
+    outbox = _Outbox()
+    with pq.ParquetWriter(outbox, schema, compression="zstd") as writer:
+        for spec in specs:
+            for batch in _spec_batches(spec):
+                writer.write_table(pa.table(
+                    [pa.array(batch[f.name], type=f.type) for f in _PARQUET_SCHEMA],
+                    schema=schema))
+                yield outbox.take()
+    yield outbox.take()
+
+
+class NotDownloadable(Exception):
+    """Why a feed's rows cannot be downloaded, with the HTTP status to send."""
+
+    def __init__(self, status: int, detail: str):
+        super().__init__(detail)
+        self.status = status
+
+
+def _column_names(conn, source_id: str) -> list:
+    return [r[0] for r in conn.execute(
+        "SELECT raw_name FROM schema_fields_311 WHERE source_id = ?", (source_id,))]
+
+
+def downloadable_feeds(counties: bool = False) -> list:
+    """
+    Every city (or county) whose rows can be downloaded: the year the site
+    shows, its rows, and all `years` we hold.
+    """
+    conn = queries.open_readonly()
+    if conn is None:
+        return []
+    where = (
+        "s.place_geoid IS NULL AND LENGTH(COALESCE(s.county_fips, '')) = 5"
+        if counties else "LENGTH(s.place_geoid) = 7"
+    )
+    try:
+        rows = conn.execute(
+            "SELECT s.*, a.year, a.parquet_path, a.rows_archived, "
+            "a.total_year_rows FROM archives_311 a "
+            "JOIN sources_311 s ON s.source_id = a.source_id "
+            f"WHERE {where} AND a.extract_status = 'ok' "
+            "AND a.parquet_path IS NOT NULL "
+            f"ORDER BY s.source_id, {queries.ARCHIVE_ORDER}",
+            (queries.latest_complete_year(),),
+        ).fetchall()
+        out = []
+        for sid, group in itertools.groupby(rows, key=lambda r: r["source_id"]):
+            held = [dict(r) for r in group if Path(r["parquet_path"]).is_file()]
+            if not held or queries.is_redistribution_restricted(
+                    held[0], _column_names(conn, sid)):
+                continue
+            shown = held[0]
+            license_name = SHARE_ALIKE_LICENSES.get(shown["place_geoid"], (None,))[0]
+            ids = (
+                {"county_fips": shown["county_fips"], "county": shown["jurisdiction"]}
+                if counties else
+                {"place_geoid": shown["place_geoid"], "city": shown["jurisdiction"],
+                 "share_alike": license_name is not None,
+                 "license_label": license_name}
+            )
+            out.append({
+                **ids, "state": shown["state"] or "", "year": shown["year"],
+                "rows_archived": shown["rows_archived"],
+                "total_year_rows": shown["total_year_rows"],
+                "sampling_mode": queries.sampling_mode(
+                    shown["access_method"], shown["rows_archived"],
+                    shown["total_year_rows"]),
+                "years": sorted(
+                    ({"year": r["year"], "rows": r["rows_archived"]} for r in held),
+                    key=lambda y: y["year"]),
+            })
+        name = "county" if counties else "city"
+        return sorted(out, key=lambda f: (f[name].lower(), f["state"]))
     except sqlite3.Error:
         return []
+    finally:
+        conn.close()
+
+
+def feed_files(geoid: str, years: str = "all", county: bool = False) -> list:
+    """
+    What to stream for one city (7-digit GEOID) or county (5-digit FIPS code):
+    one spec per year, oldest first. `years` is "all", "latest" (the year the
+    site shows) or one year.
+    """
+    kind, digits = ("county", 5) if county else ("city", 7)
+    if not (geoid.isdigit() and len(geoid) == digits):
+        raise NotDownloadable(400, f"a {kind} is chosen by its {digits}-digit Census code")
+    missing = NotDownloadable(404, f"no per-call 311 archive for {kind} {geoid}")
+    conn = queries.open_readonly()
+    if conn is None:
+        raise missing
+    try:
+        src = conn.execute(
+            "SELECT * FROM sources_311 WHERE "
+            + ("county_fips = ? AND place_geoid IS NULL" if county else "place_geoid = ?")
+            + " ORDER BY COALESCE(total_rows, 0) DESC LIMIT 1", (geoid,),
+        ).fetchone()
+        if src is None:
+            raise missing
+        src = dict(src)
+        if queries.is_redistribution_restricted(
+                src, _column_names(conn, src["source_id"])):
+            raise NotDownloadable(
+                403, f"per-call 311 download disabled for this {kind} pending "
+                "upstream publisher redistribution or PII clearance")
+        held = [r for r in conn.execute(
+            "SELECT year, table_key, parquet_path FROM archives_311 "
+            "WHERE source_id = ? AND extract_status = 'ok' "
+            f"AND parquet_path IS NOT NULL ORDER BY {queries.ARCHIVE_ORDER}",
+            (src["source_id"], queries.latest_complete_year()),
+        ) if Path(r["parquet_path"]).is_file()]
+        if years == "latest":
+            held = held[:1]
+        elif years != "all":
+            held = [r for r in held if str(r["year"]) == years]
+        if not held:
+            raise missing
+        place = f"{src['jurisdiction']}, {src['state'] or ''}"
+        url = src.get("dataset_url")
+        return [{
+            "parquet_path": Path(r["parquet_path"]),
+            "fields": [dict(f) for f in conn.execute(
+                "SELECT raw_name, raw_type, canonical_field, field_index "
+                "FROM schema_fields_311 WHERE source_id = ? AND table_key = ? "
+                "ORDER BY field_index", (src["source_id"], r["table_key"]))],
+            "place_geoid": geoid, "city": src["jurisdiction"],
+            "state": src["state"] or "", "year": r["year"],
+            "source_attribution": (f"{place} ({url})" if url else place)[:300],
+            "source_meta": src,
+        } for r in sorted(held, key=lambda r: r["year"])]
     finally:
         conn.close()

@@ -6,7 +6,8 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 
 from app.sources.three11 import (  # noqa: E402
-    canonical, export_rows, metrics, queries, refresh, year_files,
+    canonical, county_queries, db, export_rows, metrics, queries, refresh,
+    year_files,
 )
 
 
@@ -123,7 +124,7 @@ def test_mixed_year_file_is_split_but_undated_file_is_kept_whole(tmp_path):
 def test_comparison_group_rejects_lopsided_years():
     def in_group(**vals):
         return queries._is_benchmark_cohort(  # pylint: disable=protected-access
-            "comprehensive_active", "Full", 2025, 9000, 9000, vals)
+            "comprehensive_active", "Full", 9000, 9000, vals)
 
     assert in_group(months_covered=12, top3_month_share=43.2) == 1
     assert in_group(months_covered=12, top3_month_share=89.9) == 0
@@ -148,3 +149,38 @@ def test_export_hides_time_and_place_of_sensitive_rows(tmp_path):
     assert [batch[c][0] for c in cols] == [None, "2025-01-14", "2025-01-16", 2.0, 40.712]
     assert [batch[c][1] for c in cols] == [
         "2", "2025-01-14T10:01:02Z", "2025-01-16T22:01:02Z", 2.5, 40.712345]
+
+
+def test_county_table_hides_figures_of_restricted_counties(tmp_path, monkeypatch):
+    conn = db.connect(tmp_path / "us_311.db")
+    for fips, name in (("00001", "SeeClickFix Requests"), ("00002", "311")):
+        sid = f"county_{fips}"
+        db.upsert_source(conn, {
+            "source_id": sid, "jurisdiction": sid, "state": "OH",
+            "jurisdiction_type": "County", "county_fips": fips,
+            "platform": "ArcGIS", "access_method": "arcgis",
+            "dataset_scope": "comprehensive_active", "dataset_name": name,
+            "dataset_url": "https://data.gov/311"})
+        db.upsert_archive(conn, {
+            "source_id": sid, "table_key": "main", "year": 2025,
+            "rows_archived": 7, "total_year_rows": 7, "is_complete_year": 1,
+            "extract_status": "ok"})
+        db.replace_city_metrics(conn, sid, 2025, [{
+            "place_geoid": f"county:{fips}", "metric_key": "total_requests",
+            "value_num": 7.0, "metric_scope": "common", "metric_label": "Requests"}])
+    conn.commit()
+    conn.close()
+    monkeypatch.setenv("US_311_DB_PATH", str(tmp_path / "us_311.db"))
+    columns, rows = county_queries.county_export_columns()
+    at = columns.index("three11_total_requests")
+    assert (rows["00001"][0], rows["00001"][1], rows["00001"][at]) == (
+        "comprehensive_active_restricted", None, None)
+    assert (rows["00002"][1], rows["00002"][at]) == (2025, 7.0)
+
+
+def test_a_bare_name_beside_a_phone_is_never_a_top_value():
+    for names, shown in ((("Name", "Phone", "Type"), None), (("Name", "Type"), "Jane Doe")):
+        acc = metrics.MetricsAccumulator(_fields(*names))
+        acc.add_rows([dict(zip(names, ("Jane Doe", "555", "Noise")))] * 30)
+        top = {p["raw_name"]: p["top_values"] for p in acc.finalize("1", "")[2]}["Name"]
+        assert (top[0]["value"] if top else None) == shown

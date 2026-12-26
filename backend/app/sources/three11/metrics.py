@@ -365,9 +365,9 @@ class ColumnProfiler:  # pylint: disable=too-many-instance-attributes
                 if idx < NUM_RESERVOIR_LIMIT:
                     self.num_samples[idx] = num
 
-    def to_dict(self, total_rows: int) -> dict:
+    def to_dict(self, total_rows: int, hidden: bool = False) -> dict:
         top_vals = []
-        if not self.high_card and self.non_null and not is_pii_column(self.raw_name):
+        if not self.high_card and self.non_null and not hidden:
             for val, cnt in self.counts.most_common(5):
                 top_vals.append({
                     "value": val,
@@ -801,7 +801,10 @@ class MetricsAccumulator:  # pylint: disable=too-many-instance-attributes
             }
             for raw_cat, cnt in self.raw_categories.most_common(1000)
         ]
-        profiles = [p.to_dict(n) for p in self.profilers.values()]
+        contacts = contact_columns(self.profilers)
+        profiles = [
+            p.to_dict(n, name in contacts) for name, p in self.profilers.items()
+        ]
         return metrics, categories, profiles
 
 
@@ -854,6 +857,17 @@ def contact_columns(columns) -> set:
     if found:
         found |= {c for c in columns if c.strip().lower() == "name"}
     return found
+
+
+def columns_to_request(columns: list) -> list:
+    """The columns to ask a portal for, or [] when none has to be left out."""
+    hidden = contact_columns(columns)
+    return [c for c in columns if c not in hidden] if hidden else []
+
+
+def open_parquet(path):
+    """Open a file to read it in batches, without loading all of it first."""
+    return pq.ParquetFile(str(path), pre_buffer=False)
 
 
 class ParquetStreamWriter:

@@ -62,8 +62,9 @@ def test_downloads_drop_contacts_and_coarsen_sensitive_rows(tmp_path):
     assert batch["request_id"] == [None, "POT-2"]
     assert batch["latitude"] == [42.388, 33.781517]
     assert "ODbL 1.0" in batch["source_attribution"][0]
-    text = b"".join(export_rows.stream_normalized_csv(
-        path, fields, "2562535", "Somerville", "MA", 2025)).decode("utf-8")
+    text = b"".join(export_rows.stream_csv([{
+        "parquet_path": path, "fields": fields, "place_geoid": "2562535",
+        "city": "Somerville", "state": "MA", "year": 2025}])).decode("utf-8")
     rows = list(csv.reader(text.splitlines()))
     assert tuple(rows[0]) == export_rows.CANONICAL_ROW_COLUMNS
     assert len(rows) == 3
@@ -92,7 +93,7 @@ def test_replay_script_rebuilds_metrics_from_a_download(tmp_path, capsys, monkey
     spec = {"parquet_path": raw, "fields": fields, "place_geoid": "3651000",
             "city": "New York", "state": "NY"}
     download = tmp_path / "download.parquet"
-    download.write_bytes(b"".join(export_rows.stream_multi_city_parquet(
+    download.write_bytes(b"".join(export_rows.stream_parquet(
         [spec | {"year": 2025}, spec | {"year": 2024}])))
 
     # Only the 2025 rows count; ten requests closed after 1 to 10 days.
@@ -108,7 +109,7 @@ def test_replay_script_rebuilds_metrics_from_a_download(tmp_path, capsys, monkey
     monkeypatch.setattr(sys, "argv", [
         "replay", str(FILES / "screened_cohort_ledger.csv"), str(download)])
     replay_downloads.main()
-    assert "1 of 46 downloadable cohort cities" in capsys.readouterr().out
+    assert "1 of 48 downloadable cohort cities" in capsys.readouterr().out
 
 
 def test_every_restricted_feed_looks_the_same(tmp_path, monkeypatch):
@@ -141,11 +142,11 @@ def test_every_restricted_feed_looks_the_same(tmp_path, monkeypatch):
 
 def test_files_match_the_paper():
     ledger = read("screened_cohort_ledger.csv")
-    assert (len(ledger), sum(r["publicly_replayable"] == "1" for r in ledger)) == (65, 46)
+    assert (len(ledger), sum(r["publicly_replayable"] == "1" for r in ledger)) == (67, 48)
     for key, count, value in (
-        ("requests_per_1k", 65, 169.5), ("pct_closed", 56, 97.8),
-        ("pct_closed_30d", 56, 84.6), ("median_days_to_close", 56, 3.0),
-        ("p90_days_to_close", 56, 34.9),
+        ("requests_per_1k", 67, 184.5), ("pct_closed", 59, 97.6),
+        ("pct_closed_30d", 58, 84.6), ("median_days_to_close", 58, 3.0),
+        ("p90_days_to_close", 58, 34.9),
     ):
         vals = [float(r[key]) for r in ledger if r[key]]
         assert (len(vals), round(median(vals), 1)) == (count, value)
@@ -159,17 +160,17 @@ def test_files_match_the_paper():
 
     drift = read("schema_drift_series.csv")
     assert len(drift) == 21
-    assert sum(int(r["changed_transitions"]) > 0 for r in drift) == 14
-    assert sum(int(r["transitions"]) for r in drift) == 154
+    assert sum(int(r["changed_transitions"]) > 0 for r in drift) == 15
+    assert sum(int(r["transitions"]) for r in drift) == 155
     manifest = read("benchmark_10city_manifest.csv")
-    assert sum(int(r["rows_archived"]) for r in manifest) == 2_865_593
+    assert sum(int(r["rows_archived"]) for r in manifest) == 2_869_722
 
 
 def test_restricted_feeds_carry_no_detail():
     rows = read("source_license_matrix.csv")
     status = Counter(r["redistribution_status"] for r in rows)
     assert status == {
-        "served": 111, "served_standalone": 4, "not_extracted": 4, "blocked": 50}
+        "served": 112, "served_standalone": 4, "not_extracted": 3, "blocked": 50}
     hidden = rows[-50:]
     assert [r["source_id"] for r in hidden] == [
         f"restricted_{i:02d}" for i in range(1, 51)]

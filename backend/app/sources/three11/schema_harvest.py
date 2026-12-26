@@ -25,7 +25,7 @@ from pathlib import Path
 
 import httpx
 
-from . import canonical, db
+from . import canonical, db, metrics, normalize, year_files
 
 logger = logging.getLogger(__name__)
 CATALOG_PATH = Path(__file__).resolve().parent / "catalog_sources.json"
@@ -188,7 +188,8 @@ def _harvest_arcgis(client: httpx.Client, tbl: dict) -> list:
     try:
         rs = client.get(
             f"{layer_url}/query",
-            params={"where": "1=1", "outFields": "*",
+            params={"where": "1=1",
+                    "outFields": ",".join(metrics.columns_to_request(names)) or "*",
                     "resultRecordCount": str(SAMPLE_ROWS), "f": "json"},
         )
         if rs.status_code == 200:
@@ -241,42 +242,44 @@ def _peek_csv(client: httpx.Client, url: str) -> tuple:
     return "200", _summarize_records(names, records)
 
 
-def _harvest_ckan(client: httpx.Client, tbl: dict) -> list:
+def _ckan_files(client: httpx.Client, tbl: dict) -> list:
+    """The CSV files of one CKAN package as table records, columns not read."""
     r = client.get(tbl["url"])
     if r.status_code != 200:
-        return [({
-            "table_key": tbl["key"], "year_label": tbl["year"],
-            "table_name": tbl["name"], "table_url": tbl["url"],
-            "format": "ckan", "http_status": str(r.status_code),
-        }, [])]
-    pkg = r.json().get("result") or {}
+        return []
     out = []
-    for res in pkg.get("resources") or []:
+    for res in (r.json().get("result") or {}).get("resources") or []:
         fmt = (res.get("format") or "").upper()
         url = res.get("url") or ""
         name = res.get("name") or res.get("description") or res.get("id", "")
         if fmt != "CSV" and not url.lower().endswith(".csv"):
             continue
-        yr_m = re.search(r"(20\d\d)", f"{name} {url}")
+        # The file name, not the whole address: IDs can hold "2026" by chance.
+        yr_m = re.search(r"(20\d\d)", f"{name} {url.rsplit('/', 1)[-1]}")
         yr = yr_m.group(1) if yr_m else tbl["year"]
-        tkey = f"{tbl['key']}_{yr}_{res.get('id', '')[:6]}"
+        out.append({
+            "table_key": f"{tbl['key']}_{yr}_{res.get('id', '')[:6]}",
+            "year_label": yr, "table_name": name[:160], "table_url": url,
+            "format": "ckan_csv", "row_count": None,
+            "last_modified": str(res.get("last_modified") or "")[:19] or None,
+        })
+    return out
+
+
+def _harvest_ckan(client: httpx.Client, tbl: dict) -> list:
+    out = []
+    for meta in _ckan_files(client, tbl):
         try:
-            status, fields = _peek_csv(client, url)
+            status, fields = _peek_csv(client, meta["table_url"])
         except httpx.HTTPError as e:
             status, fields = f"err:{type(e).__name__}", []
-        out.append((
-            {
-                "table_key": tkey, "year_label": yr,
-                "table_name": name[:160], "table_url": url,
-                "format": "ckan_csv", "row_count": None,
-                "field_count": len(fields),
-                "last_modified": str(res.get("last_modified") or "")[:19]
-                or None,
-                "http_status": status, "notes": None,
-            },
-            fields,
-        ))
-    return out
+        out.append(({**meta, "field_count": len(fields),
+                     "http_status": status, "notes": None}, fields))
+    return out or [({
+        "table_key": tbl["key"], "year_label": tbl["year"],
+        "table_name": tbl["name"], "table_url": tbl["url"],
+        "format": "ckan", "http_status": "err:no CSV files",
+    }, [])]
 
 
 def _harvest_ods(client: httpx.Client, tbl: dict) -> list:
@@ -346,8 +349,12 @@ def _harvest_generic_json(client: httpx.Client, tbl: dict) -> list:
 
 
 def _harvest_csv_zip(client: httpx.Client, tbl: dict) -> list:
-    """Download a ZIP of annual CSVs (e.g. St. Louis csb.zip) and peek each."""
-    r = client.get(tbl["url"], follow_redirects=True, timeout=60.0)
+    """
+    Download a ZIP of annual CSVs (e.g. St. Louis csb.zip) and peek each, or
+    only the one named after "#" in the address.
+    """
+    address, _, only = tbl["url"].partition("#")
+    r = client.get(address, follow_redirects=True, timeout=60.0)
     if r.status_code != 200:
         return [({
             "table_key": tbl["key"], "year_label": tbl["year"],
@@ -357,7 +364,7 @@ def _harvest_csv_zip(client: httpx.Client, tbl: dict) -> list:
     out = []
     with zipfile.ZipFile(io.BytesIO(r.content)) as zf:
         for member in sorted(n for n in zf.namelist()
-                             if n.lower().endswith(".csv")):
+                             if n.lower().endswith(".csv") and only in ("", n)):
             yr_m = re.search(r"(20\d\d)", member)
             yr = yr_m.group(1) if yr_m else tbl["year"]
             with zf.open(member) as raw:
@@ -376,9 +383,10 @@ def _harvest_csv_zip(client: httpx.Client, tbl: dict) -> list:
             fields = _summarize_records(names, recs)
             out.append((
                 {
-                    "table_key": f"{tbl['key']}_{Path(member).stem}",
+                    "table_key": tbl["key"] if only else
+                    f"{tbl['key']}_{Path(member).stem}",
                     "year_label": yr, "table_name": Path(member).name,
-                    "table_url": f"{tbl['url']}#{member}", "format": "csv_zip",
+                    "table_url": f"{address}#{member}", "format": "csv_zip",
                     "field_count": len(fields), "http_status": "200",
                 },
                 fields,
@@ -435,6 +443,8 @@ HARVESTERS = {
     "ckan": _harvest_ckan,
     "ods": _harvest_ods,
     "csv": _harvest_single_csv,
+    "ckan_csv": _harvest_single_csv,
+    "opendatasoft": _harvest_ods,
     "csv_zip": _harvest_csv_zip,
     "pipe_gz": _harvest_pipe_gz,
     "carto": _harvest_generic_json,
@@ -546,74 +556,186 @@ def run(db_path: Path = None, only_sources=None, workers: int = 8) -> dict:
         conn.close()
 
 
-def refresh_db_schemas(db_path: Path = None, only_sources=None,
-                       workers: int = 6) -> dict:
+def _same_table_next_year(client: httpx.Client, src: dict, tables: list,
+                          year: int) -> list:
     """
-    Re-harvest schemas for sources already stored in `us_311.db` without
-    overwriting curated `sources_311` metadata (discovers newly published
-    annual CKAN/ZIP tables and updated column lists).
+    Look for the table of a new year next to a feed's older yearly tables: the
+    same address, layer name or dataset name with only the year changed.
+    """
+    dated = sorted(
+        (t for t in tables if year_files.finished_year(t) not in ("", str(year))),
+        key=lambda t: t["year_label"], reverse=True,
+    )
+    for tbl in dated[:3]:
+        old, new, urls = tbl["year_label"], str(year), []
+        name = (tbl["table_name"] or "").replace(old, new)
+        if old in tbl["table_url"]:
+            urls.append(tbl["table_url"].replace(old, new))
+        elif tbl["format"] == "arcgis":
+            service = tbl["table_url"].rstrip("/").rsplit("/", 1)[0]
+            layers = client.get(f"{service}?f=json").json().get("layers") or []
+            urls += [f"{service}/{x['id']}" for x in layers if x.get("name") == name]
+        elif tbl["format"] == "socrata":
+            host = tbl["table_url"].split("/api/", 1)[0]
+            found = client.get(f"{host}/api/catalog/v1", params={
+                "domains": host.split("//", 1)[1], "q": name, "limit": "20",
+            }).json().get("results") or []
+            urls += [
+                f"{host}/api/views/{x['resource']['id']}.json" for x in found
+                if x["resource"].get("name") == name
+            ]
+        for url in urls:
+            meta, fields = next(iter(harvest_table(client, {
+                "key": f"{year}_found", "year": new, "name": name, "url": url,
+                "kind": tbl["format"],
+            })), (None, []))
+            slots = metrics.choose_canonical_columns(fields)
+            if {"created_at", "category"} <= set(slots):
+                logger.info("New %d table for %s: %s", year, src["source_id"], url)
+                return [(meta, fields)]
+    return []
+
+
+def _reread_source(src: dict, tables: list, years) -> list:
+    """
+    New and changed tables of one feed: [(table record, columns), ...]. Reads
+    only the tables that `years` will be extracted from.
+    """
+    known = {t["table_key"]: t for t in tables}
+    out = []
+    with httpx.Client(headers=HEADERS, timeout=TIMEOUT,
+                      follow_redirects=True) as client:
+        if (src.get("access_method") or "").lower() == "ckan" and src.get("api_url"):
+            for meta in _ckan_files(client, {
+                    "url": src["api_url"], "key": "ckan", "year": "multi"}):
+                part = meta["table_key"].rsplit("_", 1)[1]
+                old = next((t for k, t in known.items()
+                            if t["format"] == "ckan_csv" and k.endswith(part)), None)
+                # A file keeps its ID but may move to a new address.
+                known[old["table_key"] if old else meta["table_key"]] = {
+                    **meta, **({"table_key": old["table_key"], "row_count": None,
+                                "year_label": old["year_label"]} if old else {}),
+                }
+        wanted = {}
+        for year in years:
+            have = list(known.values())
+            if any(year_files.finished_year(t) for t in have) and not any(
+                    year_files.finished_year(t) == str(year) for t in have):
+                for meta, fields in _same_table_next_year(client, src, have, year):
+                    out.append((meta, fields))
+                    known[meta["table_key"]] = meta
+            for t in normalize.tables_to_read(
+                    src["source_id"], list(known.values()), year, True):
+                wanted[t["table_key"]] = known[t["table_key"]]
+        done = {meta["table_key"] for meta, _ in out}
+        for key, t in wanted.items():
+            if key in done:
+                continue
+            fmt = (t["format"] or src.get("access_method") or "").lower()
+            for meta, fields in harvest_table(client, {
+                "key": key, "year": t["year_label"], "name": t["table_name"],
+                "url": t["table_url"], "kind": fmt, "columns": t.get("columns"),
+            }):
+                out.append(({**meta, "table_key": key, "format": t["format"],
+                             "last_modified": meta.get("last_modified")
+                             or t.get("last_modified")}, fields))
+    return out
+
+
+def _keep_archived_columns(conn, source_id: str, key: str, names: set) -> None:
+    """
+    When a publisher renames or removes columns, give the files we already
+    hold their own copy of the old column list, so downloads can still read
+    them.
+    """
+    old = {r[0] for r in conn.execute(
+        "SELECT raw_name FROM schema_fields_311 "
+        "WHERE source_id = ? AND table_key = ?", (source_id, key))}
+    held = conn.execute(
+        "SELECT COUNT(*) FROM archives_311 WHERE source_id = ? "
+        "AND table_key = ? AND extract_status = 'ok'", (source_id, key),
+    ).fetchone()[0]
+    if not held or old <= names:
+        return
+    copy = f"{key}{db.ARCHIVED_COLUMNS}{db.now_iso()[:10]}"
+    for table in ("source_tables_311", "schema_fields_311"):
+        cols = [r[1] for r in conn.execute(f"PRAGMA table_info({table})")]
+        pick = ", ".join("?" if c == "table_key" else c for c in cols)
+        conn.execute(
+            f"INSERT OR REPLACE INTO {table} ({', '.join(cols)}) "
+            f"SELECT {pick} FROM {table} WHERE source_id = ? AND table_key = ?",
+            (copy, source_id, key),
+        )
+    for table in ("archives_311", "field_profiles_311"):
+        conn.execute(
+            f"UPDATE {table} SET table_key = ? WHERE source_id = ? AND table_key = ?",
+            (copy, source_id, key),
+        )
+
+
+def refresh_db_schemas(db_path: Path = None, only_sources=None,
+                       workers: int = 6, years=()) -> dict:
+    """
+    Re-read the columns of the tables that `years` will be extracted from, and
+    add yearly tables published since the last run. Tables of other years stay
+    as they were captured.
     """
     conn = db.connect(db_path)
     try:
-        rows = [
-            dict(r) for r in conn.execute(
-                "SELECT * FROM sources_311 ORDER BY source_id"
-            ).fetchall()
-        ]
-        if only_sources:
-            wanted = set(only_sources)
-            rows = [r for r in rows if r["source_id"] in wanted]
+        sources = {
+            r["source_id"]: dict(r)
+            for r in conn.execute("SELECT * FROM sources_311")
+            if not only_sources or r["source_id"] in set(only_sources)
+        }
+        tables, columns = {}, {}
+        for r in conn.execute(
+            "SELECT source_id, table_key, raw_name FROM schema_fields_311 "
+            "ORDER BY field_index"
+        ):
+            columns.setdefault((r[0], r[1]), []).append(r[2])
+        for r in conn.execute("SELECT * FROM source_tables_311"):
+            cols = columns.get((r["source_id"], r["table_key"]))
+            if cols and db.ARCHIVED_COLUMNS not in r["table_key"]:
+                tables.setdefault(r["source_id"], []).append(
+                    {**dict(r), "columns": cols})
 
-        tables_by_src = {}
-        for r in conn.execute("SELECT * FROM source_tables_311").fetchall():
-            tables_by_src.setdefault(r["source_id"], []).append(dict(r))
-
-        specs = []
-        for s in rows:
-            sid = s["source_id"]
-            existing = tables_by_src.get(sid, [])
-            am = (s.get("access_method") or "").lower()
-            tbl_defs = []
-            if am in ("ckan", "csv_zip") and s.get("api_url"):
-                tbl_defs.append({
-                    "key": "latest", "year": "multi",
-                    "format": am, "url": s["api_url"],
-                })
-            else:
-                for t in existing:
-                    tbl_defs.append({
-                        "key": t["table_key"],
-                        "year": t["year_label"],
-                        "format": (t.get("format") or am or "json").lower(),
-                        "url": t["table_url"],
-                    })
-            if tbl_defs:
-                specs.append({**s, "tables": tbl_defs})
-
-        updated_tables = 0
-        with concurrent.futures.ThreadPoolExecutor(
-            max_workers=workers
-        ) as pool:
-            futs = [pool.submit(harvest_source, sp) for sp in specs]
-            for fut in concurrent.futures.as_completed(futs):
-                src, table_results = fut.result()
-                for meta, fields in table_results:
+        updated, unread = 0, {}
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {
+                pool.submit(_reread_source, src, tables[sid], years): sid
+                for sid, src in sources.items() if sid in tables
+            }
+            for future in concurrent.futures.as_completed(futures):
+                sid = futures[future]
+                try:
+                    results = future.result()
+                except (httpx.HTTPError, ValueError, KeyError) as exc:
+                    unread[sid] = type(exc).__name__
+                    continue
+                for meta, fields in results:
                     if not fields:
+                        unread[sid] = meta.get("http_status")
                         continue
-                    db.upsert_table(conn, {
-                        **meta, "source_id": src["source_id"],
-                    })
+                    key = meta["table_key"]
+                    names = [f["raw_name"] for f in fields]
+                    if (meta["format"] or "") in ("json", "open311"):
+                        # Columns are only known from a sample of requests.
+                        fields = fields + [
+                            {"raw_name": c, "canonical_field":
+                                canonical.normalize_field_name(c)[0]}
+                            for c in columns.get((sid, key), ()) if c not in names
+                        ]
+                    _keep_archived_columns(
+                        conn, sid, key, {f["raw_name"] for f in fields})
+                    db.upsert_table(conn, {**meta, "source_id": sid,
+                                           "field_count": len(fields)})
                     db.replace_table_fields(
-                        conn, src["source_id"], meta["table_key"],
-                        meta["year_label"], fields,
-                    )
-                    updated_tables += 1
+                        conn, sid, key, meta["year_label"], fields)
+                    updated += 1
                 conn.commit()
         seed_normalization_map(conn)
         conn.commit()
-        out = db.summary(conn)
-        out["refreshed_tables"] = updated_tables
-        return out
+        return {**db.summary(conn), "refreshed_tables": updated, "unread": unread}
     finally:
         conn.close()
 

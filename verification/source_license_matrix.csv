@@ -1,11 +1,11 @@
 source_id,jurisdiction,state,jurisdiction_type,place_geoid,county_fips,dataset_scope,access_method,extracted,redistribution_status,license_group,dataset_url
 city_0107000,Birmingham,AL,City,0107000,,comprehensive_active,ckan,1,served,explicit_open,https://data.birminghamal.gov/dataset/311-cases-yearly
 city_0151000,Montgomery,AL,City,0151000,,comprehensive_active,arcgis,1,served,no_license_stated,https://gis.montgomeryal.gov/server/rest/services/HostedDatasets/Received_311_Service_Request/MapServer/0
-city_0427400,Gilbert,AZ,City,0427400,,comprehensive_archived,arcgis,1,served,no_license_stated,https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/Gilbert_311/FeatureServer/0
+city_0427400,Gilbert,AZ,City,0427400,,comprehensive_archived,arcgis,1,served,no_license_stated,https://services1.arcgis.com/JLuzSHjNrLL4Okwb/arcgis/rest/services/311_Map_Data_(2025)/FeatureServer
 city_0427820,Glendale,AZ,City,0427820,,comprehensive_active,arcgis,1,served,no_license_stated,https://services1.arcgis.com/9fVTQQSiODPjLUTa/arcgis/rest/services/GlendaleOne_External_Requests/FeatureServer/0
 city_0446000,Mesa,AZ,City,0446000,,partial_subset,socrata,1,served,explicit_open,https://data.mesaaz.gov/Solid-Waste/Solid-Waste-Service-Requests-PUBLIC-/2apm-bzfx
 city_0455000,Phoenix,AZ,City,0455000,,partial_subset,arcgis,1,served,explicit_open,https://maps.phoenix.gov/pub/rest/services/Public/NSD_Property_Maintenance/MapServer/0
-city_0473000,Tempe,AZ,City,0473000,,partial_subset,arcgis,1,served,explicit_open,https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/survey123_61c1f0f749d54ed1ab834d310e81d5c8/FeatureServer
+city_0473000,Tempe,AZ,City,0473000,,partial_subset,arcgis,1,served,explicit_open,https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/311/FeatureServer
 city_0603526,Bakersfield,CA,City,0603526,,comprehensive_archived,arcgis,1,served,california_open_data_law,https://services3.arcgis.com/OKildAHLkXjQX8Ca/arcgis/rest/services/Service_Requests/FeatureServer/0
 city_0606000,Berkeley,CA,City,0606000,,comprehensive_active,socrata,1,served,california_open_data_law,https://data.cityofberkeley.info/resource/p88g-6gs2.json
 city_0622678,Encinitas,CA,City,0622678,,comprehensive_active,socrata,1,served,explicit_open,https://datainsights.encinitasca.gov/resource/62v4-sf7z.json
@@ -66,7 +66,7 @@ city_2906652,Blue Springs,MO,City,2906652,,partial_subset,arcgis,1,served,no_lic
 city_2938000,Kansas City,MO,City,2938000,,comprehensive_active,socrata,1,served,explicit_open,https://data.kcmo.org/311/311-Call-Center-Reported-Issues/d4px-6rwg
 city_2965000,St. Louis,MO,City,2965000,,comprehensive_active,csv_zip,1,served,no_license_stated,https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=5
 city_3137000,Omaha,NE,City,3137000,,comprehensive_active,arcgis,1,served,no_license_stated,https://services1.arcgis.com/tIBLyYZX96jUntYm/arcgis/rest/services/Omahahotline_2.0_PROD_read_only_view/FeatureServer/0
-city_3240000,Las Vegas,NV,City,3240000,,comprehensive_active,arcgis,1,served,permissive_terms,https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/City_of_Las_Vegas_Service_Requests_Open_Data/FeatureServer/0
+city_3240000,Las Vegas,NV,City,3240000,,partial_subset,arcgis,1,served,permissive_terms,https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/City_of_Las_Vegas_Service_Requests_Open_Data/FeatureServer/0
 city_3436000,Jersey City,NJ,City,3436000,,comprehensive_archived,csv,1,served,explicit_open,https://data.jerseycitynj.gov/api/explore/v2.1/catalog/datasets/see-click-fix-data/attachments/seeclickfixdata_csv
 city_3570500,Santa Fe,NM,City,3570500,,partial_subset,arcgis,1,served,no_license_stated,https://thecitydifferent.maps.arcgis.com/apps/dashboards/41650fab1f2e4c5c984fc75cac8906a2
 city_3611000,Buffalo,NY,City,3611000,,comprehensive_active,socrata,1,served,explicit_open,https://data.buffalony.gov/Quality-of-Life/311-Service-Requests-May-2024-Present-/3tj7-3tdz
@@ -94,7 +94,7 @@ city_4752006,Nashville-Davidson (balance),TN,City,4752006,,comprehensive_active,
 city_4804000,Arlington,TX,City,4804000,,partial_subset,arcgis,1,served,portal_default_license,https://opendata.arlingtontx.gov/datasets/health-requests-for-service
 city_4805000,Austin,TX,City,4805000,,comprehensive_active,socrata,1,served,explicit_open,https://data.austintexas.gov/resource/xwdj-i9he.json
 city_4819000,Dallas,TX,City,4819000,,comprehensive_active,socrata,1,served,explicit_open,https://www.dallasopendata.com/resource/d7e7-envw.json
-city_4824000,El Paso,TX,City,4824000,,comprehensive_active,arcgis,0,not_extracted,open_not_extracted,https://gis.elpasotexas.gov/accela/rest/services/311/Requests/FeatureServer/0
+city_4824000,El Paso,TX,City,4824000,,comprehensive_active,arcgis,1,served,no_license_stated,https://gis.elpasotexas.gov/accela/rest/services/311/Requests/FeatureServer/0
 city_4835000,Houston,TX,City,4835000,,comprehensive_active,arcgis,1,served,explicit_open,https://mycity2.houstontx.gov/gisweb01/rest/services/311/HOUSTON311_RECENT_SR_SNOW/FeatureServer/0
 city_4841464,Laredo,TX,City,4841464,,comprehensive_archived,ckan,1,served,explicit_open,https://data.openlaredo.com/dataset/311-service-requests
 city_4865000,San Antonio,TX,City,4865000,,comprehensive_active,arcgis,1,served,permissive_terms,https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/311_All_Service_Calls/FeatureServer/0
@@ -116,7 +116,7 @@ county_12081,Manatee County,FL,County,,12081,partial_subset,arcgis,1,served,coun
 county_12086,Miami-Dade County,FL,County,,12086,comprehensive_active,arcgis,1,served,county_not_grouped,https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/data_311_2023/FeatureServer
 county_24005,Baltimore County,MD,County,,24005,partial_subset,arcgis,1,served,county_not_grouped,https://gis-resource-center-bc-gis.hub.arcgis.com/
 county_24031,Montgomery County,MD,County,,24031,comprehensive_active,socrata,1,served,county_not_grouped,https://data.montgomerycountymd.gov/resource/5diu-yj9e.json
-county_24033,Prince George's County,MD,County,,24033,comprehensive_active,socrata,1,served,county_not_grouped,https://data.princegeorgescountymd.gov/resource/8nyi-qgn7.json
+county_24033,Prince George's County,MD,County,,24033,comprehensive_active,socrata,1,served,county_not_grouped,https://data.princegeorgescountymd.gov/resource/2ywx-ipcd.json
 county_51013,Arlington County,VA,County,,51013,comprehensive_active,pipe_gz,1,served,county_not_grouped,https://data.arlingtonva.us/dataset/100
 restricted_01,,,,,,,,,blocked,,
 restricted_02,,,,,,,,,blocked,,

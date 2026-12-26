@@ -1,7 +1,7 @@
 place_geoid,city,state,year,sampling_mode,rows_archived,total_year_rows
 4261000,Pittsburgh,PA,2025,Full,94600,94600
 4805000,Austin,TX,2025,Full,298932,298932
-2507000,Boston,MA,2025,Full,276093,276093
+2507000,Boston,MA,2025,Full,280222,280222
 5363000,Seattle,WA,2025,Full,337937,337937
 0667000,San Francisco,CA,2025,Full,872428,872428
 1150000,Washington,DC,2025,Full,440600,440600

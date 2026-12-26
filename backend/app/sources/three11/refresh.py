@@ -1,24 +1,21 @@
 """
-Monthly 311 data & portal refresh runner (history-preserving, atomic DB swap).
+Monthly 311 refresh: bring every active feed up to date without losing data.
 
-Designed to run out-of-process via `us-311-refresh.timer` on the VM so heavy
-network/Parquet work never competes with FastAPI request serving:
-  1. Copy `us_311.db` to a staging file (`us_311.db.staging`) to avoid writer
-     locks on live read-only web traffic.
-  2. Re-harvest active row-level schemas (`schema_harvest.harvest_all`) so new
-     annual tables (e.g., 2026, 2027) and schema drift are discovered.
-  3. Extract:
-       - `last_complete_year = now.year - 1` ONLY for active sources where that
-         year is not yet frozen (`is_archive_frozen` ensures completed historical
-         years such as 2025 are immutable and never overwritten).
-       - `current_year = now.year` (when `--include-current-year` is enabled)
-         into separate `{source_id}_{current_year}.parquet` files and separate
-         `year = current_year` rows, refreshing YTD data monthly without
-         touching any frozen prior year.
-  4. Refresh failed/uncrawled municipal portal entries (and run a full
-     nationwide portal re-crawl on quarterly months Jan/Apr/Jul/Oct).
-  5. Record an audit row in `refresh_runs_311`, sanity-check table counts
-     against the live DB, and atomically replace `us_311.db`.
+Runs out of process through `us-311-refresh.timer`. Everything is built beside
+the live files and swapped in at the end, so the site never shows a half-done
+refresh:
+  1. Copy `us_311.db`, re-read the columns of the tables about to be used, and
+     look for yearly tables published since the last run.
+  2. Read this year, and last year until it was read 90 days after it ended.
+     A pull replaces our file only when it is complete, and requests that a
+     feed no longer lists are kept.
+  3. Check that no file shrank, record the run in `refresh_runs_311`, and swap
+     in the new files and database. The replaced ones stay in `.previous` and
+     `us_311.db.previous` until the next run.
+
+The first good run of a month reads every active feed. The other weekly runs
+read only feeds that stop listing requests within weeks (`monthly_loss`),
+because a monthly visit would miss some, and feeds that failed last time.
 """
 
 import argparse
@@ -27,186 +24,169 @@ from datetime import datetime, timezone
 import logging
 import os
 from pathlib import Path
+import re
 import shutil
 import sqlite3
 import sys
 
-from . import (
-    canonical, db, metrics, normalize, portal_discovery, schema_harvest,
-    year_files,
-)
+from . import canonical, db, metrics, normalize, schema_harvest, year_files
 
 logger = logging.getLogger(__name__)
-ACTIVE_SCOPES = ("comprehensive_active", "partial_subset")
+WEEKLY_LOSS = 0.15
+# With more failures than this a monthly run does not count, and next week's repeats it.
+MAX_FAILED_SHARE = 0.2
+# Last year is still read for the first time until this month.
+LAST_YEAR_UNTIL_MONTH = 4
 
 
-def _active_source_ids(conn: sqlite3.Connection) -> list:
-    rows = conn.execute(
+def plan_run(conn: sqlite3.Connection, now: datetime) -> tuple:
+    """("monthly" or "weekly", [(year, source IDs), ...]) for a run at `now`."""
+    ids = [r[0] for r in conn.execute(
         "SELECT source_id FROM sources_311 "
         "WHERE dataset_scope IN ('comprehensive_active', 'partial_subset') "
-        "ORDER BY source_id"
-    ).fetchall()
-    return [r[0] for r in rows]
+        "ORDER BY source_id")]
+    last, kind = now.year - 1, "monthly"
+    if conn.execute(
+        "SELECT 1 FROM refresh_runs_311 WHERE status = 'ok' "
+        "AND notes LIKE 'monthly%' AND started_at >= ?",
+        (now.strftime("%Y-%m"),),
+    ).fetchone():
+        kind = "weekly"
+        again = {r[0] for r in conn.execute(
+            "SELECT source_id FROM archives_311 "
+            "WHERE year >= ? AND monthly_loss > ?", (last, WEEKLY_LOSS))}
+        notes = conn.execute(
+            "SELECT notes FROM refresh_runs_311 WHERE status = 'ok' "
+            "ORDER BY run_id DESC LIMIT 1").fetchone()[0]
+        again.update(re.findall(r"(\w+) \d{4}: ", notes))
+        ids = [i for i in ids if i in again]
+    held = {r[0] for r in conn.execute(
+        "SELECT source_id FROM archives_311 "
+        "WHERE year = ? AND extract_status = 'ok'", (last,))}
+    unfinished = [
+        i for i in ids
+        if (i in held or now.month <= LAST_YEAR_UNTIL_MONTH)
+        and not normalize.is_archive_frozen(conn, i, last, now.year)
+    ]
+    return kind, [(y, i) for y, i in ((last, unfinished), (now.year, ids)) if i]
 
 
-def _count_table(path: Path, table: str) -> int:
-    if not path.exists():
-        return 0
-    conn = sqlite3.connect(str(path))
-    try:
-        return conn.execute(f'SELECT COUNT(*) FROM "{table}"').fetchone()[0]
-    except sqlite3.Error:
-        return 0
-    finally:
-        conn.close()
-
-
-def run_monthly_refresh(
-    us_data_db: Path,
-    us_311_db: Path,
-    parquet_dir: Path = None,
-    include_current_year: bool = True,
-    refresh_portals: str = "auto",
-    workers: int = 4,
-    max_rows: int = None,
-    dry_run: bool = False,
-) -> dict:
-    """Execute one atomic, history-preserving monthly 311 refresh."""
-    now = datetime.now(timezone.utc)
-    started_at = db.now_iso()
-    last_complete = now.year - 1
-    current_year = now.year
-    target_years = (
-        [last_complete, current_year]
-        if include_current_year else [last_complete]
-    )
-    pq_dir = Path(parquet_dir) if parquet_dir else us_311_db.parent / "parquet_311"
-    pq_dir.mkdir(parents=True, exist_ok=True)
-
-    staging_db = us_311_db.with_suffix(".db.staging")
-    if us_311_db.exists():
-        shutil.copy2(us_311_db, staging_db)
-    conn = db.connect(staging_db)
-    active_ids = _active_source_ids(conn)
-    conn.close()
-
-    if dry_run:
-        conn = db.connect(staging_db)
-        plan = {}
-        for yr in target_years:
-            frozen = [
-                sid for sid in active_ids
-                if normalize.is_archive_frozen(conn, sid, yr, current_year)
-            ]
-            plan[yr] = {
-                "active_sources": len(active_ids),
-                "frozen_immutable": len(frozen),
-                "eligible_to_extract": len(active_ids) - len(frozen),
-            }
-        conn.close()
-        staging_db.unlink(missing_ok=True)
-        return {"status": "dry_run", "target_years": target_years, "plan": plan}
-
-    schemas_refreshed = 0
-    archives_written = 0
-    archives_frozen_skipped = 0
-    archives_failed = 0
-    portals_refreshed = 0
-    notes = []
-
-    try:
-        # 1. Refresh schemas for active sources directly from DB metadata
-        if active_ids:
-            logger.info("Refreshing schemas for %d active 311 sources...", len(active_ids))
-            sh_res = schema_harvest.refresh_db_schemas(
-                db_path=staging_db, only_sources=active_ids, workers=workers
-            )
-            schemas_refreshed = int(sh_res.get("refreshed_tables", 0))
-
-        # 2. Extract target years while keeping completed past years immutable
-        for yr in target_years:
-            logger.info("Running extraction pass for year=%d (preserve_frozen=True)...", yr)
+def _read_feeds(staging_db, us_data_db, stage_dir, plan, workers) -> dict:
+    """Read every planned (year, feeds) into `stage_dir`, retrying failures once."""
+    out = {"archives_written": 0, "rows_kept": 0, "failed": {}, "unread": {}}
+    for year, ids in plan:
+        schemas = schema_harvest.refresh_db_schemas(
+            staging_db, only_sources=ids, workers=workers, years=(year,))
+        out["unread"].update(schemas["unread"])
+        todo = ids
+        for _ in range(2):
             res = normalize.run(
-                db_path=staging_db,
-                us_db_path=us_data_db,
-                parquet_dir=pq_dir,
-                only_sources=active_ids,
-                max_rows=max_rows,
-                workers=workers,
-                write_parquet=True,
-                target_year=yr,
-                strict_year=True,
-                preserve_frozen=True,
-            )
-            archives_written += int(res.get("processed_ok", 0))
-            archives_frozen_skipped += int(res.get("frozen_skipped", 0))
-            archives_failed += int(res.get("processed_err", 0))
-            notes.append(
-                f"yr={yr}:ok={res.get('processed_ok', 0)},"
-                f"frozen={res.get('frozen_skipped', 0)},"
-                f"skip={res.get('processed_skipped', 0)},"
-                f"err={res.get('processed_err', 0)}"
-            )
+                db_path=staging_db, us_db_path=us_data_db, parquet_dir=stage_dir,
+                only_sources=todo, workers=workers, target_year=year,
+                strict_year=True)
+            out["archives_written"] += res["processed_ok"]
+            out["rows_kept"] += res["rows_kept"]
+            todo = list(res["failed"])
+            if not todo:
+                break
+        out["failed"].update({f"{i} {year}": res["failed"][i] for i in todo})
+    return out
 
-        # 3. Portal refresh: quarterly full re-crawl or on explicit request
-        do_full_portals = (
-            refresh_portals == "full"
-            or (refresh_portals == "auto" and now.month in (1, 4, 7, 10))
-        )
-        if do_full_portals and us_data_db.exists():
-            logger.info("Running quarterly nationwide 32k-place portal refresh...")
-            pd_res = portal_discovery.run_discovery(
-                us_data_db=us_data_db,
-                us_311_db=staging_db,
-                concurrency=80,
-                resume=False,
-            )
-            portals_refreshed = int(pd_res.get("total_places", 0))
-            notes.append(f"portals_full={portals_refreshed}")
 
-        # 4. Record audit row and verify staging DB integrity before atomic swap
-        finished_at = db.now_iso()
+def _check_nothing_lost(live_db: Path, staging_db: Path) -> None:
+    """Stop when a year we hold came out smaller, however that happened."""
+    held = []
+    for path in (live_db, staging_db):
+        conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+        held.append({(r[0], r[1]): r[2] for r in conn.execute(
+            "SELECT source_id, year, SUM(rows_archived) FROM archives_311 "
+            "WHERE extract_status = 'ok' GROUP BY source_id, year")})
+        conn.close()
+    worse = [k for k, n in held[0].items() if held[1].get(k, 0) < 0.98 * n]
+    if worse:
+        raise RuntimeError(f"refused to publish: rows were lost in {worse[:5]}")
+
+
+def _publish(staging_db: Path, live_db: Path, stage_dir: Path, pq_dir: Path) -> None:
+    """
+    Swap in the new files and then the database; every step is a rename. What
+    they replace is kept until the next run, so one refresh can be undone.
+    """
+    conn = db.connect(staging_db)
+    moves = [
+        (Path(r[0]), pq_dir / Path(r[0]).name) for r in conn.execute(
+            "SELECT parquet_path FROM archives_311 WHERE parquet_path IS NOT NULL")
+        if Path(r[0]).parent == stage_dir
+    ]
+    conn.executemany(
+        "UPDATE archives_311 SET parquet_path = ? WHERE parquet_path = ?",
+        [(str(new), str(old)) for old, new in moves])
+    conn.commit()
+    conn.close()
+    previous = pq_dir / ".previous"
+    shutil.rmtree(previous, ignore_errors=True)
+    previous.mkdir()
+    shutil.copy2(live_db, live_db.with_suffix(".db.previous"))
+    for staged, live in moves:
+        if live.exists():
+            os.link(live, previous / live.name)
+        staged.replace(live)
+    os.replace(staging_db, live_db)
+
+
+def run_refresh(us_data_db: Path, us_311_db: Path, parquet_dir: Path = None,
+                workers: int = 4, dry_run: bool = False,
+                now: datetime = None) -> dict:
+    """Run one refresh; on any error the live files stay exactly as they were."""
+    now = now or datetime.now(timezone.utc)
+    pq_dir = Path(parquet_dir) if parquet_dir else us_311_db.parent / "parquet_311"
+    stage_dir, staging_db = pq_dir / ".refresh", us_311_db.with_suffix(".db.staging")
+    conn = db.connect(us_311_db)
+    kind, plan = plan_run(conn, now)
+    conn.close()
+    if dry_run or not plan:
+        return {"status": "dry_run" if dry_run else "nothing to do",
+                "kind": kind, "plan": dict(plan)}
+
+    run = {"started_at": now.isoformat(timespec="seconds"),
+           "target_years": ",".join(str(y) for y, _ in plan)}
+    # What a killed run left behind; SQLite would apply its journal to the copy.
+    shutil.rmtree(stage_dir, ignore_errors=True)
+    Path(f"{staging_db}-journal").unlink(missing_ok=True)
+    stage_dir.mkdir(parents=True)
+    shutil.copy2(us_311_db, staging_db)
+    try:
+        out = _read_feeds(staging_db, us_data_db, stage_dir, plan, workers)
+        problems = {**{k: f"columns: {v}" for k, v in out["unread"].items()},
+                    **out["failed"]}
+        planned = sum(len(ids) for _, ids in plan)
+        run.update(
+            finished_at=db.now_iso(), archives_written=out["archives_written"],
+            archives_failed=len(out["failed"]),
+            status="partial" if kind == "monthly"
+            and len(out["failed"]) > MAX_FAILED_SHARE * planned else "ok",
+            notes="; ".join([
+                kind, f"{out['rows_kept']} rows no longer listed were kept",
+                *(f"{k}: {v}" for k, v in sorted(problems.items())),
+            ]))
         conn = db.connect(staging_db)
-        db.record_refresh_run(conn, {
-            "started_at": started_at,
-            "finished_at": finished_at,
-            "target_years": ",".join(str(y) for y in target_years),
-            "schemas_refreshed": schemas_refreshed,
-            "archives_written": archives_written,
-            "archives_frozen_skipped": archives_frozen_skipped,
-            "archives_failed": archives_failed,
-            "portals_refreshed": portals_refreshed,
-            "status": "ok",
-            "notes": "; ".join(notes),
-        })
+        db.record_refresh_run(conn, run)
         conn.commit()
         conn.close()
-
-        live_sources = _count_table(us_311_db, "sources_311")
-        stage_sources = _count_table(staging_db, "sources_311")
-        live_archives = _count_table(us_311_db, "archives_311")
-        stage_archives = _count_table(staging_db, "archives_311")
-        if stage_sources < live_sources or stage_archives < live_archives:
-            raise RuntimeError(
-                f"Staging sanity check failed: sources {stage_sources}<{live_sources} "
-                f"or archives {stage_archives}<{live_archives}"
-            )
-
-        os.replace(staging_db, us_311_db)
-        logger.info("Atomically swapped staging DB into %s", us_311_db)
-        return {
-            "status": "ok",
-            "target_years": target_years,
-            "schemas_refreshed": schemas_refreshed,
-            "archives_written": archives_written,
-            "archives_frozen_skipped": archives_frozen_skipped,
-            "archives_failed": archives_failed,
-            "portals_refreshed": portals_refreshed,
-            "notes": "; ".join(notes),
-        }
-    except Exception:
-        staging_db.unlink(missing_ok=True)
+        _check_nothing_lost(us_311_db, staging_db)
+        _publish(staging_db, us_311_db, stage_dir, pq_dir)
+        return {**run, "kind": kind, "problems": problems}
+    except Exception as exc:
+        conn = db.connect(us_311_db)
+        db.record_refresh_run(conn, {
+            **run, "finished_at": db.now_iso(), "status": "failed",
+            "notes": f"{kind}; {type(exc).__name__}: {str(exc)[:300]}"})
+        conn.commit()
+        conn.close()
         raise
+    finally:
+        staging_db.unlink(missing_ok=True)
+        shutil.rmtree(stage_dir, ignore_errors=True)
 
 
 def _recompute_file(path: Path, fields: list, year: int, taken: set) -> list:
@@ -318,6 +298,7 @@ def _store_recomputed(conn, rec: dict, results: list, pops: dict) -> None:
             "parquet_path": str(path), "rows_archived": acc.total_rows,
             "total_year_rows": total, "file_bytes": path.stat().st_size,
             "is_complete_year": year_files.is_whole_year(acc, rec["archived_at"]),
+            "monthly_loss": rec["monthly_loss"],
             "extract_status": "ok", "notes": rec["notes"],
             "archived_at": rec["archived_at"],
         })
@@ -329,20 +310,14 @@ def main(argv=None) -> int:
         level=logging.INFO,
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
-    parser = argparse.ArgumentParser(
-        description="Monthly history-preserving 311 data & portal refresh."
-    )
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    parser = argparse.ArgumentParser(description="Refresh the 311 archive.")
     parser.add_argument(
         "--us-data-db", type=Path, default=db.DB_311_PATH.parent / "us_data.db"
     )
     parser.add_argument("--us-311-db", type=Path, default=db.DB_311_PATH)
     parser.add_argument("--parquet-dir", type=Path, default=db.PARQUET_DIR)
-    parser.add_argument("--no-current-year", action="store_true")
-    parser.add_argument(
-        "--refresh-portals", choices=("auto", "full", "skip"), default="auto"
-    )
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--max-rows", type=int, default=0, help="0 = uncapped")
     parser.add_argument("--recompute-parquet", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
@@ -350,18 +325,13 @@ def main(argv=None) -> int:
         res = recompute_from_parquet(
             args.us_311_db, args.us_data_db, workers=args.workers)
     else:
-        res = run_monthly_refresh(
-            us_data_db=args.us_data_db,
-            us_311_db=args.us_311_db,
-            parquet_dir=args.parquet_dir,
-            include_current_year=not args.no_current_year,
-            refresh_portals=args.refresh_portals,
-            workers=args.workers,
-            max_rows=args.max_rows or None,
+        res = run_refresh(
+            us_data_db=args.us_data_db, us_311_db=args.us_311_db,
+            parquet_dir=args.parquet_dir, workers=args.workers,
             dry_run=args.dry_run,
         )
     logger.info("311 refresh result: %s", res)
-    return 0
+    return int(res.get("status") == "partial")
 
 
 if __name__ == "__main__":
