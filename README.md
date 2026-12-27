@@ -54,7 +54,7 @@ One row per request. A column stays empty when the city does not publish it.
 - **Feeds differ.** Some places publish only some kinds of requests, or have stopped updating. `us311 list` says which. Compare like with like.
 - **Cities remove requests.** Some list only their latest weeks or months. You get what the city lists today.
 - **Portals change and break.** On December 27, 2026, we could read 115 of the 118 places. Fort Collins, CO, Richmond, CA and St. Paul, MN had closed or broken portals. If another place fails, try again later, or [tell us](https://github.com/dipteshmaj/us-311-pipeline/issues).
-- **The data belong to the cities.** Check the publisher's terms before you share them; [this table](verification/source_license_matrix.csv) lists what we found.
+- **The data belong to the cities.** Check the publisher's terms before you share them; [this table](https://github.com/dipteshmaj/us-311-pipeline/blob/main/verification/source_license_matrix.csv) lists what we found.
 - **Prefer a website?** <https://kripon.com/us> has maps and profiles of the same data. Downloads there need a free account, which we approve.
 
 ## The paper
@@ -77,7 +77,7 @@ pytest -q tests/
 | Folder | Contents |
 |---|---|
 | `backend/app/sources/three11/` | The code: finding feeds, reading ten kinds of data portals, matching columns, checking dates, sorting categories, and the `us311` command (`cli.py`). `catalog_sources.json` lists the 119 open feeds. |
-| `verification/` | The files behind the paper's tables. Its [README](verification/README.md) explains each one. |
+| `verification/` | The files behind the paper's tables. Its [README](https://github.com/dipteshmaj/us-311-pipeline/blob/main/verification/README.md) explains each one. |
 | `scripts/` | `reproduce_tables.py` recomputes the paper's main tables, `replay_downloads.py` rebuilds its 48-city medians from downloaded rows, and `build_public_files.py` shows how we made the verification files. |
 | `tests/` | Tests for the rules, the monthly refresh of our website, the downloads and the command. |
 
