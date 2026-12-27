@@ -30,6 +30,7 @@ HEADERS = {
 TIMEOUT = httpx.Timeout(120.0, connect=20.0)
 MIN_YEAR_ROWS = 25
 CHUNK_SIZE = 10_000
+LARGE_PAGE = 5_000
 # Read a whole table when its server cannot filter by date, up to this size.
 WHOLE_TABLE_ROWS = 300_000
 NO_ROWS = "no rows for"
@@ -82,10 +83,15 @@ def _socrata_where_for_year(col: str, raw_type: str, year: int) -> str:
 
 
 def _csv_lines(resp):
-    """Text lines of a CSV download; a few cities still write Windows-1252."""
+    """
+    Text lines of a CSV download, ended by "\\n", "\\r\\n" or "\\r". A few cities
+    still write Windows-1252.
+    """
     first, rest = True, b""
     for chunk in resp.iter_bytes():
-        *lines, rest = (rest + chunk).split(b"\n")
+        lines = (rest + chunk).splitlines(keepends=True)
+        # The next chunk may continue the last line, or finish its "\\r\\n".
+        rest = lines.pop() if lines and not lines[-1].endswith(b"\n") else b""
         for line in lines:
             yield _csv_text(line, first)
             first = False
@@ -94,7 +100,7 @@ def _csv_lines(resp):
 
 
 def _csv_text(line: bytes, first: bool) -> str:
-    line = line.removesuffix(b"\r")
+    line = line.rstrip(b"\r\n")
     try:
         return line.decode("utf-8-sig" if first else "utf-8")
     except UnicodeDecodeError:
@@ -261,12 +267,8 @@ def _extract_socrata(client, table, fields, acc, writer, max_rows,
         "calendar_date", "floating_timestamp", "date", "timestamp",
     )
     can_stratify = bool(chosen_year and created_col and is_dt)
-    use_monthly = bool(
-        exact_total and can_stratify
-        and ((max_rows and exact_total > max_rows) or (not max_rows and exact_total > 100_000))
-    )
-    if use_monthly:
-        per_month = max(1000, max_rows // 12) if max_rows else None
+    # Far pages of one large query time out, so a long year is read by month.
+    if exact_total and exact_total > 100_000 and can_stratify and not max_rows:
         rows_fetched = 0
         for mo in range(1, 13):
             y2, m2 = (chosen_year, mo + 1) if mo < 12 else (chosen_year + 1, 1)
@@ -275,7 +277,7 @@ def _extract_socrata(client, table, fields, acc, writer, max_rows,
                 f"AND {created_col} < '{y2}-{m2:02d}-01T00:00:00'"
             )
             rows_fetched += _socrata_stream_slice(
-                client, res_base, mw, order_col, per_month, acc, writer, columns
+                client, res_base, mw, order_col, None, acc, writer, columns
             )
     else:
         rows_fetched = _socrata_stream_slice(
@@ -284,7 +286,7 @@ def _extract_socrata(client, table, fields, acc, writer, max_rows,
         )
 
     cat_col = acc.slots.get("category")
-    if exact_total and rows_fetched < exact_total and cat_col:
+    if exact_total and rows_fetched < exact_total and cat_col and not max_rows:
         _socrata_override_categories(
             client, res_base, cat_col, where_clause, acc
         )
@@ -382,6 +384,11 @@ def _extract_arcgis(client, table, acc, writer, max_rows,
     created_col = acc.slots.get("created_at")
     need_geom = "latitude" not in acc.slots
     page_size = min(int(meta.get("maxRecordCount") or 1000), 2000)
+    adv = meta.get("advancedQueryCapabilities") or {}
+    # Many servers send up to five of their usual pages at once, in about the
+    # same time. Slow ones need that.
+    factor = min(5, -(-LARGE_PAGE // page_size)) if (
+        adv.get("supportsMaxRecordCountFactor")) else 1
 
     chosen_year, where_clause, exact_total, err = _arcgis_probe_year(
         client, table, created_col, ftype_map.get(created_col, ""),
@@ -407,10 +414,11 @@ def _extract_arcgis(client, table, acc, writer, max_rows,
         return out
 
     rows_fetched, offset, prev_first_oid = 0, 0, None
-    adv = meta.get("advancedQueryCapabilities") or {}
     used_oid_fallback = not adv.get("supportsPagination", True)
     while not used_oid_fallback:
-        lim = min(page_size, max_rows - rows_fetched) if max_rows else page_size
+        lim = min(page_size * factor, LARGE_PAGE) if factor > 1 else page_size
+        if max_rows:
+            lim = min(lim, max_rows - rows_fetched)
         if lim <= 0:
             break
         q = {
@@ -418,8 +426,12 @@ def _extract_arcgis(client, table, acc, writer, max_rows,
             "returnGeometry": "true" if need_geom else "false",
             "resultOffset": str(offset), "resultRecordCount": str(lim),
             "orderByFields": f"{oid_field} ASC",
+            **({"maxRecordCountFactor": str(factor)} if factor > 1 else {}),
         }
         r = _get_with_retry(client, f"{layer_url}/query", params=q)
+        if factor > 1 and (r is None or r.status_code != 200 or "error" in r.json()):
+            factor = 1  # ask for the same requests in usual pages
+            continue
         if r is None or r.status_code != 200:
             if rows_fetched > 0:
                 break
@@ -447,7 +459,7 @@ def _extract_arcgis(client, table, acc, writer, max_rows,
         writer.write_rows(batch)
         rows_fetched += len(batch)
         offset += len(batch)
-        if not data.get("exceededTransferLimit") and len(feats) < lim:
+        if not data.get("exceededTransferLimit") and len(feats) < min(lim, page_size):
             break
 
     if used_oid_fallback:
@@ -487,9 +499,8 @@ def _extract_arcgis(client, table, acc, writer, max_rows,
 
 
 def _stream_csv_reader(reader, created_col, target_year, acc, writer, max_rows):
-    """Stream 100% of matching CSV rows into metrics; cap only Parquet storage."""
+    """Stream the rows of one year, or of a whole file, up to `max_rows`."""
     chunk = []
-    pq_written = 0
     total_matching = 0
     seen_years = {}
     for row in reader:
@@ -505,15 +516,13 @@ def _stream_csv_reader(reader, created_col, target_year, acc, writer, max_rows):
         chunk.append(row)
         if len(chunk) >= CHUNK_SIZE:
             acc.add_rows(chunk)
-            if not max_rows or pq_written < max_rows:
-                take = chunk[:max_rows - pq_written] if max_rows else chunk
-                writer.write_rows(take)
-                pq_written += len(take)
+            writer.write_rows(chunk)
             chunk = []
+        if total_matching == max_rows:
+            break
     if chunk:
         acc.add_rows(chunk)
-        if not max_rows or pq_written < max_rows:
-            writer.write_rows(chunk[:max_rows - pq_written] if max_rows else chunk)
+        writer.write_rows(chunk)
     return total_matching, seen_years
 
 

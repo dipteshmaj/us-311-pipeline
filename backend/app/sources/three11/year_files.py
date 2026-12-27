@@ -279,19 +279,20 @@ def split_file(path, fields: list, counts: dict, out_dir) -> dict:
 
 def drop_contact_columns(path) -> list:
     """Rewrite a file without resident contact columns; returns those removed."""
-    parquet = metrics.open_parquet(path)
-    names = parquet.schema_arrow.names
-    hidden = metrics.contact_columns(names)
-    drop = [c for c in names if c in hidden]
-    if drop:
-        keep = [c for c in names if c not in drop]
-        tmp = Path(path).with_suffix(".tmp")
-        schema = pa.schema([parquet.schema_arrow.field(c) for c in keep])
-        with pq.ParquetWriter(str(tmp), schema, compression="zstd") as writer:
-            for batch in parquet.iter_batches(
-                batch_size=BATCH_ROWS, columns=keep
-            ):
-                writer.write_batch(batch.select(keep))
+    tmp = Path(path).with_suffix(".tmp")
+    with metrics.open_parquet(path) as parquet:
+        names = parquet.schema_arrow.names
+        hidden = metrics.contact_columns(names)
+        drop = [c for c in names if c in hidden]
+        if drop:
+            keep = [c for c in names if c not in drop]
+            schema = pa.schema([parquet.schema_arrow.field(c) for c in keep])
+            with pq.ParquetWriter(str(tmp), schema, compression="zstd") as writer:
+                for batch in parquet.iter_batches(
+                    batch_size=BATCH_ROWS, columns=keep
+                ):
+                    writer.write_batch(batch.select(keep))
+    if drop:  # Windows cannot replace a file that is still open
         tmp.replace(path)
     return drop
 

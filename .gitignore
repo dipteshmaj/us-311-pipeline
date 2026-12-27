@@ -8,3 +8,7 @@ __pycache__/
 
 # Kept private: names feeds that are withheld to protect residents.
 private_rules.json
+
+# Left by `pip install .`
+build/
+*.egg-info/

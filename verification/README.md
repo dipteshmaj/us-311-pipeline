@@ -8,13 +8,16 @@ python scripts/reproduce_tables.py verification
 
 This prints the cohort medians with their intervals (both the 67-city and the downloadable 48-city columns), the column-mapping scores, the schema-drift totals, the license groups and the discovery counts.
 
-To rebuild the 48-city column from the records themselves, download those cities with all years from <https://kripon.com/us> as Parquet (free account) into a folder and run:
+To rebuild the 48-city column from the records themselves, install the `us311` command (see the main README) and fetch those cities from their own portals. This takes a few hours, and no account:
 
 ```bash
+us311 fetch $(awk -F, '$7 == 1 {print $2}' verification/screened_cohort_ledger.csv) --year 2025 --format parquet --folder downloads
 python scripts/replay_downloads.py verification/screened_cohort_ledger.csv downloads/*.parquet
 ```
 
-It counts only 2025, needs no other data and takes under two minutes for all 46 cities. All medians but two come within 0.2 of the ledger's. The share of requests with photos cannot be rebuilt, because downloads leave photo links out. The share with a ZIP code comes out 0.9 points higher, because a download cannot show that a city's ZIP code column is empty.
+Cities keep changing their data. On December 27, 2026, 41 of the 48 still listed exactly as many requests for 2025 as in the ledger, and only Cleveland, which had removed a quarter of them, differed by more than 1.1%. For the copies we archived, download those cities with all years as Parquet from <https://kripon.com/us> (free account).
+
+The second command counts only 2025, needs no other data and takes under two minutes for all 48 cities. All medians but two come within 0.2 of the ledger's. The share of requests with photos cannot be rebuilt, because downloads leave photo links out. The share with a ZIP code comes out 0.9 points higher, because a download cannot show that a city's ZIP code column is empty.
 
 **Restricted feeds.** We catalog 169 feeds and do not redistribute 50 of them, because of vendor hosting or copyright, terms that forbid reuse, or residents' contact details. All 50 appear in the same way in every file: `restricted`, with no name, identifier, address or reason. Saying which reason applies would point to the feeds that expose residents.
 

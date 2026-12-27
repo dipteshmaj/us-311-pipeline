@@ -17,10 +17,11 @@ PATH = Path(__file__).resolve().parent / "private_rules.json"
 
 def _load(path: Path) -> dict:
     if not path.exists():
-        logger.warning(
-            "%s is missing: license, terms-of-use and single-feed contact "
-            "rules are off", path.name,
-        )
+        if __package__ != "us311":  # the installed command never has this file
+            logger.warning(
+                "%s is missing: license, terms-of-use and single-feed contact "
+                "rules are off", path.name,
+            )
         return {}
     with open(path, encoding="utf-8") as handle:
         return json.load(handle)

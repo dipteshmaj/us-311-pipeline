@@ -484,12 +484,31 @@ def stream_csv(specs: list):
             )
 
 
+def feed_spec(src: dict, parquet_path, fields: list, year: int) -> dict:
+    """What to stream for one feed and year, for `stream_csv` and `stream_parquet`."""
+    place, url = f"{src['jurisdiction']}, {src['state'] or ''}", src.get("dataset_url")
+    return {
+        "parquet_path": Path(parquet_path), "fields": fields,
+        "place_geoid": src["place_geoid"] or src["county_fips"],
+        "city": src["jurisdiction"], "state": src["state"] or "", "year": year,
+        "source_attribution": (f"{place} ({url})" if url else place)[:300],
+        "source_meta": src,
+    }
+
+
 def _spec_batches(spec: dict):
-    return iter_normalized_batches(
+    left = spec.get("limit")  # None streams every row
+    for batch in iter_normalized_batches(
         spec["parquet_path"], spec["fields"], spec["place_geoid"],
         spec["city"], spec["state"], spec["year"],
         source_attribution=spec.get("source_attribution"),
-    )
+    ):
+        if left is not None:
+            batch = {name: values[:left] for name, values in batch.items()}
+            left -= len(batch["city"])
+        yield batch
+        if left == 0:
+            return
 
 
 class _Outbox(io.RawIOBase):
@@ -656,18 +675,10 @@ def feed_files(geoid: str, years: str = "all", county: bool = False) -> list:
             held = [r for r in held if str(r["year"]) == years]
         if not held:
             raise missing
-        place = f"{src['jurisdiction']}, {src['state'] or ''}"
-        url = src.get("dataset_url")
-        return [{
-            "parquet_path": Path(r["parquet_path"]),
-            "fields": [dict(f) for f in conn.execute(
-                "SELECT raw_name, raw_type, canonical_field, field_index "
-                "FROM schema_fields_311 WHERE source_id = ? AND table_key = ? "
-                "ORDER BY field_index", (src["source_id"], r["table_key"]))],
-            "place_geoid": geoid, "city": src["jurisdiction"],
-            "state": src["state"] or "", "year": r["year"],
-            "source_attribution": (f"{place} ({url})" if url else place)[:300],
-            "source_meta": src,
-        } for r in sorted(held, key=lambda r: r["year"])]
+        return [feed_spec(src, r["parquet_path"], [dict(f) for f in conn.execute(
+            "SELECT raw_name, raw_type, canonical_field, field_index "
+            "FROM schema_fields_311 WHERE source_id = ? AND table_key = ? "
+            "ORDER BY field_index", (src["source_id"], r["table_key"]))], r["year"])
+            for r in sorted(held, key=lambda r: r["year"])]
     finally:
         conn.close()

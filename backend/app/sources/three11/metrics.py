@@ -10,12 +10,15 @@ computing both cross-city normalized metrics and city-unique column profiles.
 import array
 from collections import Counter
 from datetime import datetime, timezone
+import logging
 from pathlib import Path
 import random
 import re
 import statistics
 
 from . import canonical, private_rules
+
+logger = logging.getLogger(__name__)
 
 try:
     import numpy as _np
@@ -903,6 +906,7 @@ class ParquetStreamWriter:
         table = pa.Table.from_pydict(cols_data, schema=self.writer.schema)
         self.writer.write_table(table)
         self.rows_written += len(rows)
+        logger.debug("%d rows so far", self.rows_written)
 
     def close(self) -> int:
         if self.writer is not None:

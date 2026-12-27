@@ -487,6 +487,39 @@ def harvest_source(src: dict) -> tuple:
     return src, results
 
 
+def read_feed(src: dict, years=()) -> tuple:
+    """
+    One catalog entry as its portal has it now: (tables, {table_key: columns},
+    tables that could not be read). Looks for the table of a year in `years`
+    that the catalog does not list yet.
+    """
+    def _read(todo):
+        with concurrent.futures.ThreadPoolExecutor(6) as pool:
+            parts = pool.map(lambda t: harvest_source({**src, "tables": [t]})[1], todo)
+            return [table for part in parts for table in part]
+
+    found = _read(src["tables"])
+    unread = {meta["table_key"] for meta, fields in found if not fields}
+    if unread:
+        again = [t for t in src["tables"] if any(k.startswith(t["key"]) for k in unread)]
+        found = [(m, f) for m, f in found if f] + _read(again)
+    tables = {m["table_key"]: {"row_count": None, **m} for m, f in found if f}
+    columns = {m["table_key"]: f for m, f in found if f}
+    with httpx.Client(headers=HEADERS, timeout=TIMEOUT, follow_redirects=True) as client:
+        for year in years:
+            if tables and not normalize.tables_to_read(
+                    src["source_id"], list(tables.values()), year, True):
+                try:
+                    newer = _same_table_next_year(client, src, list(tables.values()), year)
+                except (httpx.HTTPError, ValueError, KeyError):
+                    newer = []
+                for meta, fields in newer:
+                    tables[meta["table_key"]] = {"row_count": None, **meta}
+                    columns[meta["table_key"]] = fields
+    return list(tables.values()), columns, [
+        m for m, f in found if not f and m["table_key"] not in tables]
+
+
 def seed_normalization_map(conn) -> None:
     """Persist every raw_name -> canonical_field mapping seen in the DB."""
     rows = conn.execute(

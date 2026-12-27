@@ -1,8 +1,9 @@
 """
-Rebuild the cohort medians from row files downloaded from the portal.
+Rebuild the cohort medians from the cities' requests.
 
-Download the 48 open cohort cities as Parquet with all years from
-https://kripon.com/us, in one file or many, put them in one folder and run:
+Fetch the 48 open cohort cities for 2025 as Parquet with the `us311` command, or
+download them with all years from https://kripon.com/us, put the files in one
+folder and run:
 
     python scripts/replay_downloads.py verification/screened_cohort_ledger.csv downloads/*.parquet
 

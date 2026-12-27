@@ -1,5 +1,6 @@
-"""Tests for the unattended 311 refresh, run against a small fake data portal."""
+"""Tests for the unattended 311 refresh and the `us311` command, run against a small fake data portal."""
 
+import csv
 from datetime import date, datetime, timedelta, timezone
 import io
 import json
@@ -7,6 +8,7 @@ from pathlib import Path
 import re
 import shutil
 import sys
+from types import SimpleNamespace
 from urllib.parse import parse_qs
 import zipfile
 
@@ -16,7 +18,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 
 from app.sources.three11 import (  # noqa: E402
-    db, export_rows, metrics, normalize, portal_rows, refresh, schema_harvest,
+    cli, db, export_rows, metrics, normalize, portal_rows, refresh, schema_harvest,
     year_files,
 )
 
@@ -34,6 +36,7 @@ class FakePortal:  # pylint: disable=too-few-public-methods
         self.asked = []
         self.fails_after = {}  # {address: rows served before every page fails}
         self.uncounted = set()  # addresses that never answer a row count
+        self.large = {}  # {address: whether it really sends the large pages it offers}
 
     def __call__(self, request):
         url = str(request.url).split("?", 1)[0]
@@ -48,6 +51,9 @@ class FakePortal:  # pylint: disable=too-few-public-methods
         if not url.endswith("/query"):
             return httpx.Response(200, json={
                 "name": layer.split("/")[-3], "maxRecordCount": 20,
+                "advancedQueryCapabilities": {
+                    "supportsPagination": True,
+                    "supportsMaxRecordCountFactor": layer in self.large},
                 "fields": [{"name": n, "type": TYPES.get(n, "esriFieldTypeString")}
                            for n in names]})
         years = re.findall(r"'(\d{4})-01-01", ask["where"])
@@ -62,9 +68,11 @@ class FakePortal:  # pylint: disable=too-few-public-methods
                 else {"count": len(rows)}))
         self.asked.append(ask["outFields"])
         start = int(ask.get("resultOffset", 0))
-        if start >= self.fails_after.get(layer, 10**9):
+        factor = int(ask.get("maxRecordCountFactor", 1))
+        if start >= self.fails_after.get(layer, 10**9) or (
+                factor > 1 and not self.large[layer]):
             return httpx.Response(200, json={"error": {"code": 504}})
-        page = rows[start:start + int(ask["resultRecordCount"])]
+        page = rows[start:start + min(int(ask["resultRecordCount"]), 20 * factor)]
         return httpx.Response(200, json={
             "features": [{"attributes": r} for r in page],
             "exceededTransferLimit": start + len(page) < len(rows)})
@@ -161,7 +169,7 @@ def test_refresh_keeps_what_feeds_drop_and_what_failed_pulls_would_lose(tmp_path
     # Two of four feeds fail, so this run does not count as the monthly one.
     out = refresh.run_refresh(tmp_path / "none.db", live, folder, workers=2, now=DEC)
     assert (out["kind"], out["status"]) == ("monthly", "partial")
-    assert list(out["problems"]) == ["city_0000002 2026", "city_0000004 2026"]
+    assert sorted(out["problems"]) == ["city_0000002 2026", "city_0000004 2026"]
 
     # 30 requests left the feed: they stay, and the others got their new status.
     row, table = _archive(live, "city_0000001")
@@ -380,6 +388,18 @@ def test_a_feed_with_very_many_columns_is_read(tmp_path, portal):
     assert "reporter_email" not in table.column_names
 
 
+def test_large_pages_are_used_only_where_a_server_sends_them(portal):
+    url = "https://gis.test/a/FeatureServer/0"
+    portal.layers[url] = (NAMES, _rows(range(130)))
+    tables, columns, _ = schema_harvest.read_feed(_entry("Troy", "OH", "3977504", url))
+    # Large pages: 100 + 30 rows, and a last look that finds nothing more.
+    for offered, pages in (({}, 7), ({url: True}, 3), ({url: False}, 8)):
+        portal.large, portal.asked = offered, []
+        acc, _, total, error = portal_rows.read_table(
+            {"access_method": "arcgis"}, tables[0], columns["main"], None, None, 2026)
+        assert (acc.total_rows, total, error, len(portal.asked)) == (130, 130, None, pages)
+
+
 def test_dates_in_words_and_old_encodings_are_read(tmp_path, portal):
     live, folder = tmp_path / "us_311.db", tmp_path / "parquet_311"
     folder.mkdir()
@@ -404,6 +424,13 @@ def test_dates_in_words_and_old_encodings_are_read(tmp_path, portal):
     assert table.num_rows == 40 and all("2026" in d for d in table["opened"].to_pylist())
     _, table = _archive(live, "city_0000002")
     assert set(table["topic"].to_pylist()) == {"Driver\u2019s License"}
+
+
+def test_lines_of_a_csv_file_may_end_in_any_way():
+    parts = (b"id,topic\r", b"\n1,Trash\r2,", b"Noise\n3,Ice\r")
+    lines = portal_rows._csv_lines(  # pylint: disable=protected-access
+        SimpleNamespace(iter_bytes=lambda: iter(parts)))
+    assert list(lines) == ["id,topic", "1,Trash", "2,Noise", "3,Ice"]
 
 
 def test_a_busy_portal_is_asked_again_and_its_last_answer_is_reported(monkeypatch):
@@ -524,3 +551,89 @@ def test_parquet_downloads_start_before_every_year_is_read(tmp_path):
     table = metrics.pq.read_table(whole)
     assert table["dataset_year"].to_pylist() == [2026] * 5 + [2027] * 5
     assert table.schema.metadata[b"dataset_year"] == b"2026,2027"
+
+
+def _entry(name, state, geoid, url="https://gis.test/a/FeatureServer/0", **more):
+    return {
+        "source_id": f"city_{geoid}", "jurisdiction": name, "state": state,
+        "place_geoid": geoid, "county_fips": None, "access_method": "arcgis",
+        "dataset_scope": "comprehensive_active", "dataset_name": "Requests",
+        "dataset_url": url, "tables": [{"key": "main", "year": "current", "name": "Requests",
+                                        "url": url, "kind": "arcgis"}], **more}
+
+
+def test_the_command_saves_clean_files(tmp_path, portal, monkeypatch, capsys):
+    url = "https://gis.test/oh/FeatureServer/0"
+    portal.layers[url] = (NAMES, _rows(range(60)) + _rows(range(60, 100), year=2025))
+    monkeypatch.setattr(schema_harvest, "load_catalog", lambda: [
+        _entry("Springfield (balance)", "OH", "3974118", url, dataset_scope="partial_subset")])
+
+    assert cli.main(["fetch", "springfield oh", "--year", "2026", "--folder", f"{tmp_path}/a"]) == 0
+    text = (tmp_path / "a/springfield_oh_311_2026.csv").read_text(encoding="utf-8")
+    rows = list(csv.DictReader(io.StringIO(text)))
+    assert (tuple(rows[0]), len(rows)) == (export_rows.CANONICAL_ROW_COLUMNS, 60)
+    assert "@" not in text
+    said = capsys.readouterr().out
+    assert "Springfield, OH: saved 60 requests from 2026" in said and "some kinds" in said
+
+    # Several years share one file; a year without requests is named.
+    assert cli.main(["fetch", "3974118", "--year", "2024-2026", "--limit", "7",
+                     "--format", "parquet", "--folder", f"{tmp_path}/b"]) == 0
+    table = metrics.pq.read_table(tmp_path / "b/springfield_oh_311_2025-2026.parquet")
+    assert table["dataset_year"].to_pylist() == [2025] * 7 + [2026] * 7
+    assert "no requests from 2024" in capsys.readouterr().err
+
+    # One failure is tried again.
+    real, calls = normalize.process_source, []
+
+    def _fails_once(*args):
+        calls.append(args)
+        return real(*args) if len(calls) > 1 else {"status": "error", "error": "HTTP 503"}
+
+    monkeypatch.setattr(normalize, "process_source", _fails_once)
+    assert cli.main(["fetch", "Springfield", "--year", "2026", "--folder", f"{tmp_path}/a"]) == 0
+    assert len(calls) == 2
+
+    # A server that keeps stopping halfway leaves no file, not even a part of one.
+    portal.fails_after[url] = 40
+    assert cli.main(["fetch", "Springfield", "--year", "2026", "--folder", f"{tmp_path}/c"]) == 1
+    assert "incomplete: 40 of 60 rows" in capsys.readouterr().err
+    assert not list((tmp_path / "c").glob("*"))
+
+
+def test_the_command_finds_places_by_the_names_people_use():
+    feeds = [_entry(*x) for x in (
+        ("Nashville-Davidson (balance)", "TN", "4752006"), ("St. Louis", "MO", "2965000"),
+        ("Kansas City", "MO", "2938000"), ("New York", "NY", "3651000"),
+        ("Miami", "FL", "1245000"), ("Miami-Dade County", "FL", "12086"),
+        ("Richmond", "CA", "0660620"), ("Richmond", "VA", "5167000"))]
+    for asked, found in (
+        ("Nashville, TN", "4752006"), ("saint louis", "2965000"), ("New York City, NY", "3651000"),
+        ("Miami, FL", "1245000"), ("miami-dade county", "12086"), ("Richmond, VA", "5167000"),
+        ("2938000", "2938000"),
+    ):
+        assert cli.find_feed(asked, feeds)["place_geoid"] == found
+    for asked, why in (("Richmond", "Richmond, CA or Richmond, VA"),
+                       ("Kansas Cty, MO", "Similar: Kansas City, MO")):
+        with pytest.raises(cli.FetchError, match=why):
+            cli.find_feed(asked, feeds)
+
+
+def test_a_feed_is_read_again_and_its_newest_yearly_table_is_found(portal, monkeypatch):
+    new = "https://gis.test/Requests_2027/FeatureServer/0"
+    portal.layers[new] = (NAMES, _rows(range(30), year=2027))
+    old = new.replace("2027", "2026")
+    src = _entry("Troy", "OH", "3977504", tables=[
+        {"key": "2026", "year": "2026", "name": "Requests 2026", "url": old, "kind": "arcgis"}])
+    asked, real = [], schema_harvest.harvest_table
+
+    def _busy_at_first(client, tbl):
+        asked.append(tbl["url"])
+        if asked.count(old) == 2:
+            portal.layers[old] = (NAMES, _rows(range(30)))
+        return real(client, tbl)
+
+    monkeypatch.setattr(schema_harvest, "harvest_table", _busy_at_first)
+    tables, columns, unread = schema_harvest.read_feed(src, (2027,))
+    assert [t["table_url"] for t in tables] == [old, new] and not unread
+    assert set(columns) == {"2026", "2027_found"}

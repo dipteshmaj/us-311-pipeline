@@ -1,0 +1,25 @@
+name: Install and test
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.10", "3.14"]
+    runs-on: ${{ matrix.os }}
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
+      with:
+        python-version: ${{ matrix.python-version }}
+    - run: pip install . -r requirements.txt
+    - run: pytest -q tests
+    - run: us311 list --state CA
+    # City servers can be down, so real downloads run only when started by hand.
+    - if: github.event_name == 'workflow_dispatch'
+      run: us311 fetch "Bend, OR" "Pittsburgh, PA" "Milwaukee, WI" --limit 1000 --folder data
