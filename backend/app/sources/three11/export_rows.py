@@ -123,22 +123,29 @@ def _clean_str(val, max_len: int = 120):
 
 
 def _iso_ts(val):
+    """
+    The parsed time and its text for the export. The text keeps the city's own
+    clock and adds nothing: no "Z", because many cities publish local times,
+    some of them marked as UTC, and no midnight when only a date is published.
+    """
     if val is None:
         return None, None
-    if isinstance(val, str):
-        s = val.strip()
-        if not s:
-            return None, None
-        if len(s) >= 19 and _ISO_FAST_RE.match(s):
-            try:
-                iso_base = s[:10] + "T" + s[11:19]
-                return datetime.fromisoformat(iso_base), iso_base + "Z"
-            except ValueError:
-                pass
+    text = str(val).strip()
+    if not text:
+        return None, None
+    if _ISO_FAST_RE.match(text):
+        try:
+            iso_base = text[:10] + "T" + text[11:19]
+            return datetime.fromisoformat(iso_base), iso_base
+        except ValueError:
+            pass
     dt = metrics.parse_timestamp(val)
-    if dt is not None:
-        return dt.replace(tzinfo=None), dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-    return None, _clean_str(val, 40)
+    if dt is None:
+        return None, _clean_str(val, 40)
+    dt = dt.replace(tzinfo=None)
+    # A date is written with separators; a bare number is a Unix time.
+    day_only = ":" not in text and re.search(r"\d[-/]\d", text)
+    return dt, dt.strftime("%Y-%m-%d" if day_only else "%Y-%m-%dT%H:%M:%S")
 
 
 # Housing and homelessness requests can point to one household or person. The
@@ -281,7 +288,10 @@ def iter_normalized_batches(
     batch_size: int = 10000,
     source_attribution: str = None,
 ):
-    """Yield columnar dicts matching `CANONICAL_ROW_COLUMNS` in bounded batches."""
+    """
+    Yield columnar dicts matching `CANONICAL_ROW_COLUMNS` in bounded batches.
+    `year` is None for a feed without dates: nobody knows its requests' year.
+    """
     pf = metrics.open_parquet(parquet_path)
     pq_names = set(pf.schema_arrow.names)
     slots = _select_slot_map(fields, pq_names)
@@ -442,7 +452,7 @@ def iter_normalized_batches(
             "place_geoid": [place_geoid] * n,
             "city": [city] * n,
             "state": [state] * n,
-            "dataset_year": [int(year)] * n,
+            "dataset_year": [year] * n,
             "request_id": o_id,
             "created_at": o_cr,
             "closed_at": o_cl,
@@ -541,9 +551,10 @@ def stream_parquet(specs: list):
     geoids = {str(s["place_geoid"]) for s in specs}
     meta = {
         "portal": "https://kripon.com/us",
-        "schema_version": "kripon-311-canonical-v1",
+        "schema_version": "kripon-311-canonical-v2",
         "city_count": str(len(geoids)),
-        "dataset_year": ",".join(str(y) for y in sorted({s["year"] for s in specs})),
+        "dataset_year": ",".join(
+            str(y) for y in sorted({s["year"] for s in specs if s["year"]})),
     }
     if len(geoids) == 1:
         only = specs[0]
@@ -583,7 +594,7 @@ def _column_names(conn, source_id: str) -> list:
 def downloadable_feeds(counties: bool = False) -> list:
     """
     Every city (or county) whose rows can be downloaded: the year the site
-    shows, its rows, and all `years` we hold.
+    shows, its rows, and all `years` we hold. A year is None without dates.
     """
     conn = queries.open_readonly()
     if conn is None:
@@ -602,9 +613,10 @@ def downloadable_feeds(counties: bool = False) -> list:
             f"ORDER BY s.source_id, {queries.ARCHIVE_ORDER}",
             (queries.latest_complete_year(),),
         ).fetchall()
-        out = []
+        months, out = queries.months_with_requests(conn), []
         for sid, group in itertools.groupby(rows, key=lambda r: r["source_id"]):
-            held = [dict(r) for r in group if Path(r["parquet_path"]).is_file()]
+            held = [{**r, "year": queries.true_year(r, months)}
+                    for r in group if Path(r["parquet_path"]).is_file()]
             if not held or queries.is_redistribution_restricted(
                     held[0], _column_names(conn, sid)):
                 continue
@@ -626,7 +638,7 @@ def downloadable_feeds(counties: bool = False) -> list:
                     shown["total_year_rows"]),
                 "years": sorted(
                     ({"year": r["year"], "rows": r["rows_archived"]} for r in held),
-                    key=lambda y: y["year"]),
+                    key=lambda y: y["year"] or 0),
             })
         name = "county" if counties else "city"
         return sorted(out, key=lambda f: (f[name].lower(), f["state"]))
@@ -663,8 +675,9 @@ def feed_files(geoid: str, years: str = "all", county: bool = False) -> list:
             raise NotDownloadable(
                 403, f"per-call 311 download disabled for this {kind} pending "
                 "upstream publisher redistribution or PII clearance")
-        held = [r for r in conn.execute(
-            "SELECT year, table_key, parquet_path FROM archives_311 "
+        months = queries.months_with_requests(conn)
+        held = [{**r, "year": queries.true_year(r, months)} for r in conn.execute(
+            "SELECT source_id, year, table_key, parquet_path FROM archives_311 "
             "WHERE source_id = ? AND extract_status = 'ok' "
             f"AND parquet_path IS NOT NULL ORDER BY {queries.ARCHIVE_ORDER}",
             (src["source_id"], queries.latest_complete_year()),
@@ -679,6 +692,6 @@ def feed_files(geoid: str, years: str = "all", county: bool = False) -> list:
             "SELECT raw_name, raw_type, canonical_field, field_index "
             "FROM schema_fields_311 WHERE source_id = ? AND table_key = ? "
             "ORDER BY field_index", (src["source_id"], r["table_key"]))], r["year"])
-            for r in sorted(held, key=lambda r: r["year"])]
+            for r in sorted(held, key=lambda r: r["year"] or 0)]
     finally:
         conn.close()

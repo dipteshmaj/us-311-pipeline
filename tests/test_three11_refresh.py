@@ -18,8 +18,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 
 from app.sources.three11 import (  # noqa: E402
-    cli, db, export_rows, metrics, normalize, portal_rows, refresh, schema_harvest,
-    year_files,
+    cli, db, export_rows, metrics, normalize, portal_rows, queries, refresh,
+    schema_harvest, year_files,
 )
 
 DEC = datetime(2026, 12, 20, tzinfo=timezone.utc)
@@ -205,9 +205,30 @@ def test_refresh_keeps_what_feeds_drop_and_what_failed_pulls_would_lose(tmp_path
     # failed are read again until next month.
     assert refresh.plan_run(conn, DEC)[0] == "monthly"
     conn.execute("UPDATE refresh_runs_311 SET status = 'ok'")
+    db.record_refresh_run(conn, {
+        "started_at": "2026-12-20T09", "finished_at": "2026-12-20T10",
+        "target_years": "2025", "status": "ok", "notes": "chosen; 0 rows"})
     assert refresh.plan_run(conn, DEC) == ("weekly", [
         (2026, ["city_0000001", "city_0000002", "city_0000004"])])
     assert refresh.plan_run(conn, datetime(2027, 1, 5))[0] == "monthly"
+    conn.close()
+
+
+def test_a_chosen_year_is_read_even_when_we_hold_a_part_of_it(tmp_path, portal):
+    live, folder = tmp_path / "us_311.db", tmp_path / "parquet_311"
+    folder.mkdir()
+    conn = db.connect(live)
+    url = _add_feed(conn, folder, portal, "city_0000001", held=_rows(range(60)), listed=[])
+    conn.close()
+    for ids in (range(30), range(20, 80)):
+        portal.layers[url] = (NAMES, _rows(ids, year=2025))
+        out = refresh.run_refresh(tmp_path / "none.db", live, folder, now=DEC,
+                                  chosen=[(2025, ["city_0000001"])])
+        assert (out["kind"], out["status"], out["problems"]) == ("chosen", "ok", {})
+    assert _archive(live, "city_0000001", 2025)[1].num_rows == 80
+    conn = db.connect(live)
+    assert queries.preferred_years(conn) == {"city_0000001": 2025}
+    assert refresh.plan_run(conn, DEC)[0] == "monthly"
     conn.close()
 
 
@@ -520,7 +541,7 @@ def test_older_files_keep_their_columns_when_a_publisher_renames_one(tmp_path):
         "SELECT * FROM schema_fields_311 WHERE table_key = ?", (key,))]
     batch = next(export_rows.iter_normalized_batches(
         tmp_path / "city_0000001_2026.parquet", fields, "1", "A", "OH", 2026))
-    assert batch["created_at"][0] == "2026-01-10T08:00:00Z"
+    assert batch["created_at"][0] == "2026-01-10T08:00:00"
     assert json.loads(fields[0]["sample_values_json"]) == ["x"]
     conn.close()
 
@@ -593,6 +614,16 @@ def test_the_command_saves_clean_files(tmp_path, portal, monkeypatch, capsys):
     monkeypatch.setattr(normalize, "process_source", _fails_once)
     assert cli.main(["fetch", "Springfield", "--year", "2026", "--folder", f"{tmp_path}/a"]) == 0
     assert len(calls) == 2
+
+    # Nobody knows the year of requests without dates.
+    bare = ("sr_number", "status", "complaint_type")
+    dated = portal.layers[url]
+    portal.layers[url] = (bare, [{n: row[n] for n in bare} for row in _rows(range(30))])
+    assert cli.main(["fetch", "Springfield", "--folder", f"{tmp_path}/d"]) == 0
+    text = (tmp_path / "d/springfield_oh_311.csv").read_text(encoding="utf-8")
+    assert [r["dataset_year"] for r in csv.DictReader(io.StringIO(text))] == [""] * 30
+    assert "saved 30 requests (they have no dates)" in capsys.readouterr().out
+    portal.layers[url] = dated
 
     # A server that keeps stopping halfway leaves no file, not even a part of one.
     portal.fails_after[url] = 40

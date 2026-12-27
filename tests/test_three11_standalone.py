@@ -3,6 +3,7 @@
 from collections import Counter
 import csv
 import json
+import math
 from pathlib import Path
 from statistics import median
 import sys
@@ -16,6 +17,7 @@ from app.sources.three11 import (  # noqa: E402
 )
 
 import replay_downloads  # noqa: E402
+import request_clocks  # noqa: E402
 
 FILES = ROOT / "verification"
 ROW_LEVEL = ("comprehensive_active", "comprehensive_archived", "partial_subset")
@@ -110,6 +112,27 @@ def test_replay_script_rebuilds_metrics_from_a_download(tmp_path, capsys, monkey
         "replay", str(FILES / "screened_cohort_ledger.csv"), str(download)])
     replay_downloads.main()
     assert "1 of 48 downloadable cohort cities" in capsys.readouterr().out
+
+
+def test_the_hours_of_the_requests_tell_the_clock(tmp_path, capsys, monkeypatch):
+    # This city moves from local time to UTC in May. Its crews' nightly batch
+    # and the dates without a time say nothing about the clock.
+    usual = [round(20 * math.exp(share)) for share in request_clocks.USUAL_DAY]
+    rows = [
+        (f"2025-{month:02d}-10T{(hour + 4 * (month > 4)) % 24:02d}:30:00", "phone")
+        for month in range(1, 9) for hour, n in enumerate(usual) for _ in range(n)
+    ] + [("2025-02-10T03:30:00", "internal")] * 5000 + [("2025-03-10", None)] * 5000
+    path = tmp_path / "download.parquet"
+    metrics.pq.write_table(metrics.pa.table({
+        "place_geoid": ["3651000"] * len(rows), "city": ["New York"] * len(rows),
+        "state": ["NY"] * len(rows), "created_at": [r[0] for r in rows],
+        "canonical_channel": [r[1] for r in rows]}), path)
+    monkeypatch.setattr(sys, "argv", ["clocks", str(path)])
+    request_clocks.main()
+    found = [line.split(",")[3:] for line in capsys.readouterr().out.splitlines()[1:]]
+    assert found == [
+        ["2025-01", "2025-04", str(4 * sum(usual)), "local"],
+        ["2025-05", "2025-08", str(4 * sum(usual)), "UTC"]]
 
 
 def test_every_restricted_feed_looks_the_same(tmp_path, monkeypatch):

@@ -141,6 +141,27 @@ def preferred_years(conn) -> dict:
     return out
 
 
+# A yearly total or rate needs requests from (nearly) the whole year.
+WHOLE_YEAR_MONTHS = 10
+_YEARLY_METRICS = frozenset({"total_requests", "requests_per_1k"})
+
+
+def months_with_requests(conn) -> dict:
+    """{(source_id, year): months}, without the archives that have no dates."""
+    return {(r[0], r[1]): int(r[2]) for r in conn.execute(
+        "SELECT source_id, year, value_num FROM city_metrics_311 "
+        "WHERE metric_key = 'months_covered'")}
+
+
+def true_year(archive, months: dict):
+    """
+    The year of an archive, or None when its requests have no dates. Such an
+    archive is stored under the year it was first read in.
+    """
+    year = archive["year"]
+    return year if (archive["source_id"], year) in months else None
+
+
 def benchmark_year(conn) -> int:
     """The year cities are compared in: the one most feeds are shown with."""
     years = Counter(preferred_years(conn).values()).most_common(1)
@@ -202,14 +223,16 @@ def available_metric_keys() -> set:
 
 def metric_values(metric_key: str) -> dict:
     """
-    {place_geoid: value_num} across all US cities with data for `metric_key`.
-    Uses each city's latest complete annual dataset (falling back to YTD).
+    {place_geoid: value_num} across all US cities with data for `metric_key`,
+    from the year each city is shown with. Yearly totals and rates leave out
+    cities whose data cover only a part of that year, or have no dates.
     """
     conn = open_readonly()
     if conn is None:
         return {}
     try:
-        years = preferred_years(conn)
+        years, months = preferred_years(conn), months_with_requests(conn)
+        least = WHOLE_YEAR_MONTHS if metric_key in _YEARLY_METRICS else 0
         out = {}
         for r in conn.execute(
             "SELECT place_geoid, source_id, year, value_num "
@@ -218,7 +241,9 @@ def metric_values(metric_key: str) -> dict:
             "AND value_num IS NOT NULL ORDER BY place_geoid, year DESC",
             (metric_key,),
         ):
-            if years.get(r["source_id"], r["year"]) == r["year"]:
+            archive = (r["source_id"], r["year"])
+            if (years.get(r["source_id"], r["year"]) == r["year"]
+                    and months.get(archive, 0) >= least):
                 out.setdefault(r["place_geoid"], r["value_num"])
         return out
     except sqlite3.Error:
@@ -258,7 +283,7 @@ def _is_benchmark_cohort(scope: str, smode: str, rows_proc, total_year,
     if (rows_proc or 0) < 500 or (total_year and (rows_proc or 0) < total_year):
         return 0
     top3 = vals.get("top3_month_share")
-    if (vals.get("months_covered") or 0) < 10 or top3 is None:
+    if (vals.get("months_covered") or 0) < WHOLE_YEAR_MONTHS or top3 is None:
         return 0
     return int(top3 <= _MAX_TOP3_MONTH_SHARE)
 
@@ -429,8 +454,9 @@ def _load_city_311(place_geoid: str, full: bool = False):
             (sid, lcy),
         ).fetchall()
         arch = arch_rows[0] if arch_rows else None
+        months = months_with_requests(conn)
         available_years = sorted(
-            {r["year"] for r in arch_rows if r["year"]}, reverse=True
+            {true_year(r, months) for r in arch_rows} - {None}, reverse=True
         )
         year = arch["year"] if arch else None
         active_table = arch["table_key"] if arch else None
@@ -473,6 +499,8 @@ def _load_city_311(place_geoid: str, full: bool = False):
                     (sid, year),
                 ).fetchall()
             ]
+        if months.get((sid, year), 0) < WHOLE_YEAR_MONTHS:
+            metric_rows = [r for r in metric_rows if r["metric_key"] != "requests_per_1k"]
         val_map = {
             r["metric_key"]: r["value_num"]
             for r in metric_rows if r["value_num"] is not None
@@ -577,7 +605,9 @@ def _load_city_311(place_geoid: str, full: bool = False):
                 ),
             },
             "archive": {
-                "year": year, "table_key": active_table,
+                "year": true_year(arch, months),
+                "months_covered": months.get((sid, year), 0),
+                "table_key": active_table,
                 "sampling_mode": _sampling_mode(
                     src["access_method"], arch["rows_archived"], arch["total_year_rows"],
                 ),
@@ -855,19 +885,21 @@ def city_export_columns() -> tuple:
                 st_recog = vals["pct_closed"][2] if "pct_closed" in vals else None
                 p30 = vals.get("pct_closed_30d", (None, None, None))[0]
                 p90 = vals.get("pct_closed_90d", (None, None, None))[0]
+                mcov_raw = vals.get("months_covered", (None, None, None))[0]
+                mcov = int(mcov_raw) if mcov_raw is not None else None
+                if (mcov or 0) < WHOLE_YEAR_MONTHS:
+                    vals.pop("requests_per_1k", None)
                 r1k = vals.get("requests_per_1k", (None, None, None))[0]
                 has_cat = "distinct_categories" in vals
                 gen_sh = vals.get("cat_share_general_inquiry", (0.0, None, None))[0] or 0.0
                 net_r1k = round(r1k * (1.0 - gen_sh / 100.0), 3) if (r1k is not None and has_cat) else None
-                mcov_raw = vals.get("months_covered", (None, None, None))[0]
-                mcov = int(mcov_raw) if mcov_raw is not None else None
                 rows_proc = arch["rows_archived"] if arch else None
                 tot_yr = (arch["total_year_rows"] or arch["rows_archived"]) if arch else None
                 in_cohort = int(entry["year"] == group_year and _is_benchmark_cohort(
                     scope, smode, rows_proc, tot_yr,
                     {k: v[0] for k, v in vals.items()}))
                 out[gid] = [
-                    status, voice, portal, entry["year"], platform, smode,
+                    status, voice, portal, entry["year"] if mcov else None, platform, smode,
                     mcov, in_cohort, rows_proc, tot_yr, st_recog, p30, p90,
                     net_r1k, top_cat, vals.get("top_channel", (None, None, None))[1],
                 ] + [vals.get(k, (None, None, None))[0] for k in keys]

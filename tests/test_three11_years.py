@@ -3,6 +3,8 @@
 from pathlib import Path
 import sys
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 
 from app.sources.three11 import (  # noqa: E402
@@ -148,7 +150,32 @@ def test_export_hides_time_and_place_of_sensitive_rows(tmp_path):
     cols = ("request_id", "created_at", "closed_at", "days_to_close", "latitude")
     assert [batch[c][0] for c in cols] == [None, "2025-01-14", "2025-01-16", 2.0, 40.712]
     assert [batch[c][1] for c in cols] == [
-        "2", "2025-01-14T10:01:02Z", "2025-01-16T22:01:02Z", 2.5, 40.712345]
+        "2", "2025-01-14T10:01:02", "2025-01-16T22:01:02", 2.5, 40.712345]
+
+
+@pytest.mark.parametrize("published, exported", [
+    ("2025-01-14T10:01:02.000Z", "2025-01-14T10:01:02"),
+    ("2025-01-14 10:01:02+00", "2025-01-14T10:01:02"),
+    ("01/14/2025 10:01:02 PM", "2025-01-14T22:01:02"),
+    ("2025-01-14T00:00:00Z", "2025-01-14T00:00:00"),
+    ("1736812800000", "2025-01-14T00:00:00"),
+    ("2025-01-14", "2025-01-14"),
+    ("1/14/2025", "2025-01-14"),
+])
+def test_export_adds_no_time_zone_and_no_midnight(tmp_path, published, exported):
+    path = _write_rows(tmp_path / "x.parquet", [
+        {"id": "1", "created_date": published, "due_date": published, "type": "Pothole"}])
+    batch = next(export_rows.iter_normalized_batches(
+        path, _fields("id", "created_date", "due_date", "type"), "1", "A", "OH", 2025))
+    assert (batch["created_at"], batch["due_at"]) == ([exported], [exported])
+
+
+def _metrics(geoid, months=12, **values):
+    """Rows for `city_metrics_311`; an archive without dates has no months."""
+    return [
+        {"place_geoid": geoid, "metric_key": key, "value_num": float(value),
+         "metric_scope": "common", "metric_label": key}
+        for key, value in {"months_covered": months, **values}.items() if value]
 
 
 def test_county_table_hides_figures_of_restricted_counties(tmp_path, monkeypatch):
@@ -165,9 +192,8 @@ def test_county_table_hides_figures_of_restricted_counties(tmp_path, monkeypatch
             "source_id": sid, "table_key": "main", "year": 2025,
             "rows_archived": 7, "total_year_rows": 7, "is_complete_year": 1,
             "extract_status": "ok"})
-        db.replace_city_metrics(conn, sid, 2025, [{
-            "place_geoid": f"county:{fips}", "metric_key": "total_requests",
-            "value_num": 7.0, "metric_scope": "common", "metric_label": "Requests"}])
+        db.replace_city_metrics(
+            conn, sid, 2025, _metrics(f"county:{fips}", total_requests=7))
     conn.commit()
     conn.close()
     monkeypatch.setenv("US_311_DB_PATH", str(tmp_path / "us_311.db"))

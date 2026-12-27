@@ -153,6 +153,7 @@ DATE_FORMATS = (
     "%m-%d-%Y %H:%M:%S",
     "%m-%d-%Y",
     "%m/%d/%Y - %I:%M%p",
+    "%b %d %Y %I:%M%p",
     "%m/%d/%Y, %I:%M:%S %p",
     "%B %d, %Y at %I:%M %p",
 )

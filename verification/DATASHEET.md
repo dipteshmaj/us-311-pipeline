@@ -19,6 +19,7 @@ This follows Gebru et al. (2021), *Datasheets for Datasets*. Numbers are from De
 
 ## Processing and privacy
 - **Standard form:** 33 standard fields, checked timestamps, open or closed status, intake channel, and 14 issue categories. The rules are fixed code, so the same input always gives the same output.
+- **Times:** kept as each place publishes them, without a time zone. About half of the feeds use local time and half UTC, some with a wrong label, and four changed over time; `request_clocks.csv` lists the clock of each. A request's opening and closing times use the same clock, so durations hold, except by a few hours when a request spans such a change.
 - **Contact columns:** columns that hold a resident's name, email, phone or address are dropped when a feed is archived.
 - **Housing and homelessness:** a request can point to one household or person. Any exported row about them, by category, raw label or agency, loses its request ID and time of day, and its coordinates are rounded to three decimals (about 111 m of latitude).
 - **Never exported:** free text, street addresses, photos, employee names and columns we do not standardize. A scan of 287,434 free-text rows in 59 cities found email patterns in 0.102% and phone patterns in 0.836%.

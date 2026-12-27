@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "us311"
-version = "1.0.0"
+version = "1.0.1"
 description = "Fetch 311 service requests from US cities and counties in one clean layout"
 readme = "README.md"
 requires-python = ">=3.10"

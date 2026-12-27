@@ -16,6 +16,9 @@ refresh:
 The first good run of a month reads every active feed. The other weekly runs
 read only feeds that stop listing requests within weeks (`monthly_loss`),
 because a monthly visit would miss some, and feeds that failed last time.
+
+`--add city_3710740:2024` reads a chosen year of a feed instead, such as an
+older full year when the newest one stops in March.
 """
 
 import argparse
@@ -57,7 +60,7 @@ def plan_run(conn: sqlite3.Connection, now: datetime) -> tuple:
             "WHERE year >= ? AND monthly_loss > ?", (last, WEEKLY_LOSS))}
         notes = conn.execute(
             "SELECT notes FROM refresh_runs_311 WHERE status = 'ok' "
-            "ORDER BY run_id DESC LIMIT 1").fetchone()[0]
+            "AND notes NOT LIKE 'chosen%' ORDER BY run_id DESC LIMIT 1").fetchone()[0]
         again.update(re.findall(r"(\w+) \d{4}: ", notes))
         ids = [i for i in ids if i in again]
     held = {r[0] for r in conn.execute(
@@ -71,7 +74,8 @@ def plan_run(conn: sqlite3.Connection, now: datetime) -> tuple:
     return kind, [(y, i) for y, i in ((last, unfinished), (now.year, ids)) if i]
 
 
-def _read_feeds(staging_db, us_data_db, stage_dir, plan, workers) -> dict:
+def _read_feeds(staging_db, us_data_db, stage_dir, plan, workers,
+                preserve_frozen=True) -> dict:
     """Read every planned (year, feeds) into `stage_dir`, retrying failures once."""
     out = {"archives_written": 0, "rows_kept": 0, "failed": {}, "unread": {}}
     for year, ids in plan:
@@ -83,7 +87,7 @@ def _read_feeds(staging_db, us_data_db, stage_dir, plan, workers) -> dict:
             res = normalize.run(
                 db_path=staging_db, us_db_path=us_data_db, parquet_dir=stage_dir,
                 only_sources=todo, workers=workers, target_year=year,
-                strict_year=True)
+                strict_year=True, preserve_frozen=preserve_frozen)
             out["archives_written"] += res["processed_ok"]
             out["rows_kept"] += res["rows_kept"]
             todo = list(res["failed"])
@@ -136,13 +140,16 @@ def _publish(staging_db: Path, live_db: Path, stage_dir: Path, pq_dir: Path) -> 
 
 def run_refresh(us_data_db: Path, us_311_db: Path, parquet_dir: Path = None,
                 workers: int = 4, dry_run: bool = False,
-                now: datetime = None) -> dict:
-    """Run one refresh; on any error the live files stay exactly as they were."""
+                now: datetime = None, chosen: list = None) -> dict:
+    """
+    Run one refresh; on any error the live files stay exactly as they were.
+    `chosen` replaces its plan with [(year, source IDs), ...].
+    """
     now = now or datetime.now(timezone.utc)
     pq_dir = Path(parquet_dir) if parquet_dir else us_311_db.parent / "parquet_311"
     stage_dir, staging_db = pq_dir / ".refresh", us_311_db.with_suffix(".db.staging")
     conn = db.connect(us_311_db)
-    kind, plan = plan_run(conn, now)
+    kind, plan = ("chosen", chosen) if chosen else plan_run(conn, now)
     conn.close()
     if dry_run or not plan:
         return {"status": "dry_run" if dry_run else "nothing to do",
@@ -156,7 +163,8 @@ def run_refresh(us_data_db: Path, us_311_db: Path, parquet_dir: Path = None,
     stage_dir.mkdir(parents=True)
     shutil.copy2(us_311_db, staging_db)
     try:
-        out = _read_feeds(staging_db, us_data_db, stage_dir, plan, workers)
+        out = _read_feeds(staging_db, us_data_db, stage_dir, plan, workers,
+                          preserve_frozen=not chosen)
         problems = {**{k: f"columns: {v}" for k, v in out["unread"].items()},
                     **out["failed"]}
         planned = sum(len(ids) for _, ids in plan)
@@ -320,7 +328,13 @@ def main(argv=None) -> int:
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--recompute-parquet", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--add", nargs="+", default=[], metavar="SOURCE_ID:YEAR",
+                        help="read only these years of these feeds")
     args = parser.parse_args(argv)
+    chosen = {}
+    for item in args.add:
+        source_id, year = item.split(":")
+        chosen.setdefault(int(year), []).append(source_id)
     if args.recompute_parquet:
         res = recompute_from_parquet(
             args.us_311_db, args.us_data_db, workers=args.workers)
@@ -328,7 +342,7 @@ def main(argv=None) -> int:
         res = run_refresh(
             us_data_db=args.us_data_db, us_311_db=args.us_311_db,
             parquet_dir=args.parquet_dir, workers=args.workers,
-            dry_run=args.dry_run,
+            dry_run=args.dry_run, chosen=sorted(chosen.items()),
         )
     logger.info("311 refresh result: %s", res)
     return int(res.get("status") == "partial")

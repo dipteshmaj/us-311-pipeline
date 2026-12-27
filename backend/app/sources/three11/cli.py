@@ -139,10 +139,12 @@ def fetch(feed: dict, years=(), file_format: str = "csv", folder=".",
                     f" (one of its tables could not be read: {failed})" if failed else ""))
                 continue
             fields = columns[got["table_key"]]
+            has_dates = any(year_files.years_in_file(got["parquet_path"], fields))
             specs.append({**export_rows.feed_spec(
-                feed, got["parquet_path"], fields, got["year"]), "limit": limit})
+                feed, got["parquet_path"], fields, got["year"] if has_dates else None),
+                "limit": limit})
             rows += min(got["rows"], limit or got["rows"])
-            if any(year_files.years_in_file(got["parquet_path"], fields)):
+            if has_dates:
                 dated.add(got["year"])
         if not specs:
             raise FetchError("; ".join(problems))

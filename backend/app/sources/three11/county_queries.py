@@ -228,8 +228,9 @@ def county_profile(county_fips: str):
             (cp.get("website_url") if cp else None)
             if (restricted and _is_unsafe_url(raw_portal)) else raw_portal
         )
+        months = queries.months_with_requests(conn)
         available_years = sorted(
-            {r["year"] for r in arch_rows if r["year"]}, reverse=True
+            {queries.true_year(r, months) for r in arch_rows} - {None}, reverse=True
         )
         return {
             "source": {
@@ -268,7 +269,8 @@ def county_profile(county_fips: str):
                 ),
             },
             "archive": {
-                "year": year,
+                "year": queries.true_year(arch, months),
+                "months_covered": months.get((sid, year), 0),
                 "table_key": arch["table_key"],
                 "sampling_mode": _sampling_mode(
                     arch["rows_archived"], arch["total_year_rows"],
@@ -297,8 +299,9 @@ def state_311_summary(state_abbr: str):
         return None
     try:
         lcy = queries.latest_complete_year()
+        months = queries.months_with_requests(conn)
         city_rows = conn.execute(
-            "SELECT s.place_geoid, s.jurisdiction, s.dataset_scope, "
+            "SELECT s.source_id, s.place_geoid, s.jurisdiction, s.dataset_scope, "
             "a.year, a.rows_archived "
             "FROM sources_311 s "
             "JOIN archives_311 a "
@@ -313,7 +316,7 @@ def state_311_summary(state_abbr: str):
             cities_by_id.setdefault(r["place_geoid"], {
                 "place_geoid": r["place_geoid"],
                 "name": r["jurisdiction"],
-                "year": r["year"],
+                "year": queries.true_year(r, months),
                 "rows_archived": r["rows_archived"],
                 "dataset_scope": r["dataset_scope"],
             })
@@ -323,7 +326,7 @@ def state_311_summary(state_abbr: str):
         )
 
         county_rows = conn.execute(
-            "SELECT s.county_fips, s.jurisdiction, s.dataset_scope, "
+            "SELECT s.source_id, s.county_fips, s.jurisdiction, s.dataset_scope, "
             "a.year, a.rows_archived "
             "FROM sources_311 s "
             "JOIN archives_311 a "
@@ -339,7 +342,7 @@ def state_311_summary(state_abbr: str):
             counties_by_id.setdefault(r["county_fips"], {
                 "county_fips": r["county_fips"],
                 "name": r["jurisdiction"],
-                "year": r["year"],
+                "year": queries.true_year(r, months),
                 "rows_archived": r["rows_archived"],
                 "dataset_scope": r["dataset_scope"],
             })
@@ -448,7 +451,7 @@ def county_export_columns() -> tuple:
                 if arch else None
             )
             by_fips[fips] = [
-                status, year, smode,
+                status, year if mvals.get("months_covered") else None, smode,
                 arch["rows_archived"] if arch else None,
                 src["platform"], safe_portal, base[6],
             ] + [mvals.get(k) for k in _COUNTY_EXPORT_METRIC_KEYS]

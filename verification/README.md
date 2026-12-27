@@ -43,6 +43,7 @@ The second command counts only 2025, needs no other data and takes under two min
 | `lexical_baselines.json` | The 41-term synonym dictionary and the thresholds of the two similarity baselines. |
 | `layer3_top_strings.csv` | The 30 most common status and intake-channel values and the class our rules give them. |
 | `category_distribution.csv` | Rows in each of the 14 issue categories. |
+| `request_clocks.csv` | Whether `created_at` is local time or UTC in the downloads of each place, by period, as told by the hours of its requests. `12-hour` means that the city leaves out AM and PM. Places that publish no times, or too few, are not listed. Made with `scripts/request_clocks.py` on December 27, 2026; not used in the paper. |
 | `top50_tier1_layer4_audit.csv`, `heldout_layer4_audit.csv` | Two label checks made before the final rule revision: the 50 most common labels, and 50 rarer ones. `assigned_bucket` is the category at the time; `released_rules_bucket` is what the released rules give. |
 
 ## Comparison, sampling and downloads
