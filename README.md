@@ -9,10 +9,10 @@ It covers 118 cities and counties. You need no account and no API key.
 You need [Python](https://www.python.org/downloads/) 3.10 or newer.
 
 ```bash
-pip install https://github.com/dipteshmaj/us-311-pipeline/archive/main.zip
+pip install us311
 ```
 
-If your computer then does not find the `us311` command, use `python -m us311` instead.
+If your computer then does not find the `us311` command, use `python -m us311` instead. Cities change their portals, so update now and then with `pip install --upgrade us311`.
 
 ## Usage
 
